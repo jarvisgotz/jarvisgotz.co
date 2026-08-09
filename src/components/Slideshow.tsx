@@ -63,6 +63,27 @@ export function Slideshow({
           style={{ opacity: i === index ? 1 : 0 }}
         />
       ))}
+
+      {images.length > 1 && (
+        <>
+          <button
+            type="button"
+            aria-label="previous image"
+            onClick={() => go(-1)}
+            className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full text-foreground/40 opacity-0 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300"
+          >
+            <span className="text-lg leading-none">&#8249;</span>
+          </button>
+          <button
+            type="button"
+            aria-label="next image"
+            onClick={() => go(1)}
+            className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full text-foreground/40 opacity-0 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300"
+          >
+            <span className="text-lg leading-none">&#8250;</span>
+          </button>
+        </>
+      )}
     </div>
   );
 }
