@@ -7,9 +7,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "jarvisgötz.co" },
-      { name: "description", content: "Commissioned paintings and hand-painted murals, tailored to your space." },
       { property: "og:title", content: "jarvisgötz.co" },
-      { property: "og:description", content: "Commissioned paintings and hand-painted murals, tailored to your space." },
     ],
   }),
   component: HomePage,

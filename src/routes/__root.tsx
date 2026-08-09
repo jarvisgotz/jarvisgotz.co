@@ -27,7 +27,7 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "jarvisgötz.co" },
-      { name: "description", content: "Commissioned paintings and hand-painted murals, tailored to your space." },
+      
     ],
     links: [
       { rel: "stylesheet", href: appCss },
