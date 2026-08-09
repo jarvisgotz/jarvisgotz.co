@@ -6,10 +6,10 @@ import { Slideshow } from "@/components/Slideshow";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "jarvisgötz.co — Bespoke Large-Scale Murals" },
-      { name: "description", content: "Commissioned large-scale murals for luxury residences, hotels, and commercial spaces. View our portfolio." },
-      { property: "og:title", content: "jarvisgötz.co — Bespoke Large-Scale Murals" },
-      { property: "og:description", content: "Commissioned large-scale murals for luxury residences, hotels, and commercial spaces." },
+      { title: "jarvisgötz.co" },
+      { name: "description", content: "Commissioned paintings and hand-painted murals, tailored to your space." },
+      { property: "og:title", content: "jarvisgötz.co" },
+      { property: "og:description", content: "Commissioned paintings and hand-painted murals, tailored to your space." },
     ],
   }),
   component: HomePage,
