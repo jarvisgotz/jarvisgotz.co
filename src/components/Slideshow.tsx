@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type SlideshowProps = {
   images: string[];
@@ -22,6 +22,7 @@ export function Slideshow({
   loading = "lazy",
 }: SlideshowProps) {
   const [index, setIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     if (images.length < 2) return;
@@ -30,10 +31,26 @@ export function Slideshow({
       interval,
     );
     return () => window.clearInterval(id);
-  }, [images.length, interval]);
+  }, [images.length, interval, index]);
+
+  const go = (dir: number) =>
+    setIndex((i) => (i + dir + images.length) % images.length);
 
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div
+      className={`relative overflow-hidden ${className}`}
+      style={{ touchAction: "pan-y" }}
+      onTouchStart={(e) => {
+        touchStartX.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        const start = touchStartX.current;
+        touchStartX.current = null;
+        if (start == null || images.length < 2) return;
+        const dx = (e.changedTouches[0]?.clientX ?? start) - start;
+        if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      }}
+    >
       {images.map((src, i) => (
         <img
           key={src + i}
