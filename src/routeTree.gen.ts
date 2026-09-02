@@ -16,6 +16,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorksSlugRouteImport } from './routes/works.$slug'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
 
 const WeddingsRoute = WeddingsRouteImport.update({
   id: '/weddings',
@@ -52,6 +53,11 @@ const WorksSlugRoute = WorksSlugRouteImport.update({
   path: '/works/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/murals': typeof MuralsRoute
   '/portraits': typeof PortraitsRoute
   '/weddings': typeof WeddingsRoute
+  '/api/contact': typeof ApiContactRoute
   '/works/$slug': typeof WorksSlugRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/murals': typeof MuralsRoute
   '/portraits': typeof PortraitsRoute
   '/weddings': typeof WeddingsRoute
+  '/api/contact': typeof ApiContactRoute
   '/works/$slug': typeof WorksSlugRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/murals': typeof MuralsRoute
   '/portraits': typeof PortraitsRoute
   '/weddings': typeof WeddingsRoute
+  '/api/contact': typeof ApiContactRoute
   '/works/$slug': typeof WorksSlugRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/murals'
     | '/portraits'
     | '/weddings'
+    | '/api/contact'
     | '/works/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/murals'
     | '/portraits'
     | '/weddings'
+    | '/api/contact'
     | '/works/$slug'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/murals'
     | '/portraits'
     | '/weddings'
+    | '/api/contact'
     | '/works/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   MuralsRoute: typeof MuralsRoute
   PortraitsRoute: typeof PortraitsRoute
   WeddingsRoute: typeof WeddingsRoute
+  ApiContactRoute: typeof ApiContactRoute
   WorksSlugRoute: typeof WorksSlugRoute
 }
 
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorksSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   MuralsRoute: MuralsRoute,
   PortraitsRoute: PortraitsRoute,
   WeddingsRoute: WeddingsRoute,
+  ApiContactRoute: ApiContactRoute,
   WorksSlugRoute: WorksSlugRoute,
 }
 export const routeTree = rootRouteImport
