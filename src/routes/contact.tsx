@@ -5,9 +5,6 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Inquire — jarvisgötz.co" },
-      { name: "description", content: "Commission a bespoke mural for your space. Tell me about your project." },
-      { property: "og:title", content: "Inquire — jarvisgötz.co" },
-      { property: "og:description", content: "Commission a bespoke mural for your space." },
     ],
   }),
   component: ContactPage,
@@ -15,10 +12,45 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSending(true);
+    setError(null);
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          projectType: data.get("projectType"),
+          message: data.get("message"),
+          company: data.get("company"),
+        }),
+      });
+
+      if (!res.ok) {
+        const json = await res.json().catch(() => null);
+        throw new Error(json?.error ?? "Something went wrong sending your inquiry.");
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong sending your inquiry."
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -54,6 +86,7 @@ function ContactPage() {
                   type="text"
                   name="name"
                   required
+                  maxLength={100}
                   placeholder="your name"
                   className="input-luxury"
                 />
@@ -64,10 +97,19 @@ function ContactPage() {
                   type="email"
                   name="email"
                   required
+                  maxLength={255}
                   placeholder="your@email.com"
                   className="input-luxury"
                 />
               </div>
+            </div>
+
+            {/* honeypot — hidden from humans, catches bots */}
+            <div className="hidden" aria-hidden="true">
+              <label>
+                company
+                <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+              </label>
             </div>
 
             <div>
@@ -93,14 +135,19 @@ function ContactPage() {
                 name="message"
                 rows={5}
                 required
+                maxLength={2000}
                 placeholder="describe your space, vision, and timeline..."
                 className="input-luxury resize-none"
               />
             </div>
 
+            {error && (
+              <p className="text-sm text-red-700">{error}</p>
+            )}
+
             <div className="pt-4">
-              <button type="submit" className="btn-luxury w-full md:w-auto">
-                send inquiry
+              <button type="submit" disabled={sending} className="btn-luxury w-full md:w-auto disabled:opacity-50">
+                {sending ? "sending..." : "send inquiry"}
               </button>
             </div>
           </form>
