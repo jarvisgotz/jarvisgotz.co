@@ -36,13 +36,16 @@ export function Header() {
             >
               Murals
             </Link>
-            <Link
-              to="/weddings"
-              className="label-uppercase text-base font-semibold text-foreground/70 hover:text-foreground transition-colors duration-300"
-              activeProps={{ className: "label-uppercase text-base font-semibold text-accent" }}
-            >
-              Weddings
-            </Link>
+            <div className="flex flex-col items-center">
+              <span className="text-[0.55rem] tracking-[0.18em] text-muted-foreground/70 mb-0.5">coming soon!</span>
+              <Link
+                to="/weddings"
+                className="label-uppercase text-base font-semibold text-foreground/70 hover:text-foreground transition-colors duration-300"
+                activeProps={{ className: "label-uppercase text-base font-semibold text-accent" }}
+              >
+                Weddings
+              </Link>
+            </div>
             <Link
               to="/contact"
               className="label-uppercase text-base text-foreground/60 hover:text-foreground transition-colors duration-300"
@@ -80,13 +83,16 @@ export function Header() {
             >
               Murals
             </Link>
-            <Link
-              to="/weddings"
-              className="label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-foreground/70"
-              activeProps={{ className: "label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-accent" }}
-            >
-              Weddings
-            </Link>
+            <div className="flex flex-col items-center">
+              <span className="text-[0.5rem] tracking-[0.14em] text-muted-foreground/70 mb-px">coming soon!</span>
+              <Link
+                to="/weddings"
+                className="label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-foreground/70"
+                activeProps={{ className: "label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-accent" }}
+              >
+                Weddings
+              </Link>
+            </div>
             <Link
               to="/contact"
               className="label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap text-foreground/60"
