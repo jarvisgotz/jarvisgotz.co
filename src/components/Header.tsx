@@ -37,7 +37,7 @@ export function Header() {
               Murals
             </Link>
             <div className="relative flex items-center">
-              <span className="absolute -top-4 left-1/2 -translate-x-1/2 text-[0.65rem] tracking-[0.16em] text-sky-400 whitespace-nowrap">coming soon!</span>
+              <span className="absolute top-full mt-1 left-1/2 -translate-x-1/2 text-[0.65rem] tracking-[0.16em] text-sky-400 font-semibold whitespace-nowrap">coming soon!</span>
               <Link
                 to="/weddings"
                 className="label-uppercase text-base font-semibold text-foreground/70 hover:text-foreground transition-colors duration-300"
@@ -84,7 +84,7 @@ export function Header() {
               Murals
             </Link>
             <div className="relative flex items-center">
-              <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 text-[0.55rem] tracking-[0.12em] text-sky-400 whitespace-nowrap">coming soon!</span>
+              <span className="absolute top-full mt-0.5 left-1/2 -translate-x-1/2 text-[0.55rem] tracking-[0.12em] text-sky-400 font-semibold whitespace-nowrap">coming soon!</span>
               <Link
                 to="/weddings"
                 className="label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-foreground/70"
