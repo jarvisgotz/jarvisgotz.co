@@ -19,10 +19,6 @@ export const Route = createFileRoute("/portraits")({
 
 const textBreaks = [
   {
-    heading: "from sittings to finished work",
-    body: "most portraits begin with a few hours in the studio or a quiet room. i work quickly in charcoal and thin oil to find the posture, then build the surface over several weeks. the finished painting is always somewhere between the person and the light they were sitting in.",
-  },
-  {
     heading: "pets, places, and people",
     body: "portraits are not only faces. a favourite room, a dog in a window, a pair of hands — these hold as much presence as a formal likeness. i take the same care with each, whether the commission is a small panel or a large canvas.",
   },
@@ -69,15 +65,13 @@ function PortraitsPage() {
             onOpen={openLightbox}
           />
 
-          <TextBreak {...textBreaks[0]} />
-
           <MasonryGroup
             items={portraitItems.slice(5, 10)}
             startIndex={5}
             onOpen={openLightbox}
           />
 
-          <TextBreak {...textBreaks[1]} />
+          <TextBreak {...textBreaks[0]} />
 
           <MasonryGroup
             items={portraitItems.slice(10, 15)}
