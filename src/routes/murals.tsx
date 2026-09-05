@@ -20,9 +20,6 @@ function MuralsPage() {
       <div className="max-w-3xl mx-auto text-center">
         <h1 className="heading-display text-foreground">murals</h1>
         <div className="divider-gold mx-auto mt-8" />
-        <p className="mt-10 text-muted-foreground leading-relaxed">
-          large-scale hand-painted walls, interior and exterior. add your own words and images here.
-        </p>
       </div>
     </section>
   );
