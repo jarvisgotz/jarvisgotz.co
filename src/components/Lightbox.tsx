@@ -112,7 +112,7 @@ export function Lightbox({
         onClick={(e) => e.stopPropagation()}
       >
         <TransformWrapper
-          ref={transformRef}
+          key={item.id}
           initialScale={1}
           minScale={1}
           maxScale={4}
@@ -122,7 +122,7 @@ export function Lightbox({
           doubleClick={{ mode: "reset" }}
           onZoom={handleTransformed}
           onPanning={handleTransformed}
-          onPinching={handleTransformed}
+          onPinch={handleTransformed}
         >
           <TransformComponent
             wrapperClass="!w-full !h-full !flex !items-center !justify-center"
