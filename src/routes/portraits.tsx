@@ -58,9 +58,6 @@ function PortraitsPage() {
         <div className="max-w-3xl mx-auto text-center">
           <h1 className="heading-display text-foreground">{portraitIntro.heading}</h1>
           <div className="divider-gold mx-auto mt-8" />
-          <p className="mt-10 text-muted-foreground text-lg md:text-xl leading-relaxed">
-            {portraitIntro.lead}
-          </p>
         </div>
       </section>
 

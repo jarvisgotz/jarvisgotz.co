@@ -20,9 +20,6 @@ function WeddingsPage() {
       <div className="max-w-3xl mx-auto text-center">
         <h1 className="heading-display text-foreground">weddings</h1>
         <div className="divider-gold mx-auto mt-8" />
-        <p className="mt-10 text-muted-foreground leading-relaxed">
-          live painting and bespoke commissions for the day itself. add your own words and images here.
-        </p>
       </div>
     </section>
   );
