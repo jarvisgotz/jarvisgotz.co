@@ -1,9 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  TransformWrapper,
-  TransformComponent,
-  type ReactZoomPanPinchRef,
-} from "react-zoom-pan-pinch";
+import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import type { PortraitItem } from "@/lib/portraits";
 
 type LightboxProps = {
@@ -22,7 +18,6 @@ export function Lightbox({
   onPrev,
 }: LightboxProps) {
   const touchStartX = useRef<number | null>(null);
-  const transformRef = useRef<ReactZoomPanPinchRef | null>(null);
   const [scale, setScale] = useState(1);
 
   useEffect(() => {
@@ -39,12 +34,6 @@ export function Lightbox({
       document.body.style.overflow = "";
     };
   }, [isOpen, onClose, onNext, onPrev]);
-
-  // Reset zoom whenever the image changes so the next portrait starts at 1x.
-  useEffect(() => {
-    transformRef.current?.resetTransform();
-    setScale(1);
-  }, [item?.id]);
 
   if (!isOpen || !item) return null;
 
