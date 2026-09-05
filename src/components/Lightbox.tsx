@@ -1,4 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  TransformWrapper,
+  TransformComponent,
+  type ReactZoomPanPinchRef,
+} from "react-zoom-pan-pinch";
 import type { PortraitItem } from "@/lib/portraits";
 
 type LightboxProps = {
@@ -17,6 +22,8 @@ export function Lightbox({
   onPrev,
 }: LightboxProps) {
   const touchStartX = useRef<number | null>(null);
+  const transformRef = useRef<ReactZoomPanPinchRef | null>(null);
+  const [scale, setScale] = useState(1);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -33,6 +40,12 @@ export function Lightbox({
     };
   }, [isOpen, onClose, onNext, onPrev]);
 
+  // Reset zoom whenever the image changes so the next portrait starts at 1x.
+  useEffect(() => {
+    transformRef.current?.resetTransform();
+    setScale(1);
+  }, [item?.id]);
+
   if (!isOpen || !item) return null;
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -40,6 +53,8 @@ export function Lightbox({
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
+    // While zoomed in, swiping should pan the image, not change slides.
+    if (scale > 1.05) return;
     const start = touchStartX.current;
     touchStartX.current = null;
     if (start == null) return;
@@ -47,6 +62,10 @@ export function Lightbox({
     if (Math.abs(dx) < 40) return;
     if (dx < 0 && onNext) onNext();
     if (dx > 0 && onPrev) onPrev();
+  };
+
+  const handleTransformed = (ref: ReactZoomPanPinchRef) => {
+    setScale(ref.state.scale);
   };
 
   return (
@@ -103,11 +122,31 @@ export function Lightbox({
         className="flex flex-col items-center justify-center w-full h-full px-6 py-16 md:px-16"
         onClick={(e) => e.stopPropagation()}
       >
-        <img
-          src={item.src}
-          alt={item.title}
-          className="max-h-[80vh] max-w-full object-contain shadow-2xl"
-        />
+        <TransformWrapper
+          ref={transformRef}
+          initialScale={1}
+          minScale={1}
+          maxScale={4}
+          centerOnInit
+          wheel={{ step: 0.2 }}
+          pinch={{ step: 0.2 }}
+          doubleClick={{ mode: "reset" }}
+          onZoom={handleTransformed}
+          onPanning={handleTransformed}
+          onPinching={handleTransformed}
+        >
+          <TransformComponent
+            wrapperClass="!w-full !h-full !flex !items-center !justify-center"
+            contentClass="!w-auto !h-auto"
+          >
+            <img
+              src={item.src}
+              alt={item.title}
+              className="max-h-[80vh] max-w-full object-contain shadow-2xl"
+              draggable={false}
+            />
+          </TransformComponent>
+        </TransformWrapper>
         <div className="mt-6 text-center">
           <p className="heading-section text-foreground">{item.title}</p>
           <p className="label-uppercase mt-2">{item.caption}</p>
