@@ -53,7 +53,7 @@ export function Lightbox({
     if (dx > 0 && onPrev) onPrev();
   };
 
-  const handleTransformed = (ref: ReactZoomPanPinchRef) => {
+  const handleTransformed = (ref: { state: { scale: number } }) => {
     setScale(ref.state.scale);
   };
 
