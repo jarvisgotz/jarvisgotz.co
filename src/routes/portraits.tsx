@@ -121,17 +121,3 @@ function MasonryGroup({
     </div>
   );
 }
-
-function TextBreak({ heading, body }: { heading: string; body: string }) {
-  return (
-    <div className="max-w-2xl mx-auto text-center py-20 md:py-28 px-6">
-      <h2 className="heading-section text-foreground text-2xl md:text-3xl">
-        {heading}
-      </h2>
-      <div className="divider-gold mx-auto mt-6" />
-      <p className="mt-8 text-muted-foreground text-base md:text-lg leading-relaxed">
-        {body}
-      </p>
-    </div>
-  );
-}
