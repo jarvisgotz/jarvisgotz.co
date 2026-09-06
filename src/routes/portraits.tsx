@@ -54,20 +54,8 @@ function PortraitsPage() {
       <section className="pb-24 md:pb-32 px-4 md:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <MasonryGroup
-            items={portraitItems.slice(0, 5)}
+            items={portraitItems}
             startIndex={0}
-            onOpen={openLightbox}
-          />
-
-          <MasonryGroup
-            items={portraitItems.slice(5, 10)}
-            startIndex={5}
-            onOpen={openLightbox}
-          />
-
-          <MasonryGroup
-            items={portraitItems.slice(10, 15)}
-            startIndex={10}
             onOpen={openLightbox}
           />
         </div>
