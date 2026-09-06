@@ -65,8 +65,6 @@ function PortraitsPage() {
             onOpen={openLightbox}
           />
 
-          <TextBreak {...textBreaks[0]} />
-
           <MasonryGroup
             items={portraitItems.slice(10, 15)}
             startIndex={10}
