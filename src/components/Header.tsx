@@ -37,7 +37,7 @@ export function Header() {
               Murals
             </Link>
             <div className="relative flex items-center">
-              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 translate-x-1.5 -translate-y-1/2 rotate-[25deg] bg-red-800/85 text-white text-[0.55rem] tracking-[0.12em] font-bold px-2 py-0.5 rounded-sm whitespace-nowrap z-10 pointer-events-none">
+              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 translate-x-1 -translate-y-1/2 rotate-[25deg] bg-red-800/85 text-white text-[0.55rem] tracking-[0.12em] font-bold px-2 py-0.5 rounded-sm whitespace-nowrap z-10 pointer-events-none">
                 coming soon!
               </span>
               <Link
@@ -86,7 +86,7 @@ export function Header() {
               Murals
             </Link>
             <div className="relative flex items-center">
-              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 translate-x-1 -translate-y-1/2 rotate-[25deg] bg-red-800/85 text-white text-[0.45rem] tracking-[0.08em] font-bold px-1.5 py-0.5 rounded-sm whitespace-nowrap z-10 pointer-events-none">
+              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 translate-x-0.5 -translate-y-1/2 rotate-[25deg] bg-red-800/85 text-white text-[0.45rem] tracking-[0.08em] font-bold px-1.5 py-0.5 rounded-sm whitespace-nowrap z-10 pointer-events-none">
                 coming soon!
               </span>
               <Link
