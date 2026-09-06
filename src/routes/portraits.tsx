@@ -17,12 +17,6 @@ export const Route = createFileRoute("/portraits")({
   component: PortraitsPage,
 });
 
-const textBreaks = [
-  {
-    heading: "pets, places, and people",
-    body: "portraits are not only faces. a favourite room, a dog in a window, a pair of hands — these hold as much presence as a formal likeness. i take the same care with each, whether the commission is a small panel or a large canvas.",
-  },
-];
 
 function PortraitsPage() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
