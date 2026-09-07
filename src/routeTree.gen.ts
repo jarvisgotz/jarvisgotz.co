@@ -10,8 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WeddingsRouteImport } from './routes/weddings'
-import { Route as PortraitsRouteImport } from './routes/portraits'
-import { Route as MuralsRouteImport } from './routes/murals'
+import { Route as OnTheWallRouteImport } from './routes/on-the-wall'
+import { Route as OnCanvasRouteImport } from './routes/on-canvas'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -23,14 +23,14 @@ const WeddingsRoute = WeddingsRouteImport.update({
   path: '/weddings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PortraitsRoute = PortraitsRouteImport.update({
-  id: '/portraits',
-  path: '/portraits',
+const OnTheWallRoute = OnTheWallRouteImport.update({
+  id: '/on-the-wall',
+  path: '/on-the-wall',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MuralsRoute = MuralsRouteImport.update({
-  id: '/murals',
-  path: '/murals',
+const OnCanvasRoute = OnCanvasRouteImport.update({
+  id: '/on-canvas',
+  path: '/on-canvas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -63,8 +63,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/murals': typeof MuralsRoute
-  '/portraits': typeof PortraitsRoute
+  '/on-canvas': typeof OnCanvasRoute
+  '/on-the-wall': typeof OnTheWallRoute
   '/weddings': typeof WeddingsRoute
   '/api/contact': typeof ApiContactRoute
   '/works/$slug': typeof WorksSlugRoute
@@ -73,8 +73,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/murals': typeof MuralsRoute
-  '/portraits': typeof PortraitsRoute
+  '/on-canvas': typeof OnCanvasRoute
+  '/on-the-wall': typeof OnTheWallRoute
   '/weddings': typeof WeddingsRoute
   '/api/contact': typeof ApiContactRoute
   '/works/$slug': typeof WorksSlugRoute
@@ -84,8 +84,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/murals': typeof MuralsRoute
-  '/portraits': typeof PortraitsRoute
+  '/on-canvas': typeof OnCanvasRoute
+  '/on-the-wall': typeof OnTheWallRoute
   '/weddings': typeof WeddingsRoute
   '/api/contact': typeof ApiContactRoute
   '/works/$slug': typeof WorksSlugRoute
@@ -96,8 +96,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
-    | '/murals'
-    | '/portraits'
+    | '/on-canvas'
+    | '/on-the-wall'
     | '/weddings'
     | '/api/contact'
     | '/works/$slug'
@@ -106,8 +106,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
-    | '/murals'
-    | '/portraits'
+    | '/on-canvas'
+    | '/on-the-wall'
     | '/weddings'
     | '/api/contact'
     | '/works/$slug'
@@ -116,8 +116,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
-    | '/murals'
-    | '/portraits'
+    | '/on-canvas'
+    | '/on-the-wall'
     | '/weddings'
     | '/api/contact'
     | '/works/$slug'
@@ -127,8 +127,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
-  MuralsRoute: typeof MuralsRoute
-  PortraitsRoute: typeof PortraitsRoute
+  OnCanvasRoute: typeof OnCanvasRoute
+  OnTheWallRoute: typeof OnTheWallRoute
   WeddingsRoute: typeof WeddingsRoute
   ApiContactRoute: typeof ApiContactRoute
   WorksSlugRoute: typeof WorksSlugRoute
@@ -143,18 +143,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WeddingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/portraits': {
-      id: '/portraits'
-      path: '/portraits'
-      fullPath: '/portraits'
-      preLoaderRoute: typeof PortraitsRouteImport
+    '/on-the-wall': {
+      id: '/on-the-wall'
+      path: '/on-the-wall'
+      fullPath: '/on-the-wall'
+      preLoaderRoute: typeof OnTheWallRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/murals': {
-      id: '/murals'
-      path: '/murals'
-      fullPath: '/murals'
-      preLoaderRoute: typeof MuralsRouteImport
+    '/on-canvas': {
+      id: '/on-canvas'
+      path: '/on-canvas'
+      fullPath: '/on-canvas'
+      preLoaderRoute: typeof OnCanvasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -199,8 +199,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
-  MuralsRoute: MuralsRoute,
-  PortraitsRoute: PortraitsRoute,
+  OnCanvasRoute: OnCanvasRoute,
+  OnTheWallRoute: OnTheWallRoute,
   WeddingsRoute: WeddingsRoute,
   ApiContactRoute: ApiContactRoute,
   WorksSlugRoute: WorksSlugRoute,

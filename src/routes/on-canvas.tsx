@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { portraitIntro, portraitItems, type PortraitItem } from "@/lib/portraits";
 import { Lightbox } from "@/components/Lightbox";
 
-export const Route = createFileRoute("/portraits")({
+export const Route = createFileRoute("/on-canvas")({
   head: () => ({
     meta: [
       { title: "On Canvas — jarvisgötz.co" },
