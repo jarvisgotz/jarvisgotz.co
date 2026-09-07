@@ -23,14 +23,14 @@ export function Header() {
               Home
             </Link>
             <Link
-              to="/portraits"
+              to="/on-canvas"
               className="label-uppercase text-base font-semibold text-foreground/70 hover:text-foreground transition-colors duration-300"
               activeProps={{ className: "label-uppercase text-base font-semibold text-accent" }}
             >
               On Canvas
             </Link>
             <Link
-              to="/murals"
+              to="/on-the-wall"
               className="label-uppercase text-base font-semibold text-foreground/70 hover:text-foreground transition-colors duration-300"
               activeProps={{ className: "label-uppercase text-base font-semibold text-accent" }}
             >
@@ -72,14 +72,14 @@ export function Header() {
               Home
             </Link>
             <Link
-              to="/portraits"
+              to="/on-canvas"
               className="label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-foreground/70"
               activeProps={{ className: "label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-accent" }}
             >
               On Canvas
             </Link>
             <Link
-              to="/murals"
+              to="/on-the-wall"
               className="label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-foreground/70"
               activeProps={{ className: "label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-accent" }}
             >
