@@ -117,7 +117,7 @@ export function Lightbox({
         onClick={(e) => e.stopPropagation()}
       >
         <TransformWrapper
-          key={item.id}
+          key={item.src}
           initialScale={1}
           minScale={1}
           maxScale={4}
