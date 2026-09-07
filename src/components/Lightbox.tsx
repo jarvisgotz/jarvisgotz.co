@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
-import type { PortraitItem } from "@/lib/portraits";
+
+type LightboxItem = {
+  src: string;
+  title: string;
+  caption: string;
+};
 
 type LightboxProps = {
-  item: PortraitItem | null;
+  item: LightboxItem | null;
   isOpen: boolean;
   onClose: () => void;
   onNext?: () => void;
