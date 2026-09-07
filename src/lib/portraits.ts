@@ -7,7 +7,7 @@ export type PortraitItem = {
 };
 
 export const portraitIntro = {
-  heading: "portraits",
+  heading: "on canvas",
   lead: "commissioned portraits, painted from life and memory. each piece is built to hold the sitter — their posture, light, and quietest expression.",
 };
 
