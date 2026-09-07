@@ -6,10 +6,10 @@ import { Lightbox } from "@/components/Lightbox";
 export const Route = createFileRoute("/portraits")({
   head: () => ({
     meta: [
-      { title: "Portraits — jarvisgötz.co" },
-      { name: "description", content: "Commissioned portrait paintings — people, pets, and places, painted to order." },
-      { property: "og:title", content: "Portraits — jarvisgötz.co" },
-      { property: "og:description", content: "Commissioned portrait paintings — people, pets, and places, painted to order." },
+      { title: "On Canvas — jarvisgötz.co" },
+      { name: "description", content: "Commissioned paintings on canvas — people, pets, and places, painted to order." },
+      { property: "og:title", content: "On Canvas — jarvisgötz.co" },
+      { property: "og:description", content: "Commissioned paintings on canvas — people, pets, and places, painted to order." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

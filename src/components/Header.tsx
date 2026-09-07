@@ -27,14 +27,14 @@ export function Header() {
               className="label-uppercase text-base font-semibold text-foreground/70 hover:text-foreground transition-colors duration-300"
               activeProps={{ className: "label-uppercase text-base font-semibold text-accent" }}
             >
-              Portraits
+              On Canvas
             </Link>
             <Link
               to="/murals"
               className="label-uppercase text-base font-semibold text-foreground/70 hover:text-foreground transition-colors duration-300"
               activeProps={{ className: "label-uppercase text-base font-semibold text-accent" }}
             >
-              Murals
+              On The Wall
             </Link>
             <div className="relative flex items-center">
               <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-[25deg] bg-red-800/85 text-white text-[0.55rem] tracking-[0.12em] font-bold px-2 py-0.5 rounded-sm whitespace-nowrap z-10 pointer-events-none">
@@ -76,14 +76,14 @@ export function Header() {
               className="label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-foreground/70"
               activeProps={{ className: "label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-accent" }}
             >
-              Portraits
+              On Canvas
             </Link>
             <Link
               to="/murals"
               className="label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-foreground/70"
               activeProps={{ className: "label-uppercase text-[0.92rem] tracking-[0.1em] whitespace-nowrap font-semibold text-accent" }}
             >
-              Murals
+              On The Wall
             </Link>
             <div className="relative flex items-center">
               <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-[25deg] bg-red-800/85 text-white text-[0.45rem] tracking-[0.08em] font-bold px-1.5 py-0.5 rounded-sm whitespace-nowrap z-10 pointer-events-none">
