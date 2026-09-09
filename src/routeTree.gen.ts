@@ -17,6 +17,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorksSlugRouteImport } from './routes/works.$slug'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
+import { Route as ViewCollectionIdRouteImport } from './routes/view.$collection.$id'
 
 const WeddingsRoute = WeddingsRouteImport.update({
   id: '/weddings',
@@ -58,6 +59,11 @@ const ApiContactRoute = ApiContactRouteImport.update({
   path: '/api/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ViewCollectionIdRoute = ViewCollectionIdRouteImport.update({
+  id: '/view/$collection/$id',
+  path: '/view/$collection/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/weddings': typeof WeddingsRoute
   '/api/contact': typeof ApiContactRoute
   '/works/$slug': typeof WorksSlugRoute
+  '/view/$collection/$id': typeof ViewCollectionIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/weddings': typeof WeddingsRoute
   '/api/contact': typeof ApiContactRoute
   '/works/$slug': typeof WorksSlugRoute
+  '/view/$collection/$id': typeof ViewCollectionIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/weddings': typeof WeddingsRoute
   '/api/contact': typeof ApiContactRoute
   '/works/$slug': typeof WorksSlugRoute
+  '/view/$collection/$id': typeof ViewCollectionIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/weddings'
     | '/api/contact'
     | '/works/$slug'
+    | '/view/$collection/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/weddings'
     | '/api/contact'
     | '/works/$slug'
+    | '/view/$collection/$id'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/weddings'
     | '/api/contact'
     | '/works/$slug'
+    | '/view/$collection/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   WeddingsRoute: typeof WeddingsRoute
   ApiContactRoute: typeof ApiContactRoute
   WorksSlugRoute: typeof WorksSlugRoute
+  ViewCollectionIdRoute: typeof ViewCollectionIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/view/$collection/$id': {
+      id: '/view/$collection/$id'
+      path: '/view/$collection/$id'
+      fullPath: '/view/$collection/$id'
+      preLoaderRoute: typeof ViewCollectionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   WeddingsRoute: WeddingsRoute,
   ApiContactRoute: ApiContactRoute,
   WorksSlugRoute: WorksSlugRoute,
+  ViewCollectionIdRoute: ViewCollectionIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
