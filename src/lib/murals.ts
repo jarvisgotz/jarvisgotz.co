@@ -16,7 +16,7 @@ export const muralIntro = {
 export const muralItems: MuralItem[] = galleryItems.map((item) => ({
   id: item.slug,
   src: item.src,
-  title: item.title,
-  caption: item.location,
+  title: item.title.toLowerCase(),
+  caption: item.location.toLowerCase(),
   aspect: item.aspect,
 }));
