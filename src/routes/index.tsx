@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { heroImages } from "@/lib/gallery";
-import { portraitIntro, portraitItems, type PortraitItem } from "@/lib/portraits";
+import { portraitItems, type PortraitItem } from "@/lib/portraits";
 import { Slideshow } from "@/components/Slideshow";
 
 export const Route = createFileRoute("/")({
@@ -35,11 +35,10 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="pb-16 md:pb-24 px-6 md:px-12">
-        <div className="max-w-3xl mx-auto text-center">
-          <h1 className="heading-display text-foreground">{portraitIntro.heading}</h1>
-          <div className="divider-gold mx-auto mt-8" />
-        </div>
+      <section className="py-12 md:py-16 px-6 flex justify-center">
+        <Link to="/contact" className="btn-contact">
+          contact
+        </Link>
       </section>
 
       <section className="pb-24 md:pb-32 px-4 md:px-8 lg:px-12">
