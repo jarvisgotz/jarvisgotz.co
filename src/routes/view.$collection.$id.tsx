@@ -53,7 +53,7 @@ function ViewPage() {
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
 
       <Link
-        to={collection === "on-canvas" ? "/on-canvas" : "/on-the-wall"}
+        to={collection === "on-canvas" ? "/" : "/on-the-wall"}
         className="absolute top-5 left-5 md:top-8 md:left-8 label-uppercase text-white/70 hover:text-white transition-colors"
         aria-label="back to gallery"
       >

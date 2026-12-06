@@ -54,7 +54,7 @@ function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen pt-32 md:pt-40 pb-20 px-6 md:px-12">
+    <div className="min-h-screen pt-16 md:pt-24 pb-20 px-6 md:px-12">
       <div className="max-w-2xl mx-auto">
         <div className="flex items-center gap-6 mb-8">
           <div className="divider-gold" />

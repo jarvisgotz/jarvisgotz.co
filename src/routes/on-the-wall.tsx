@@ -18,7 +18,7 @@ export const Route = createFileRoute("/on-the-wall")({
 function MuralsPage() {
   return (
     <>
-      <section className="pt-40 md:pt-56 pb-16 md:pb-24 px-6 md:px-12">
+      <section className="pt-20 md:pt-24 pb-16 md:pb-24 px-6 md:px-12">
         <div className="max-w-3xl mx-auto text-center">
           <h1 className="heading-display text-foreground">{muralIntro.heading}</h1>
           <div className="divider-gold mx-auto mt-8" />
