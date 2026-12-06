@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as OnTheWallRouteImport } from './routes/on-the-wall'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as WorksSlugRouteImport } from './routes/works.$slug'
 import { Route as ViewCollectionIdRouteImport } from './routes/view.$collection.$id'
@@ -30,11 +29,6 @@ const AboutRoute = AboutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OnTheWallRoute = OnTheWallRouteImport.update({
-  id: '/on-the-wall',
-  path: '/on-the-wall',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiContactRoute = ApiContactRouteImport.update({
@@ -57,7 +51,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/on-the-wall': typeof OnTheWallRoute
   '/api/contact': typeof ApiContactRoute
   '/works/$slug': typeof WorksSlugRoute
   '/view/$collection/$id': typeof ViewCollectionIdRoute
@@ -66,7 +59,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/on-the-wall': typeof OnTheWallRoute
   '/api/contact': typeof ApiContactRoute
   '/works/$slug': typeof WorksSlugRoute
   '/view/$collection/$id': typeof ViewCollectionIdRoute
@@ -76,7 +68,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/on-the-wall': typeof OnTheWallRoute
   '/api/contact': typeof ApiContactRoute
   '/works/$slug': typeof WorksSlugRoute
   '/view/$collection/$id': typeof ViewCollectionIdRoute
@@ -87,7 +78,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
-    | '/on-the-wall'
     | '/api/contact'
     | '/works/$slug'
     | '/view/$collection/$id'
@@ -96,7 +86,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
-    | '/on-the-wall'
     | '/api/contact'
     | '/works/$slug'
     | '/view/$collection/$id'
@@ -105,7 +94,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
-    | '/on-the-wall'
     | '/api/contact'
     | '/works/$slug'
     | '/view/$collection/$id'
@@ -115,7 +103,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
-  OnTheWallRoute: typeof OnTheWallRoute
   ApiContactRoute: typeof ApiContactRoute
   WorksSlugRoute: typeof WorksSlugRoute
   ViewCollectionIdRoute: typeof ViewCollectionIdRoute
@@ -142,13 +129,6 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/on-the-wall': {
-      id: '/on-the-wall'
-      path: '/on-the-wall'
-      fullPath: '/on-the-wall'
-      preLoaderRoute: typeof OnTheWallRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/contact': {
@@ -179,7 +159,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
-  OnTheWallRoute: OnTheWallRoute,
   ApiContactRoute: ApiContactRoute,
   WorksSlugRoute: WorksSlugRoute,
   ViewCollectionIdRoute: ViewCollectionIdRoute,

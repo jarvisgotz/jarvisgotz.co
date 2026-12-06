@@ -35,20 +35,6 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="py-20 md:py-32 px-6 md:px-12 border-t border-border">
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="text-foreground text-xl md:text-2xl leading-relaxed max-w-2xl mx-auto">
-            whether on a custom-built canvas or directly onto your walls, we will
-            tailor your vision to your space.
-          </p>
-          <div className="mt-10">
-            <Link to="/contact" className="btn-luxury-outline">
-              start a conversation
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <section className="pb-16 md:pb-24 px-6 md:px-12">
         <div className="max-w-3xl mx-auto text-center">
           <h1 className="heading-display text-foreground">{portraitIntro.heading}</h1>
