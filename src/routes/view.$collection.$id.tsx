@@ -1,7 +1,8 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { portraitItems } from "@/lib/portraits";
 
-type ViewItem = { id: string; src: string; title: string; caption: string };
+type ViewItem = { id: string; src: string; title: string; caption: string; images?: string[] };
 
 function getItems(collection: string): ViewItem[] | null {
   if (collection === "on-canvas") return portraitItems;
@@ -38,14 +39,26 @@ function ViewPage() {
   const { collection, items, index, item } = Route.useLoaderData();
   const prev = items[(index - 1 + items.length) % items.length];
   const next = items[(index + 1) % items.length];
+  const slides = item.images?.length ? item.images : [item.src];
+  const [slide, setSlide] = useState(0);
+  useEffect(() => setSlide(0), [item.id]);
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const t = setInterval(() => setSlide((s) => (s + 1) % slides.length), 4500);
+    return () => clearInterval(t);
+  }, [slides.length, item.id]);
 
   return (
     <div className="fixed inset-0 z-[90] bg-background">
-      <img
-        src={item.src}
-        alt={item.title}
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+      {slides.map((src, i) => (
+        <img
+          key={src + i}
+          src={src}
+          alt={item.title}
+          onClick={() => slides.length > 1 && setSlide((s) => (s + 1) % slides.length)}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${i === slide ? "opacity-100" : "opacity-0"}`}
+        />
+      ))}
 
       {/* subtle legibility gradient */}
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
@@ -83,6 +96,19 @@ function ViewPage() {
         <p className="heading-section text-white">{item.title}</p>
         <p className="label-uppercase mt-2 text-white/70">{item.caption}</p>
       </div>
+
+      {slides.length > 1 && (
+        <div className="absolute bottom-8 right-6 md:bottom-12 md:right-10 flex gap-2">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setSlide(i)}
+              aria-label={`image ${i + 1}`}
+              className={`h-1.5 w-1.5 rounded-full transition-colors ${i === slide ? "bg-white" : "bg-white/40"}`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

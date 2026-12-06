@@ -4,6 +4,8 @@ export type PortraitItem = {
   title: string;
   caption: string;
   aspect: "vertical" | "square";
+  /** When set, the full-screen page plays these as a slideshow. */
+  images?: string[];
 };
 
 export const portraitIntro = {
@@ -15,9 +17,11 @@ export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-01",
     src: "/portraits/dummy-01.jpg",
-    title: "study in ochre",
-    caption: "oil on linen, 2025",
+    title: "nursery bunnies",
+    caption: "acrylic, 2026",
     aspect: "vertical",
+    // Add slideshow files to public/portraits/nursery-bunnies/ and list them here.
+    images: ["/portraits/dummy-01.jpg"],
   },
   {
     id: "portrait-02",
