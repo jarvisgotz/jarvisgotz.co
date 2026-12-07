@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { portraitItems } from "@/lib/portraits";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { portraitItems, type PortraitItem } from "@/lib/portraits";
 
-type ViewItem = { id: string; src: string; title: string; caption: string; images?: string[] };
+type ViewItem = PortraitItem & { images?: string[] };
 
 function getItems(collection: string): ViewItem[] | null {
   if (collection === "on-canvas") return portraitItems;
@@ -12,13 +12,18 @@ function getItems(collection: string): ViewItem[] | null {
 export const Route = createFileRoute("/view/$collection/$id")({
   loader: ({ params }) => {
     const items = getItems(params.collection);
-    const index = items?.findIndex((i) => i.id === params.id) ?? -1;
+    const index = items?.findIndex((i) => i.slug === params.id || i.id === params.id) ?? -1;
     if (!items || index < 0) throw notFound();
+    const item = items[index];
+    if (!item) throw notFound();
+    if (params.id !== item.slug) {
+      throw redirect({ to: "/view/$collection/$id", params: { collection: params.collection, id: item.slug }, statusCode: 301 });
+    }
     return {
       collection: params.collection,
       items,
       index,
-      item: items[index],
+      item,
     };
   },
   head: ({ loaderData }) => ({
@@ -39,6 +44,7 @@ function ViewPage() {
   const { collection, items, index, item } = Route.useLoaderData();
   const prev = items[(index - 1 + items.length) % items.length];
   const next = items[(index + 1) % items.length];
+  if (!prev || !next) throw notFound();
   const slides = item.images?.length ? item.images : [item.src];
   const [slide, setSlide] = useState(0);
   useEffect(() => setSlide(0), [item.id]);
@@ -74,7 +80,7 @@ function ViewPage() {
       <div className="hidden md:flex absolute top-1/2 -translate-y-1/2 left-6">
         <Link
           to="/view/$collection/$id"
-          params={{ collection, id: prev.id }}
+          params={{ collection, id: prev.slug }}
           className="h-10 w-10 flex items-center justify-center rounded-full text-white/50 hover:text-white transition-colors"
           aria-label="previous"
         >
@@ -84,7 +90,7 @@ function ViewPage() {
       <div className="hidden md:flex absolute top-1/2 -translate-y-1/2 right-6">
         <Link
           to="/view/$collection/$id"
-          params={{ collection, id: next.id }}
+          params={{ collection, id: next.slug }}
           className="h-10 w-10 flex items-center justify-center rounded-full text-white/50 hover:text-white transition-colors"
           aria-label="next"
         >

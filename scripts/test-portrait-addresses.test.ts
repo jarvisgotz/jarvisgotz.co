@@ -1,0 +1,24 @@
+import { describe, expect, test } from "bun:test";
+import { findPortrait, portraitItems } from "../src/lib/portraits";
+
+describe("named painting addresses", () => {
+  test.each([
+    ["portrait-01", "nursery-bunnies"],
+    ["portrait-02", "joshua-1"],
+    ["portrait-04", "joshua-3"],
+    ["portrait-03", "terracotta-self"],
+    ["portrait-05", "doorway-robin"],
+    ["portrait-06", "dusty-rose"],
+  ])("%s resolves to %s and keeps its old address working", (id, slug) => {
+    expect(findPortrait(id)?.slug).toBe(slug);
+    expect(findPortrait(slug)?.id).toBe(id);
+  });
+
+  test("addresses are unique", () => {
+    expect(new Set(portraitItems.map((item) => item.slug)).size).toBe(portraitItems.length);
+  });
+
+  test("unknown addresses do not match", () => {
+    expect(findPortrait("missing-painting")).toBeUndefined();
+  });
+});

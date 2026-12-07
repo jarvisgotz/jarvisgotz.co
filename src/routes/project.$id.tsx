@@ -1,11 +1,14 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { Slideshow } from "@/components/Slideshow";
-import { portraitItems } from "@/lib/portraits";
+import { findPortrait } from "@/lib/portraits";
 
 export const Route = createFileRoute("/project/$id")({
   loader: ({ params }) => {
-    const item = portraitItems.find((i) => i.id === params.id && i.project);
+    const item = findPortrait(params.id);
     if (!item || !item.project) throw notFound();
+    if (params.id !== item.slug) {
+      throw redirect({ to: "/project/$id", params: { id: item.slug }, statusCode: 301 });
+    }
     return { item, project: item.project };
   },
   head: ({ loaderData }) => ({

@@ -1,5 +1,6 @@
 export type PortraitItem = {
   id: string;
+  slug: string;
   src: string;
   title: string;
   caption: string;
@@ -21,6 +22,7 @@ export const portraitIntro = {
 export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-04",
+    slug: "joshua-3",
     src: "/portraits/joshua-3/aligned/blueboy-final.jpg",
     title: "joshua 3",
     caption: "acrylic on wood, 2026",
@@ -40,6 +42,7 @@ export const portraitItems: PortraitItem[] = [
   },
   {
     id: "portrait-01",
+    slug: "nursery-bunnies",
     src: "/portraits/nursery-bunnies.jpg",
     title: "nursery bunnies",
     caption: "acrylic, 2026",
@@ -53,6 +56,7 @@ export const portraitItems: PortraitItem[] = [
   },
   {
     id: "portrait-02",
+    slug: "joshua-1",
     src: "/portraits/joshua-1.jpg",
     title: "joshua 1",
     caption: "acrylic on canvas, 2025",
@@ -66,6 +70,7 @@ export const portraitItems: PortraitItem[] = [
   },
   {
     id: "portrait-03",
+    slug: "terracotta-self",
     src: "/portraits/dummy-03.jpg",
     title: "terracotta self",
     caption: "oil on canvas, 2025",
@@ -73,6 +78,7 @@ export const portraitItems: PortraitItem[] = [
   },
   {
     id: "portrait-05",
+    slug: "doorway-robin",
     src: "/portraits/doorway-robin.jpg",
     title: "doorway robin",
     caption: "acrylic, 2026",
@@ -80,9 +86,15 @@ export const portraitItems: PortraitItem[] = [
   },
   {
     id: "portrait-06",
+    slug: "dusty-rose",
     src: "/portraits/dummy-06.jpg",
     title: "dusty rose",
     caption: "oil on panel, 2024",
     aspect: "square",
   },
 ];
+
+/** Accept previous numeric IDs for existing bookmarks, but link using stable names. */
+export function findPortrait(address: string) {
+  return portraitItems.find((item) => item.slug === address || item.id === address);
+}
