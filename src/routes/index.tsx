@@ -75,16 +75,36 @@ function useGalleryColumns() {
  * known neighbour: the second item always sits to the right of the first.
  * A `wide` tile stretches across every column but the first, so the lead tile
  * keeps its own column while the wide one fills the centre and right.
+ * On phones and tablets the wide tile instead spans both columns and leads,
+ * with the rest of the gallery flowing in a two-column masonry beneath it.
  */
 function GalleryGroup({ items }: { items: PortraitItem[] }) {
   const columns = useGalleryColumns();
-  const span = Math.max(1, columns - 1);
-  const wideIndex = span > 1 ? items.findIndex((item) => item.wide) : -1;
+  const wideIndex = items.findIndex((item) => item.wide);
   const wide = wideIndex >= 0 ? items[wideIndex] : undefined;
   const rest = wide ? items.filter((_, index) => index !== wideIndex) : items;
   const groups = Array.from({ length: columns }, (_, column) =>
     rest.filter((_, index) => index % columns === column),
   );
+
+  // Phones and tablets: the wide tile spans both columns and comes first.
+  if (columns === 2 && wide) {
+    return (
+      <div className="space-y-6 md:space-y-8">
+        <GalleryCard item={wide} />
+        <div className="flex gap-6 md:gap-8">
+          {groups.map((group, column) => (
+            <div key={column} className="min-w-0 flex-1 space-y-6 md:space-y-8">
+              {group.map((item) => (
+                <GalleryCard key={item.id} item={item} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   const first = groups[0];
 
   if (!wide || !first) {
