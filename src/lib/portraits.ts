@@ -86,14 +86,6 @@ export const portraitItems: PortraitItem[] = [
     },
   },
   {
-    id: "portrait-03",
-    slug: "terracotta-self",
-    src: "/portraits/dummy-03.jpg",
-    title: "terracotta self",
-    caption: "oil on canvas, 2025",
-    aspect: "vertical",
-  },
-  {
     id: "portrait-08",
     slug: "chase",
     src: chaseAsset.url,
@@ -108,14 +100,6 @@ export const portraitItems: PortraitItem[] = [
     title: "doorway robin",
     caption: "acrylic, 2026",
     aspect: "vertical",
-  },
-  {
-    id: "portrait-06",
-    slug: "dusty-rose",
-    src: "/portraits/dummy-06.jpg",
-    title: "dusty rose",
-    caption: "oil on panel, 2024",
-    aspect: "square",
   },
 ];
 

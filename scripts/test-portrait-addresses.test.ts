@@ -6,9 +6,7 @@ describe("named painting addresses", () => {
     ["portrait-01", "nursery-bunnies"],
     ["portrait-02", "joshua-1"],
     ["portrait-04", "joshua-3"],
-    ["portrait-03", "terracotta-self"],
     ["portrait-05", "doorway-robin"],
-    ["portrait-06", "dusty-rose"],
     ["portrait-07", "marlise"],
     ["portrait-08", "chase"],
   ])("%s resolves to %s and keeps its old address working", (id, slug) => {
@@ -22,6 +20,13 @@ describe("named painting addresses", () => {
 
   test("unknown addresses do not match", () => {
     expect(findPortrait("missing-painting")).toBeUndefined();
+  });
+
+  test("remaining placeholder paintings are removed", () => {
+    expect(findPortrait("terracotta-self")).toBeUndefined();
+    expect(findPortrait("dusty-rose")).toBeUndefined();
+    expect(portraitItems.filter((item) => item.src.includes("dummy-"))).toHaveLength(0);
+    expect(portraitItems).toHaveLength(6);
   });
 
   test("chase opens the basic fullscreen view, not a project page", () => {

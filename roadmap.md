@@ -24,3 +24,4 @@
 - [x] Add marlise, acrylic on canvas, 2026, to the gallery with its own named project page.
 - [ ] Add marlise’s process breakdown — waiting for the user’s process photos and details.
 - [x] Add chase, acrylic on canvas, 2026, to the gallery with the basic fullscreen view.
+- [x] Remove the remaining placeholder gallery paintings.
