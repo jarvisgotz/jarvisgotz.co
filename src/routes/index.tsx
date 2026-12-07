@@ -135,19 +135,21 @@ function GalleryCard({ item }: { item: PortraitItem }) {
         item.transparent ? "gallery-item--round" : ""
       }`}
     >
-      {/* Cutouts are painted right up to the edge of their canvas, so this tile
-          keeps a margin inside the clip: the shared zoom then has room to grow
-          without slicing the outline off. */}
+      {/* Transparent cutouts are painted right up to the edge of their canvas,
+          so this tile sits on the page colour and skips the hover zoom: any
+          growth at all would slice the outline off. */}
       <div
         className={`overflow-hidden ${
-          item.transparent ? "bg-background p-[6%]" : "bg-muted"
+          item.transparent ? "bg-background" : "bg-muted"
         }`}
       >
         <img
           src={item.src}
           alt={item.title}
           loading="lazy"
-          className="w-full h-auto object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+          className={`w-full h-auto object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]${
+            item.transparent ? "" : " group-hover:scale-[1.03]"
+          }`}
         />
       </div>
       <div className="mt-4 px-1">
