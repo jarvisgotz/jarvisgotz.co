@@ -45,8 +45,7 @@ export const portraitItems: PortraitItem[] = [
     caption: "acrylic, 2026",
     aspect: "vertical",
     project: {
-      description:
-        "a soft, dreamlike nursery wall: three bunnies drifting between clouds, painted by hand in warm creams and dusky pinks to keep the room calm and light.",
+      description: "",
       gallery: [
         { src: "/portraits/nursery-bunnies.jpg", caption: "the finished wall" },
       ],
