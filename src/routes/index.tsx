@@ -52,7 +52,7 @@ function HomePage() {
   );
 }
 
-/** One column on phones, two on tablets, three from the desktop breakpoint up. */
+/** Two columns on phones and tablets, three from the desktop breakpoint up. */
 function useGalleryColumns() {
   const hydrated = useHydrated();
   const [columns, setColumns] = useState(1);
@@ -60,7 +60,7 @@ function useGalleryColumns() {
   useEffect(() => {
     const update = () => {
       const width = window.innerWidth;
-      setColumns(width >= 1024 ? 3 : width >= 640 ? 2 : 1);
+      setColumns(width >= 1024 ? 3 : 2);
     };
     update();
     window.addEventListener("resize", update);
