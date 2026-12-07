@@ -20,7 +20,6 @@ export const heroImages: string[] = [
   "/hero-robin.jpg",
   "/hero-josh.jpg",
   "/hero-pink.jpg",
-  "/hero-dog.jpg",
 ];
 
 export const galleryItems: GalleryItem[] = [
