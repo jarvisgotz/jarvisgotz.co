@@ -10,6 +10,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Hamilton Archive Script';
+  src: url('/fonts/tc-hamilton-archive-script.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -56,7 +64,7 @@
   --font-sans: 'Space Grotesk', sans-serif;
   --font-serif: 'Space Grotesk', sans-serif;
   --font-grotesk: 'Space Grotesk', sans-serif;
-  --font-hero-name: 'Hamilton Archive Serif', serif;
+  --font-hero-name: 'Hamilton Archive Script', 'Hamilton Archive Serif', cursive;
 }
 
 :root {
