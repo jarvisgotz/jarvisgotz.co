@@ -1,3 +1,5 @@
+import marliseAsset from "@/assets/marlise.webp.asset.json";
+
 export type PortraitItem = {
   id: string;
   slug: string;
@@ -65,6 +67,20 @@ export const portraitItems: PortraitItem[] = [
       description: "",
       gallery: [
         { src: "/portraits/joshua-1/round.webp", caption: "the finished canvas" },
+      ],
+    },
+  },
+  {
+    id: "portrait-07",
+    slug: "marlise",
+    src: marliseAsset.url,
+    title: "marlise",
+    caption: "acrylic on canvas, 2026",
+    aspect: "square",
+    project: {
+      description: "",
+      gallery: [
+        { src: marliseAsset.url, caption: "" },
       ],
     },
   },

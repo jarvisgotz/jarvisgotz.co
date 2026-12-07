@@ -9,6 +9,7 @@ describe("named painting addresses", () => {
     ["portrait-03", "terracotta-self"],
     ["portrait-05", "doorway-robin"],
     ["portrait-06", "dusty-rose"],
+    ["portrait-07", "marlise"],
   ])("%s resolves to %s and keeps its old address working", (id, slug) => {
     expect(findPortrait(id)?.slug).toBe(slug);
     expect(findPortrait(slug)?.id).toBe(id);

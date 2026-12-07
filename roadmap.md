@@ -21,3 +21,5 @@
 - [x] Replace the "sage profile" placeholder tile with the header slideshow robin photo as "doorway robin, acrylic, 2026".
 - [x] Cut the wall out of the joshua 1 photo and give "joshua 1" its own page with the round canvas.
 - [x] Use painting names in page addresses and keep previous addresses working.
+- [x] Add marlise, acrylic on canvas, 2026, to the gallery with its own named project page.
+- [ ] Add marlise’s process breakdown — waiting for the user’s process photos and details.
