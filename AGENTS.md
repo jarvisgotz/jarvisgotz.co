@@ -4,3 +4,4 @@
 - Keep the previous slideshow photo fully opaque beneath the incoming fade to avoid background flashes; preload eager slideshow images and respect reduced motion.
 - Keep eye-aligned project photos separate from their untouched originals and rebuild them with `scripts/align-joshua-3.py`; a shared eye-registered canvas prevents framing jumps without repainting the artwork.
 - Distribute home gallery tiles one at a time across responsive columns (one, two or three by width) rather than CSS multi-column flow, so the first two tiles stay side by side; keep the single-column list as the pre-hydration render so server and client markup match.
+- Keep the wall-free round canvas a transparent webp under `public/portraits/joshua-1/`, its outline fitted to the canvas edge as an ellipse; the photo it was cut from stays untouched.

@@ -57,6 +57,12 @@ export const portraitItems: PortraitItem[] = [
     title: "joshua 1",
     caption: "acrylic on canvas, 2025",
     aspect: "square",
+    project: {
+      description: "",
+      gallery: [
+        { src: "/portraits/joshua-1/round.webp", caption: "the finished canvas" },
+      ],
+    },
   },
   {
     id: "portrait-03",

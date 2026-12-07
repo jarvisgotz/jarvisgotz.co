@@ -19,3 +19,4 @@
 - [x] Use the final joshua 3 photo as its home gallery cover and put that tile first.
 - [x] Show nursery bunnies second, to the right of joshua 3, using the new photo.
 - [x] Replace the "sage profile" placeholder tile with the header slideshow robin photo as "doorway robin, acrylic, 2026".
+- [x] Cut the wall out of the joshua 1 photo and give "joshua 1" its own page with the round canvas.
