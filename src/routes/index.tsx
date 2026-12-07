@@ -74,22 +74,53 @@ function useGalleryColumns() {
 /**
  * Columns are filled one item at a time, so the first tile of every column is a
  * known neighbour: the second item always sits to the right of the first.
+ * A `wide` tile stretches across every column but the first, so the lead tile
+ * keeps its own column while the wide one fills the centre and right.
  */
 function GalleryGroup({ items }: { items: PortraitItem[] }) {
   const columns = useGalleryColumns();
+  const span = Math.max(1, columns - 1);
+  const wideIndex = span > 1 ? items.findIndex((item) => item.wide) : -1;
+  const wide = wideIndex >= 0 ? items[wideIndex] : undefined;
+  const rest = wide ? items.filter((_, index) => index !== wideIndex) : items;
   const groups = Array.from({ length: columns }, (_, column) =>
-    items.filter((_, index) => index % columns === column),
+    rest.filter((_, index) => index % columns === column),
   );
+  const first = groups[0];
+
+  if (!wide || !first) {
+    return (
+      <div className="flex gap-6 md:gap-8">
+        {groups.map((group, column) => (
+          <div key={column} className="min-w-0 flex-1 space-y-6 md:space-y-8">
+            {group.map((item) => (
+              <GalleryCard key={item.id} item={item} />
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div className="flex gap-6 md:gap-8">
-      {groups.map((group, column) => (
-        <div key={column} className="min-w-0 flex-1 space-y-6 md:space-y-8">
-          {group.map((item) => (
-            <GalleryCard key={item.id} item={item} />
+      <div className="min-w-0 flex-1 space-y-6 md:space-y-8">
+        {first.map((item) => (
+          <GalleryCard key={item.id} item={item} />
+        ))}
+      </div>
+      <div className="min-w-0 flex-[2] space-y-6 md:space-y-8">
+        <GalleryCard item={wide} />
+        <div className="flex gap-6 md:gap-8">
+          {groups.slice(1).map((group, column) => (
+            <div key={column} className="min-w-0 flex-1 space-y-6 md:space-y-8">
+              {group.map((item) => (
+                <GalleryCard key={item.id} item={item} />
+              ))}
+            </div>
           ))}
         </div>
-      ))}
+      </div>
     </div>
   );
 }

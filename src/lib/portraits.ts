@@ -10,6 +10,8 @@ export type PortraitItem = {
   title: string;
   caption: string;
   aspect: "vertical" | "square";
+  /** Stretch this tile across every column but the first on wide screens. */
+  wide?: boolean;
   /** When set, the card opens its own project page instead of the full-screen view. */
   project?: {
     description: string;
@@ -52,6 +54,7 @@ export const portraitItems: PortraitItem[] = [
     title: "nursery bunnies",
     caption: "acrylic, 2026",
     aspect: "vertical",
+    wide: true,
     project: {
       description: "",
       gallery: [
