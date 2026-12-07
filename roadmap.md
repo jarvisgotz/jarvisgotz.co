@@ -13,3 +13,4 @@
 - [x] Delete the About Me page.
 - [x] Start the home slideshow with josh and slow rotation to seven seconds.
 - [x] Give "joshua 3" a project page with a seven-photo progress slideshow.
+- [x] Show the whole photo on the joshua 3 project page instead of cropping it.

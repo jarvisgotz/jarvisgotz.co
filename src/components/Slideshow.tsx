@@ -15,7 +15,7 @@ export function Slideshow({
   images,
   alt,
   className = "",
-  imageClassName = "",
+  imageClassName = "object-cover",
   interval = 4000,
   width,
   height,
@@ -59,7 +59,7 @@ export function Slideshow({
           width={width}
           height={height}
           loading={i === 0 ? loading : "lazy"}
-          className={`${i === 0 ? "" : "absolute inset-0"} w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${imageClassName}`}
+          className={`${i === 0 ? "" : "absolute inset-0"} w-full h-full transition-opacity duration-1000 ease-in-out ${imageClassName}`}
           style={{ opacity: i === index ? 1 : 0 }}
         />
       ))}
