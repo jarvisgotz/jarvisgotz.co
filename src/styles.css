@@ -47,6 +47,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --font-sans: 'Inter', sans-serif;
   --font-serif: 'Oswald', sans-serif;
+  --font-grotesk: 'Space Grotesk', sans-serif;
 }
 
 :root {
@@ -192,15 +193,14 @@
   }
 
   .hero-name {
-    font-family: var(--font-serif);
+    font-family: var(--font-grotesk);
     font-weight: 700;
     font-size: 3rem;
     line-height: 0.92;
-    letter-spacing: 0;
+    letter-spacing: 0.12em;
     font-variant: normal;
     text-transform: lowercase;
     color: var(--hero-name-foreground);
-    text-shadow: var(--hero-name-shadow);
     pointer-events: none;
   }
 
