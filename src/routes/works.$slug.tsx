@@ -14,7 +14,12 @@ export const Route = createFileRoute("/works/$slug")({
         { name: "description", content: desc },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
-        ...(item ? [{ property: "og:image", content: item.src }] : []),
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(item && item.src.startsWith("https://") ? [
+          { property: "og:image", content: item.src },
+          { name: "twitter:image", content: item.src },
+        ] : []),
       ],
     };
   },

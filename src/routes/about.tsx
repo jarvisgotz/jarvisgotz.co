@@ -7,6 +7,8 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "Meet the artist behind jarvisgötz.co — large-scale murals for refined spaces." },
       { property: "og:title", content: "About Me — jarvisgötz.co" },
       { property: "og:description", content: "Meet the artist behind jarvisgötz.co." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AboutPage,

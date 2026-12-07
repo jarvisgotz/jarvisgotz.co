@@ -14,6 +14,8 @@ export const Route = createFileRoute("/project/$id")({
           { name: "description", content: loaderData.project.description },
           { property: "og:title", content: `${loaderData.item.title} — jarvisgötz.co` },
           { property: "og:description", content: loaderData.project.description },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
         ]
       : [{ title: "project — jarvisgötz.co" }, { name: "robots", content: "noindex" }],
   }),

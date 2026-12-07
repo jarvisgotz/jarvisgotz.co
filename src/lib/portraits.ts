@@ -1,7 +1,3 @@
-import nurseryBunnies from "@/assets/nursery_bunnies.jpg.asset.json";
-import joshua3 from "@/assets/joshua-3.jpg.asset.json";
-import joshua1 from "@/assets/joshua-1.jpeg.asset.json";
-
 export type PortraitItem = {
   id: string;
   src: string;
@@ -23,7 +19,7 @@ export const portraitIntro = {
 export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-01",
-    src: nurseryBunnies.url,
+    src: "/portraits/nursery-bunnies.jpg",
     title: "nursery bunnies",
     caption: "acrylic, 2026",
     aspect: "vertical",
@@ -31,13 +27,13 @@ export const portraitItems: PortraitItem[] = [
       description:
         "a soft, dreamlike nursery wall: three bunnies drifting between clouds, painted by hand in warm creams and dusky pinks to keep the room calm and light.",
       gallery: [
-        { src: nurseryBunnies.url, caption: "the finished wall" },
+        { src: "/portraits/nursery-bunnies.jpg", caption: "the finished wall" },
       ],
     },
   },
   {
     id: "portrait-02",
-    src: joshua1.url,
+    src: "/portraits/joshua-1.jpg",
     title: "joshua 1",
     caption: "acrylic on canvas, 2025",
     aspect: "square",
@@ -51,7 +47,7 @@ export const portraitItems: PortraitItem[] = [
   },
   {
     id: "portrait-04",
-    src: joshua3.url,
+    src: "/portraits/joshua-3.jpg",
     title: "joshua 3",
     caption: "acrylic on wood, 2026",
     aspect: "vertical",

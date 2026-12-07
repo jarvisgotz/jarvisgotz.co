@@ -5,6 +5,11 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Inquire — jarvisgötz.co" },
+      { name: "description", content: "Contact Ollie Jarvis about a bespoke mural or commissioned painting for your space." },
+      { property: "og:title", content: "Inquire — jarvisgötz.co" },
+      { property: "og:description", content: "Contact Ollie Jarvis about a bespoke mural or commissioned painting for your space." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ContactPage,
