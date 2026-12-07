@@ -7,3 +7,4 @@
 - [x] Verify the home gallery and full-screen artwork navigation.
 - [x] Add a contact button above the gallery.
 - [x] Remove the "on canvas" heading text.
+- [x] Replace "blue hour" with "joshua 3" (acrylic on wood, 2026) using the uploaded photo as a placeholder.

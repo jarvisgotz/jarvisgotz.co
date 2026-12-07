@@ -1,4 +1,5 @@
 import nurseryBunnies from "@/assets/nursery_bunnies.jpg.asset.json";
+import joshua3 from "@/assets/joshua-3.jpg.asset.json";
 
 export type PortraitItem = {
   id: string;
@@ -49,10 +50,10 @@ export const portraitItems: PortraitItem[] = [
   },
   {
     id: "portrait-04",
-    src: "/portraits/dummy-04.jpg",
-    title: "blue hour",
-    caption: "oil on linen, 2024",
-    aspect: "square",
+    src: joshua3.url,
+    title: "joshua 3",
+    caption: "acrylic on wood, 2026",
+    aspect: "vertical",
   },
   {
     id: "portrait-05",
