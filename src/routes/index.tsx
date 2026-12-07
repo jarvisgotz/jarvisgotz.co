@@ -34,7 +34,6 @@ function HomePage() {
             height={1080}
           />
         </div>
-        <div className="hero-scrim" aria-hidden="true" />
         <h1 className="hero-name relative px-6 text-center">ollie jarvis</h1>
       </section>
 

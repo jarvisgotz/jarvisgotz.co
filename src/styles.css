@@ -70,8 +70,6 @@
 :root {
   --radius: 0.25rem;
   --hero-name-foreground: #ffffff;
-  --hero-name-shadow: 0 2px 28px oklch(0.15 0.005 250 / 0.5);
-  --hero-name-scrim: linear-gradient(to bottom, transparent 10%, oklch(0.15 0.005 250 / 0.34) 50%, transparent 90%);
   --background: oklch(0.96 0.005 80);
   --foreground: oklch(0.15 0.005 250);
   --card: oklch(0.93 0.005 80);
@@ -246,7 +244,7 @@
   .hero-name {
     font-family: var(--font-hero-name);
     font-weight: 400;
-    font-size: 3rem;
+    font-size: 3.5rem;
     line-height: 0.92;
     letter-spacing: 0;
     font-variant: normal;
@@ -256,18 +254,11 @@
   }
 
   @media (min-width: 640px) {
-    .hero-name { font-size: 6rem; }
+    .hero-name { font-size: 7rem; }
   }
 
   @media (min-width: 1024px) {
-    .hero-name { font-size: 9rem; }
-  }
-
-  .hero-scrim {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: var(--hero-name-scrim);
+    .hero-name { font-size: 10.5rem; }
   }
 
   .btn-hero-cta {
