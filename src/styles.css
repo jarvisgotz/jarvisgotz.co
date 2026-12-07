@@ -177,8 +177,23 @@
     transform: scale(1.05);
   }
 
-  /* This tile's artwork is painted right up to the edge of its canvas, so it
-     does not zoom at all: any growth would slice the outline off. */
+  /* This tile's artwork is painted right up to the edge of its canvas, so the
+     picture must never grow inside its frame. Instead the frame itself grows
+     out of the tile: the circle keeps its original size at rest and enlarges on
+     hover with not one pixel of its outline sliced off. */
+  .gallery-item--round {
+    overflow: visible;
+    z-index: 1;
+  }
+
+  .gallery-frame--round {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .gallery-item--round:hover .gallery-frame--round {
+    transform: scale(1.05);
+  }
+
   .gallery-item--round:hover img {
     transform: none;
   }

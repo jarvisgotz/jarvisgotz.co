@@ -136,11 +136,11 @@ function GalleryCard({ item }: { item: PortraitItem }) {
       }`}
     >
       {/* Transparent cutouts are painted right up to the edge of their canvas,
-          so this tile sits on the page colour and skips the hover zoom: any
-          growth at all would slice the outline off. */}
+          so the picture itself never grows inside its frame: instead the frame
+          grows out of the tile, which zooms without slicing the outline off. */}
       <div
         className={`overflow-hidden ${
-          item.transparent ? "bg-background" : "bg-muted"
+          item.transparent ? "bg-background gallery-frame--round" : "bg-muted"
         }`}
       >
         <img
