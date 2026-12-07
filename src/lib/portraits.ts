@@ -1,11 +1,16 @@
+import nurseryBunnies from "@/assets/nursery_bunnies.jpg.asset.json";
+
 export type PortraitItem = {
   id: string;
   src: string;
   title: string;
   caption: string;
   aspect: "vertical" | "square";
-  /** When set, the full-screen page plays these as a slideshow. */
-  images?: string[];
+  /** When set, the card opens its own project page instead of the full-screen view. */
+  project?: {
+    description: string;
+    gallery: { src: string; caption: string }[];
+  };
 };
 
 export const portraitIntro = {
@@ -16,12 +21,17 @@ export const portraitIntro = {
 export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-01",
-    src: "/portraits/dummy-01.jpg",
+    src: nurseryBunnies.url,
     title: "nursery bunnies",
     caption: "acrylic, 2026",
     aspect: "vertical",
-    // Add slideshow files to public/portraits/nursery-bunnies/ and list them here.
-    images: ["/portraits/dummy-01.jpg"],
+    project: {
+      description:
+        "a soft, dreamlike nursery wall: three bunnies drifting between clouds, painted by hand in warm creams and dusky pinks to keep the room calm and light.",
+      gallery: [
+        { src: nurseryBunnies.url, caption: "the finished wall" },
+      ],
+    },
   },
   {
     id: "portrait-02",

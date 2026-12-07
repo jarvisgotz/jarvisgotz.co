@@ -56,8 +56,9 @@ function MasonryGroup({ items }: { items: PortraitItem[] }) {
       {items.map((item) => (
         <Link
           key={item.id}
-          to="/view/$collection/$id"
-          params={{ collection: "on-canvas", id: item.id }}
+          {...(item.project
+            ? { to: "/project/$id" as const, params: { id: item.id } }
+            : { to: "/view/$collection/$id" as const, params: { collection: "on-canvas", id: item.id } })}
           className="group block w-full text-left break-inside-avoid gallery-item focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <div className="overflow-hidden bg-muted">
