@@ -8,3 +8,4 @@
 - [x] Add a contact button above the gallery.
 - [x] Remove the "on canvas" heading text.
 - [x] Replace "blue hour" with "joshua 3" (acrylic on wood, 2026) using the uploaded photo as a placeholder.
+- [x] Replace "the architect" with "joshua 1" (acrylic on canvas, 2025) using the uploaded photo.
