@@ -10,6 +10,7 @@ describe("named painting addresses", () => {
     ["portrait-07", "marlise"],
     ["portrait-08", "chase"],
     ["portrait-09", "clandestino-bali"],
+    ["portrait-10", "chapter-one"],
   ])("%s resolves to %s and keeps its old address working", (id, slug) => {
     expect(findPortrait(id)?.slug).toBe(slug);
     expect(findPortrait(slug)?.id).toBe(id);
@@ -37,5 +38,12 @@ describe("named painting addresses", () => {
 
   test("clandestino bali has its own project page", () => {
     expect(findPortrait("clandestino-bali")?.project?.gallery).toHaveLength(1);
+  });
+
+  test("chapter one is labelled and opens the basic fullscreen view", () => {
+    const chapterOne = findPortrait("chapter-one");
+    expect(chapterOne?.title).toBe("chapter one");
+    expect(chapterOne?.caption).toBe("acrylic on canvas, 2024");
+    expect(chapterOne?.project).toBeUndefined();
   });
 });

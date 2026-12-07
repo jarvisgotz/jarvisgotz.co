@@ -1,6 +1,7 @@
 import marliseAsset from "@/assets/marlise.webp.asset.json";
 import chaseAsset from "@/assets/chase.webp.asset.json";
 import clandestinoAsset from "@/assets/clandestino-bali.webp.asset.json";
+import chapterOneAsset from "@/assets/chapter-one.webp.asset.json";
 
 export type PortraitItem = {
   id: string;
@@ -113,6 +114,14 @@ export const portraitItems: PortraitItem[] = [
       description: "",
       gallery: [{ src: clandestinoAsset.url, caption: "" }],
     },
+  },
+  {
+    id: "portrait-10",
+    slug: "chapter-one",
+    src: chapterOneAsset.url,
+    title: "chapter one",
+    caption: "acrylic on canvas, 2024",
+    aspect: "square",
   },
 ];
 

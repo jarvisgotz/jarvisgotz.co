@@ -26,3 +26,4 @@
 - [x] Add chase, acrylic on canvas, 2026, to the gallery with the basic fullscreen view.
 - [x] Remove the remaining placeholder gallery paintings.
 - [x] Add clandestino bali, mural, 2024, with its own named project page.
+- [x] Add chapter one, acrylic on canvas, 2024, to the gallery with the basic fullscreen view.
