@@ -27,3 +27,4 @@
 - [x] Remove the remaining placeholder gallery paintings.
 - [x] Add clandestino bali, mural, 2024, with its own named project page.
 - [x] Add chapter one, acrylic on canvas, 2024, to the gallery with the basic fullscreen view.
+- [x] Swap chapter one and chase so chapter one takes chase's slot and chase sits last.

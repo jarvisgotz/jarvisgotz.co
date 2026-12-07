@@ -46,4 +46,17 @@ describe("named painting addresses", () => {
     expect(chapterOne?.caption).toBe("acrylic on canvas, 2024");
     expect(chapterOne?.project).toBeUndefined();
   });
+
+  test("chapter one takes chase's old slot and chase moves last", () => {
+    expect(portraitItems.map((item) => item.slug)).toEqual([
+      "joshua-3",
+      "nursery-bunnies",
+      "joshua-1",
+      "marlise",
+      "chapter-one",
+      "doorway-robin",
+      "clandestino-bali",
+      "chase",
+    ]);
+  });
 });

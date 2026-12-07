@@ -88,11 +88,11 @@ export const portraitItems: PortraitItem[] = [
     },
   },
   {
-    id: "portrait-08",
-    slug: "chase",
-    src: chaseAsset.url,
-    title: "chase",
-    caption: "acrylic on canvas, 2026",
+    id: "portrait-10",
+    slug: "chapter-one",
+    src: chapterOneAsset.url,
+    title: "chapter one",
+    caption: "acrylic on canvas, 2024",
     aspect: "square",
   },
   {
@@ -116,11 +116,11 @@ export const portraitItems: PortraitItem[] = [
     },
   },
   {
-    id: "portrait-10",
-    slug: "chapter-one",
-    src: chapterOneAsset.url,
-    title: "chapter one",
-    caption: "acrylic on canvas, 2024",
+    id: "portrait-08",
+    slug: "chase",
+    src: chaseAsset.url,
+    title: "chase",
+    caption: "acrylic on canvas, 2026",
     aspect: "square",
   },
 ];
