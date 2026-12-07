@@ -12,6 +12,8 @@ export type PortraitItem = {
   aspect: "vertical" | "square";
   /** Stretch this tile across every column but the first on wide screens. */
   wide?: boolean;
+  /** Set when the image has a transparent background, so the card shows the page colour behind it. */
+  transparent?: boolean;
   /** When set, the card opens its own project page instead of the full-screen view. */
   project?: {
     description: string;
@@ -65,10 +67,11 @@ export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-02",
     slug: "joshua-1",
-    src: "/portraits/joshua-1.jpg",
+    src: "/portraits/joshua-1/round.webp",
     title: "joshua 1",
     caption: "acrylic on canvas, 2025",
     aspect: "square",
+    transparent: true,
     project: {
       description: "",
       gallery: [

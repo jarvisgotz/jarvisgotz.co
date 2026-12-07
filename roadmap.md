@@ -30,3 +30,4 @@
 - [x] Swap chapter one and chase so chapter one takes chase's slot and chase sits last.
 - [x] Make the nursery bunnies tile bigger, stretched across the centre and right columns.
 - [x] Swap doorway robin and marlise.
+- [x] Use the uploaded round cutout for both joshua 1 pictures.

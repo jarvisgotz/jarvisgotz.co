@@ -133,7 +133,7 @@ function GalleryCard({ item }: { item: PortraitItem }) {
         : { to: "/view/$collection/$id" as const, params: { collection: "on-canvas", id: item.slug } })}
       className="group block w-full text-left gallery-item focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
-      <div className="overflow-hidden bg-muted">
+      <div className={`overflow-hidden ${item.transparent ? "bg-background" : "bg-muted"}`}>
         <img
           src={item.src}
           alt={item.title}

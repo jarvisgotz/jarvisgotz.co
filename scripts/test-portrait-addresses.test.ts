@@ -59,4 +59,13 @@ describe("named painting addresses", () => {
       "chase",
     ]);
   });
+
+  test("both joshua 1 pictures use the round cutout", () => {
+    const joshua1 = findPortrait("joshua-1");
+    expect(joshua1?.src).toBe("/portraits/joshua-1/round.webp");
+    expect(joshua1?.project?.gallery.map((entry) => entry.src)).toEqual([
+      "/portraits/joshua-1/round.webp",
+    ]);
+    expect(joshua1?.transparent).toBe(true);
+  });
 });
