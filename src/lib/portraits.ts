@@ -67,9 +67,9 @@ export const portraitItems: PortraitItem[] = [
   },
   {
     id: "portrait-05",
-    src: "/portraits/dummy-05.jpg",
-    title: "sage profile",
-    caption: "charcoal and oil, 2025",
+    src: "/portraits/doorway-robin.jpg",
+    title: "doorway robin",
+    caption: "acrylic, 2026",
     aspect: "vertical",
   },
   {
