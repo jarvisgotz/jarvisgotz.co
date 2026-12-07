@@ -177,6 +177,12 @@
     transform: scale(1.05);
   }
 
+  /* This tile's artwork is painted right up to the edge of its canvas, so it
+     grows a little less than the others to stay whole inside its margin. */
+  .gallery-item--round:hover img {
+    transform: scale(1.03);
+  }
+
   .gallery-item .gallery-overlay {
     position: absolute;
     inset: 0;

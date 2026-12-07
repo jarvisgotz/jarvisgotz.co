@@ -131,9 +131,18 @@ function GalleryCard({ item }: { item: PortraitItem }) {
       {...(item.project
         ? { to: "/project/$id" as const, params: { id: item.slug } }
         : { to: "/view/$collection/$id" as const, params: { collection: "on-canvas", id: item.slug } })}
-      className="group block w-full text-left gallery-item focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className={`group block w-full text-left gallery-item focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+        item.transparent ? "gallery-item--round" : ""
+      }`}
     >
-      <div className={`overflow-hidden ${item.transparent ? "bg-background" : "bg-muted"}`}>
+      {/* Cutouts are painted right up to the edge of their canvas, so this tile
+          keeps a margin inside the clip: the shared zoom then has room to grow
+          without slicing the outline off. */}
+      <div
+        className={`overflow-hidden ${
+          item.transparent ? "bg-background p-[6%]" : "bg-muted"
+        }`}
+      >
         <img
           src={item.src}
           alt={item.title}
