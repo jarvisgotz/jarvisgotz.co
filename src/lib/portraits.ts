@@ -1,4 +1,5 @@
 import marliseAsset from "@/assets/marlise.webp.asset.json";
+import chaseAsset from "@/assets/chase.webp.asset.json";
 
 export type PortraitItem = {
   id: string;
@@ -91,6 +92,14 @@ export const portraitItems: PortraitItem[] = [
     title: "terracotta self",
     caption: "oil on canvas, 2025",
     aspect: "vertical",
+  },
+  {
+    id: "portrait-08",
+    slug: "chase",
+    src: chaseAsset.url,
+    title: "chase",
+    caption: "acrylic on canvas, 2026",
+    aspect: "square",
   },
   {
     id: "portrait-05",

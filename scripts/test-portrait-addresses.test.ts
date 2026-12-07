@@ -10,6 +10,7 @@ describe("named painting addresses", () => {
     ["portrait-05", "doorway-robin"],
     ["portrait-06", "dusty-rose"],
     ["portrait-07", "marlise"],
+    ["portrait-08", "chase"],
   ])("%s resolves to %s and keeps its old address working", (id, slug) => {
     expect(findPortrait(id)?.slug).toBe(slug);
     expect(findPortrait(slug)?.id).toBe(id);
@@ -21,5 +22,11 @@ describe("named painting addresses", () => {
 
   test("unknown addresses do not match", () => {
     expect(findPortrait("missing-painting")).toBeUndefined();
+  });
+
+  test("chase opens the basic fullscreen view, not a project page", () => {
+    const chase = findPortrait("chase");
+    expect(chase).toBeDefined();
+    expect(chase?.project).toBeUndefined();
   });
 });
