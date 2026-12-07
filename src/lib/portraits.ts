@@ -63,7 +63,6 @@ export const portraitItems: PortraitItem[] = [
         { src: "/portraits/joshua-3/blueboy-04.jpg", caption: "work in progress 4" },
         { src: "/portraits/joshua-3/blueboy-05.jpg", caption: "work in progress 5" },
         { src: "/portraits/joshua-3/blueboy-06.jpg", caption: "work in progress 6" },
-        { src: "/portraits/joshua-3/blueboy-07.jpg", caption: "work in progress 7" },
       ],
     },
   },
