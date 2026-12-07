@@ -136,7 +136,7 @@
 
   .label-uppercase {
     font-family: var(--font-sans);
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     letter-spacing: 0.2em;
     text-transform: lowercase;
     font-weight: 400;
