@@ -16,10 +16,12 @@ export type GalleryItem = {
   description: string;
 };
 
-export const heroImages: string[] = [
-  "/hero-josh.jpg",
-  "/hero-robin.jpg",
-  "/hero-pink.jpg",
+export const heroImages: { src: string; position?: string }[] = [
+  { src: "/hero-josh.jpg" },
+  { src: "/hero-robin.jpg" },
+  // The pink canvas is almost square, so a wide screen crops its top and bottom
+  // away: this keeps both sitters' heads in the frame.
+  { src: "/hero-pink.jpg", position: "center 30%" },
 ];
 
 export const galleryItems: GalleryItem[] = [

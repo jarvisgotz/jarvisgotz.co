@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
+/** A slide, optionally with the part of the picture the frame should favour. */
+export type SlideshowImage = string | { src: string; position?: string };
+
 type SlideshowProps = {
-  images: string[];
+  images: SlideshowImage[];
   alt: string;
   className?: string;
   imageClassName?: string;
@@ -61,19 +64,27 @@ export function Slideshow({
         if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
       }}
     >
-      {images.map((src, i) => (
-        <img
-          key={src + i}
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          loading={loading === "eager" || i === 0 ? loading : "lazy"}
-          decoding="async"
-          className={`${i === 0 ? "relative" : "absolute inset-0"} w-full h-full ${i === index ? "z-20" : i === previousIndex ? "z-10" : "z-0"} ${i === index && previousIndex >= 0 ? "slideshow-soft-fade" : ""} ${imageClassName}`}
-          style={{ opacity: i === index || i === previousIndex ? 1 : 0, animationDuration: `${fadeDuration}ms` }}
-        />
-      ))}
+      {images.map((image, i) => {
+        const src = typeof image === "string" ? image : image.src;
+        const position = typeof image === "string" ? undefined : image.position;
+        return (
+          <img
+            key={src + i}
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            loading={loading === "eager" || i === 0 ? loading : "lazy"}
+            decoding="async"
+            className={`${i === 0 ? "relative" : "absolute inset-0"} w-full h-full ${i === index ? "z-20" : i === previousIndex ? "z-10" : "z-0"} ${i === index && previousIndex >= 0 ? "slideshow-soft-fade" : ""} ${imageClassName}`}
+            style={{
+              opacity: i === index || i === previousIndex ? 1 : 0,
+              animationDuration: `${fadeDuration}ms`,
+              ...(position ? { objectPosition: position } : {}),
+            }}
+          />
+        );
+      })}
 
       {images.length > 1 && (
         <>

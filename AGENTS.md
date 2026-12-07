@@ -8,3 +8,4 @@
 - Distribute home gallery tiles one at a time across responsive columns (one, two or three by width) rather than CSS multi-column flow, so the first two tiles stay side by side; keep the single-column list as the pre-hydration render so server and client markup match.
 - Keep the wall-free round canvas a transparent webp under `public/portraits/joshua-1/`, its outline fitted to the canvas edge as an ellipse; the photo it was cut from stays untouched.
 - Use explicit stable painting slugs in gallery and viewer links; redirect legacy numeric-ID addresses permanently to preserve bookmarks without changing page layouts.
+- Keep hero slideshow photos cropped to their painted canvas with no wall margin at the edges, and let a slide carry its own vertical framing when a fullscreen crop would otherwise clip the sitters; `scripts/test-hero-edges.py` guards the pink canvas.
