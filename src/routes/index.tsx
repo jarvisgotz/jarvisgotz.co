@@ -6,10 +6,8 @@ import { Slideshow } from "@/components/Slideshow";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "jarvisgötz.co — bespoke murals and paintings" },
-      { name: "description", content: "Bespoke murals and commissioned paintings on canvas, tailored to your space." },
-      { property: "og:title", content: "jarvisgötz.co — bespoke murals and paintings" },
-      { property: "og:description", content: "Bespoke murals and commissioned paintings on canvas, tailored to your space." },
+      { title: "ollie jarvis" },
+      { property: "og:title", content: "ollie jarvis" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
