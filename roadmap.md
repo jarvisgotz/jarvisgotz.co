@@ -11,3 +11,4 @@
 - [x] Replace "the architect" with "joshua 1" (acrylic on canvas, 2025) using the uploaded photo.
 - [x] Package the three uploaded gallery photos for Vercel and verify their gallery and artwork pages.
 - [x] Delete the About Me page.
+- [x] Start the home slideshow with josh and slow rotation to seven seconds.

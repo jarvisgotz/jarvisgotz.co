@@ -27,7 +27,7 @@ function HomePage() {
             alt="Artist painting a large-scale mural in a dramatic studio"
             className="w-full h-full"
             imageClassName="object-contain object-[50%_60%] md:object-cover md:object-center"
-            interval={5000}
+            interval={7000}
             loading="eager"
             width={1920}
             height={1080}

@@ -17,8 +17,8 @@ export type GalleryItem = {
 };
 
 export const heroImages: string[] = [
-  "/hero-robin.jpg",
   "/hero-josh.jpg",
+  "/hero-robin.jpg",
   "/hero-pink.jpg",
 ];
 
