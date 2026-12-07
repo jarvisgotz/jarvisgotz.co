@@ -13,6 +13,8 @@ type SlideshowProps = {
   width?: number;
   height?: number;
   loading?: "lazy" | "eager";
+  /** Set to false for a decorative strip: no arrows, no swipe. */
+  controls?: boolean;
 };
 
 export function Slideshow({
@@ -25,6 +27,7 @@ export function Slideshow({
   width,
   height,
   loading = "lazy",
+  controls = true,
 }: SlideshowProps) {
   const [{ index, previousIndex }, setSlide] = useState({ index: 0, previousIndex: -1 });
   const touchStartX = useRef<number | null>(null);
@@ -54,9 +57,11 @@ export function Slideshow({
       className={`relative isolate overflow-hidden ${className}`}
       style={{ touchAction: "pan-y" }}
       onTouchStart={(e) => {
+        if (!controls) return;
         touchStartX.current = e.touches[0]?.clientX ?? null;
       }}
       onTouchEnd={(e) => {
+        if (!controls) return;
         const start = touchStartX.current;
         touchStartX.current = null;
         if (start == null || images.length < 2) return;
@@ -86,7 +91,7 @@ export function Slideshow({
         );
       })}
 
-      {images.length > 1 && (
+      {images.length > 1 && controls && (
         <>
           <button
             type="button"

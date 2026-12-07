@@ -162,14 +162,32 @@ function GalleryCard({ item }: { item: PortraitItem }) {
           item.transparent ? "bg-background gallery-frame--round" : "bg-muted"
         }`}
       >
-        <img
-          src={item.src}
-          alt={item.title}
-          loading="lazy"
-          className={`w-full h-auto object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]${
-            item.transparent ? "" : " group-hover:scale-[1.03]"
-          }`}
-        />
+        {item.tileImages ? (
+          /* A tile that shows the painting at more than one stage: the same
+             soft crossfade as the project pages, but with no arrows and no
+             swipe, so the tile stays a single link. */
+          <Slideshow
+            images={item.tileImages}
+            alt={item.title}
+            className="w-full"
+            imageClassName={`object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]${
+              item.transparent ? "" : " group-hover:scale-[1.03]"
+            }`}
+            interval={4500}
+            fadeDuration={1200}
+            loading="lazy"
+            controls={false}
+          />
+        ) : (
+          <img
+            src={item.src}
+            alt={item.title}
+            loading="lazy"
+            className={`w-full h-auto object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]${
+              item.transparent ? "" : " group-hover:scale-[1.03]"
+            }`}
+          />
+        )}
       </div>
       <div className="mt-4 px-1">
         <p className="heading-section text-foreground text-base md:text-lg">

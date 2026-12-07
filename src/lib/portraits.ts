@@ -14,6 +14,8 @@ export type PortraitItem = {
   wide?: boolean;
   /** Set when the image has a transparent background, so the card shows the page colour behind it. */
   transparent?: boolean;
+  /** When set, the home tile crossfades between these pictures instead of showing one. */
+  tileImages?: string[];
   /** When set, the card opens its own project page instead of the full-screen view. */
   project?: {
     description: string;
@@ -36,6 +38,10 @@ export const portraitItems: PortraitItem[] = [
     title: "joshua 3",
     caption: "acrylic on wood, 2026",
     aspect: "vertical",
+    tileImages: [
+      "/portraits/joshua-3/aligned/blueboy-final.jpg",
+      "/portraits/joshua-3/aligned/blueboy-01.jpg",
+    ],
     project: {
       description: "",
       slideshow: true,

@@ -68,4 +68,22 @@ describe("named painting addresses", () => {
     ]);
     expect(joshua1?.transparent).toBe(true);
   });
+
+  test("the joshua 3 tile rotates between the finished painting and the first session", () => {
+    const joshua3 = findPortrait("joshua-3");
+    expect(joshua3?.tileImages).toEqual([
+      "/portraits/joshua-3/aligned/blueboy-final.jpg",
+      "/portraits/joshua-3/aligned/blueboy-01.jpg",
+    ]);
+    // the cover stays the finished painting, so the tile opens on it
+    expect(joshua3?.tileImages?.[0]).toBe(joshua3?.src);
+  });
+
+  test("no other tile rotates", () => {
+    expect(
+      portraitItems
+        .filter((item) => item.slug !== "joshua-3")
+        .every((item) => item.tileImages === undefined),
+    ).toBe(true);
+  });
 });
