@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { Slideshow } from "@/components/Slideshow";
 import { portraitItems } from "@/lib/portraits";
 
 export const Route = createFileRoute("/project/$id")({
@@ -11,9 +12,9 @@ export const Route = createFileRoute("/project/$id")({
     meta: loaderData
       ? [
           { title: `${loaderData.item.title} — jarvisgötz.co` },
-          { name: "description", content: loaderData.project.description },
+          { name: "description", content: loaderData.project.description || loaderData.item.caption },
           { property: "og:title", content: `${loaderData.item.title} — jarvisgötz.co` },
-          { property: "og:description", content: loaderData.project.description },
+          { property: "og:description", content: loaderData.project.description || loaderData.item.caption },
           { property: "og:type", content: "website" },
           { name: "twitter:card", content: "summary_large_image" },
         ]
@@ -34,17 +35,35 @@ function ProjectPage() {
       <header className="mx-auto max-w-3xl text-center mt-16 md:mt-24">
         <h1 className="heading-display text-foreground">{item.title}</h1>
         <p className="label-uppercase mt-4">{item.caption}</p>
-        <p className="mt-10 text-muted-foreground leading-relaxed">{project.description}</p>
+        {project.description && (
+          <p className="mt-10 text-muted-foreground leading-relaxed">{project.description}</p>
+        )}
       </header>
 
-      <div className="mx-auto max-w-5xl mt-16 md:mt-24 space-y-16 md:space-y-24">
-        {project.gallery.map((g, i) => (
-          <figure key={g.src + i}>
-            <img src={g.src} alt={`${item.title} — ${g.caption}`} loading={i === 0 ? "eager" : "lazy"} className="w-full h-auto" />
-            <figcaption className="label-uppercase mt-4 text-center">{g.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
+      {project.slideshow ? (
+        <figure className="mx-auto max-w-4xl mt-12 md:mt-16">
+          <Slideshow
+            images={project.gallery.map((image) => image.src)}
+            alt={`${item.title} — work in progress`}
+            className="h-[65vh] min-h-[24rem] md:h-[72vh]"
+            imageClassName="object-contain"
+            interval={4500}
+            loading="eager"
+            width={1280}
+            height={1920}
+          />
+          <figcaption className="label-uppercase mt-4 text-center">work in progress</figcaption>
+        </figure>
+      ) : (
+        <div className="mx-auto max-w-5xl mt-16 md:mt-24 space-y-16 md:space-y-24">
+          {project.gallery.map((g, i) => (
+            <figure key={g.src + i}>
+              <img src={g.src} alt={`${item.title} — ${g.caption}`} loading={i === 0 ? "eager" : "lazy"} className="w-full h-auto" />
+              <figcaption className="label-uppercase mt-4 text-center">{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
     </main>
   );
 }

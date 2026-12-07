@@ -12,3 +12,4 @@
 - [x] Package the three uploaded gallery photos for Vercel and verify their gallery and artwork pages.
 - [x] Delete the About Me page.
 - [x] Start the home slideshow with josh and slow rotation to seven seconds.
+- [x] Give "joshua 3" a project page with a seven-photo progress slideshow.

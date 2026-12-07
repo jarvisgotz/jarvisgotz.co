@@ -8,6 +8,8 @@ export type PortraitItem = {
   project?: {
     description: string;
     gallery: { src: string; caption: string }[];
+    /** Display the project gallery as one auto-playing slideshow. */
+    slideshow?: boolean;
   };
 };
 
@@ -51,6 +53,19 @@ export const portraitItems: PortraitItem[] = [
     title: "joshua 3",
     caption: "acrylic on wood, 2026",
     aspect: "vertical",
+    project: {
+      description: "",
+      slideshow: true,
+      gallery: [
+        { src: "/portraits/joshua-3/blueboy-01.jpg", caption: "work in progress 1" },
+        { src: "/portraits/joshua-3/blueboy-02.jpg", caption: "work in progress 2" },
+        { src: "/portraits/joshua-3/blueboy-03.jpg", caption: "work in progress 3" },
+        { src: "/portraits/joshua-3/blueboy-04.jpg", caption: "work in progress 4" },
+        { src: "/portraits/joshua-3/blueboy-05.jpg", caption: "work in progress 5" },
+        { src: "/portraits/joshua-3/blueboy-06.jpg", caption: "work in progress 6" },
+        { src: "/portraits/joshua-3/blueboy-07.jpg", caption: "work in progress 7" },
+      ],
+    },
   },
   {
     id: "portrait-05",
