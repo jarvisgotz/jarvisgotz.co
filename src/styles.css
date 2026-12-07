@@ -244,7 +244,7 @@
   .hero-name {
     font-family: var(--font-hero-name);
     font-weight: 400;
-    font-size: 3.5rem;
+    font-size: 31vw;
     line-height: 0.92;
     letter-spacing: 0;
     font-variant: normal;
@@ -254,11 +254,11 @@
   }
 
   @media (min-width: 640px) {
-    .hero-name { font-size: 7rem; }
+    .hero-name { font-size: 34vw; }
   }
 
   @media (min-width: 1024px) {
-    .hero-name { font-size: 10.5rem; }
+    .hero-name { font-size: min(36vw, 34rem); }
   }
 
   .btn-hero-cta {
