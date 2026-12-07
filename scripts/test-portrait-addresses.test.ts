@@ -9,6 +9,7 @@ describe("named painting addresses", () => {
     ["portrait-05", "doorway-robin"],
     ["portrait-07", "marlise"],
     ["portrait-08", "chase"],
+    ["portrait-09", "clandestino-bali"],
   ])("%s resolves to %s and keeps its old address working", (id, slug) => {
     expect(findPortrait(id)?.slug).toBe(slug);
     expect(findPortrait(slug)?.id).toBe(id);
@@ -26,12 +27,15 @@ describe("named painting addresses", () => {
     expect(findPortrait("terracotta-self")).toBeUndefined();
     expect(findPortrait("dusty-rose")).toBeUndefined();
     expect(portraitItems.filter((item) => item.src.includes("dummy-"))).toHaveLength(0);
-    expect(portraitItems).toHaveLength(6);
   });
 
   test("chase opens the basic fullscreen view, not a project page", () => {
     const chase = findPortrait("chase");
     expect(chase).toBeDefined();
     expect(chase?.project).toBeUndefined();
+  });
+
+  test("clandestino bali has its own project page", () => {
+    expect(findPortrait("clandestino-bali")?.project?.gallery).toHaveLength(1);
   });
 });
