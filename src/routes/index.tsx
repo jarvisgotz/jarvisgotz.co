@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { heroImages } from "@/lib/gallery";
 import { portraitItems, type PortraitItem } from "@/lib/portraits";
 import { Slideshow } from "@/components/Slideshow";
@@ -45,40 +46,76 @@ function HomePage() {
 
       <section className="pb-24 md:pb-32 px-4 md:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto">
-          <MasonryGroup items={portraitItems} />
+          <GalleryGroup items={portraitItems} />
         </div>
       </section>
     </div>
   );
 }
 
-function MasonryGroup({ items }: { items: PortraitItem[] }) {
+/** One column on phones, two on tablets, three from the desktop breakpoint up. */
+function useGalleryColumns() {
+  const hydrated = useHydrated();
+  const [columns, setColumns] = useState(1);
+
+  useEffect(() => {
+    const update = () => {
+      const width = window.innerWidth;
+      setColumns(width >= 1024 ? 3 : width >= 640 ? 2 : 1);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  return hydrated ? columns : 1;
+}
+
+/**
+ * Columns are filled one item at a time, so the first tile of every column is a
+ * known neighbour: the second item always sits to the right of the first.
+ */
+function GalleryGroup({ items }: { items: PortraitItem[] }) {
+  const columns = useGalleryColumns();
+  const groups = Array.from({ length: columns }, (_, column) =>
+    items.filter((_, index) => index % columns === column),
+  );
+
   return (
-    <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 md:gap-8 space-y-6 md:space-y-8">
-      {items.map((item) => (
-        <Link
-          key={item.id}
-          {...(item.project
-            ? { to: "/project/$id" as const, params: { id: item.id } }
-            : { to: "/view/$collection/$id" as const, params: { collection: "on-canvas", id: item.id } })}
-          className="group block w-full text-left break-inside-avoid gallery-item focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          <div className="overflow-hidden bg-muted">
-            <img
-              src={item.src}
-              alt={item.title}
-              loading="lazy"
-              className="w-full h-auto object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-            />
-          </div>
-          <div className="mt-4 px-1">
-            <p className="heading-section text-foreground text-base md:text-lg">
-              {item.title}
-            </p>
-            <p className="label-uppercase mt-1">{item.caption}</p>
-          </div>
-        </Link>
+    <div className="flex gap-6 md:gap-8">
+      {groups.map((group, column) => (
+        <div key={column} className="min-w-0 flex-1 space-y-6 md:space-y-8">
+          {group.map((item) => (
+            <GalleryCard key={item.id} item={item} />
+          ))}
+        </div>
       ))}
     </div>
+  );
+}
+
+function GalleryCard({ item }: { item: PortraitItem }) {
+  return (
+    <Link
+      {...(item.project
+        ? { to: "/project/$id" as const, params: { id: item.id } }
+        : { to: "/view/$collection/$id" as const, params: { collection: "on-canvas", id: item.id } })}
+      className="group block w-full text-left gallery-item focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+    >
+      <div className="overflow-hidden bg-muted">
+        <img
+          src={item.src}
+          alt={item.title}
+          loading="lazy"
+          className="w-full h-auto object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+        />
+      </div>
+      <div className="mt-4 px-1">
+        <p className="heading-section text-foreground text-base md:text-lg">
+          {item.title}
+        </p>
+        <p className="label-uppercase mt-1">{item.caption}</p>
+      </div>
+    </Link>
   );
 }
