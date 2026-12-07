@@ -41,18 +41,18 @@ function ProjectPage() {
       </header>
 
       {project.slideshow ? (
-        <figure className="mx-auto w-full max-w-[min(46rem,52vh)] mt-12 md:mt-16">
+        <figure className="mx-auto w-full max-w-3xl mt-12 md:mt-16">
           <Slideshow
             images={project.gallery.map((image) => image.src)}
-            alt={`${item.title} — work in progress`}
+            alt={item.title}
             className="w-full aspect-[2/3]"
             imageClassName="object-contain"
             interval={4500}
+            fadeDuration={2000}
             loading="eager"
             width={1280}
             height={1920}
           />
-          <figcaption className="label-uppercase mt-4 text-center">work in progress</figcaption>
         </figure>
       ) : (
         <div className="mx-auto max-w-5xl mt-16 md:mt-24 space-y-16 md:space-y-24">

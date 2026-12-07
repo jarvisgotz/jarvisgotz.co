@@ -6,6 +6,7 @@ type SlideshowProps = {
   className?: string;
   imageClassName?: string;
   interval?: number;
+  fadeDuration?: number;
   width?: number;
   height?: number;
   loading?: "lazy" | "eager";
@@ -17,28 +18,37 @@ export function Slideshow({
   className = "",
   imageClassName = "object-cover",
   interval = 4000,
+  fadeDuration = 1000,
   width,
   height,
   loading = "lazy",
 }: SlideshowProps) {
-  const [index, setIndex] = useState(0);
+  const [{ index, previousIndex }, setSlide] = useState({ index: 0, previousIndex: -1 });
   const touchStartX = useRef<number | null>(null);
+
+  const go = (dir: number) => {
+    if (images.length < 2) return;
+    setSlide((current) => ({
+      index: (current.index + dir + images.length) % images.length,
+      previousIndex: current.index,
+    }));
+  };
 
   useEffect(() => {
     if (images.length < 2) return;
     const id = window.setInterval(
-      () => setIndex((i) => (i + 1) % images.length),
+      () => setSlide((current) => ({
+        index: (current.index + 1) % images.length,
+        previousIndex: current.index,
+      })),
       interval,
     );
     return () => window.clearInterval(id);
   }, [images.length, interval, index]);
 
-  const go = (dir: number) =>
-    setIndex((i) => (i + dir + images.length) % images.length);
-
   return (
     <div
-      className={`relative overflow-hidden ${className}`}
+      className={`relative isolate overflow-hidden ${className}`}
       style={{ touchAction: "pan-y" }}
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -58,9 +68,10 @@ export function Slideshow({
           alt={alt}
           width={width}
           height={height}
-          loading={i === 0 ? loading : "lazy"}
-          className={`${i === 0 ? "" : "absolute inset-0"} w-full h-full transition-opacity duration-1000 ease-in-out ${imageClassName}`}
-          style={{ opacity: i === index ? 1 : 0 }}
+          loading={loading === "eager" || i === 0 ? loading : "lazy"}
+          decoding="async"
+          className={`${i === 0 ? "relative" : "absolute inset-0"} w-full h-full ${i === index ? "z-20" : i === previousIndex ? "z-10" : "z-0"} ${i === index && previousIndex >= 0 ? "slideshow-soft-fade" : ""} ${imageClassName}`}
+          style={{ opacity: i === index || i === previousIndex ? 1 : 0, animationDuration: `${fadeDuration}ms` }}
         />
       ))}
 
@@ -70,7 +81,7 @@ export function Slideshow({
             type="button"
             aria-label="previous image"
             onClick={() => go(-1)}
-            className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full text-foreground/40 opacity-0 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300"
+            className="hidden md:flex absolute z-30 left-4 top-1/2 -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full text-foreground/40 opacity-0 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300"
           >
             <span className="text-lg leading-none">&#8249;</span>
           </button>
@@ -78,7 +89,7 @@ export function Slideshow({
             type="button"
             aria-label="next image"
             onClick={() => go(1)}
-            className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full text-foreground/40 opacity-0 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300"
+            className="hidden md:flex absolute z-30 right-4 top-1/2 -translate-y-1/2 h-9 w-9 items-center justify-center rounded-full text-foreground/40 opacity-0 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300"
           >
             <span className="text-lg leading-none">&#8250;</span>
           </button>

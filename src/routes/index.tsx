@@ -7,7 +7,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "ollie jarvis" },
+      { name: "description", content: "paintings by ollie jarvis." },
       { property: "og:title", content: "ollie jarvis" },
+      { property: "og:description", content: "paintings by ollie jarvis." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

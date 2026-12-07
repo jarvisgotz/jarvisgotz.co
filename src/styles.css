@@ -118,6 +118,21 @@
 }
 
 @layer components {
+  @keyframes slideshow-soft-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .slideshow-soft-fade {
+    animation-name: slideshow-soft-fade;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slideshow-soft-fade { animation: none; }
+  }
+
   .heading-display {
     font-family: var(--font-serif);
     font-size: clamp(2.5rem, 6vw, 5rem);
