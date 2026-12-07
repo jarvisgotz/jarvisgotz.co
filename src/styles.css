@@ -188,6 +188,31 @@
     opacity: 1;
   }
 
+  .hero-name {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(3rem, 12vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    font-variant: normal;
+    text-transform: lowercase;
+    color: var(--color-background);
+    text-shadow: 0 2px 28px oklch(0.15 0.005 250 / 0.5);
+    pointer-events: none;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent 10%,
+      oklch(0.15 0.005 250 / 0.34) 50%,
+      transparent 90%
+    );
+  }
+
   .btn-hero-cta {
     display: inline-flex;
     align-items: center;
