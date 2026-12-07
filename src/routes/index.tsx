@@ -40,7 +40,7 @@ function HomePage() {
 
       <section className="py-12 md:py-16 px-6 flex justify-center">
         <Link to="/contact" className="btn-contact">
-          contact
+          contact me !
         </Link>
       </section>
 
