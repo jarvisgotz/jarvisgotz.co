@@ -52,9 +52,9 @@ describe("named painting addresses", () => {
       "joshua-3",
       "nursery-bunnies",
       "joshua-1",
-      "marlise",
-      "chapter-one",
       "doorway-robin",
+      "chapter-one",
+      "marlise",
       "clandestino-bali",
       "chase",
     ]);

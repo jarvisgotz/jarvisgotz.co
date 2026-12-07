@@ -29,3 +29,4 @@
 - [x] Add chapter one, acrylic on canvas, 2024, to the gallery with the basic fullscreen view.
 - [x] Swap chapter one and chase so chapter one takes chase's slot and chase sits last.
 - [x] Make the nursery bunnies tile bigger, stretched across the centre and right columns.
+- [x] Swap doorway robin and marlise.
