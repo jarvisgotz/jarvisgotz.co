@@ -21,13 +21,13 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <div>
-      <section className="relative h-[70vh] md:h-screen flex items-center justify-center">
+      <section className="relative h-[100svh] md:h-screen flex items-center justify-center">
         <div className="absolute inset-0">
           <Slideshow
             images={heroImages}
             alt="Artist painting a large-scale mural in a dramatic studio"
             className="w-full h-full"
-            imageClassName="object-contain object-[50%_60%] md:object-cover md:object-center"
+            imageClassName="object-cover object-center"
             interval={7000}
             loading="eager"
             width={1920}
