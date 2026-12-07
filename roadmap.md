@@ -16,3 +16,4 @@
 - [x] Show the whole photo on the joshua 3 project page instead of cropping it.
 - [x] Make the joshua 3 photos taller, remove the progress label, and use a soft two-second fade.
 - [x] Align the six current joshua 3 photos around both eyes and verify the slideshow.
+- [x] Use the final joshua 3 photo as its home gallery cover and put that tile first.

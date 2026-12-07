@@ -20,6 +20,25 @@ export const portraitIntro = {
 
 export const portraitItems: PortraitItem[] = [
   {
+    id: "portrait-04",
+    src: "/portraits/joshua-3/aligned/blueboy-final.jpg",
+    title: "joshua 3",
+    caption: "acrylic on wood, 2026",
+    aspect: "vertical",
+    project: {
+      description: "",
+      slideshow: true,
+      gallery: [
+        { src: "/portraits/joshua-3/aligned/blueboy-01.jpg", caption: "work in progress 1" },
+        { src: "/portraits/joshua-3/aligned/blueboy-02.jpg", caption: "work in progress 2" },
+        { src: "/portraits/joshua-3/aligned/blueboy-03.jpg", caption: "work in progress 3" },
+        { src: "/portraits/joshua-3/aligned/blueboy-04.jpg", caption: "work in progress 4" },
+        { src: "/portraits/joshua-3/aligned/blueboy-05.jpg", caption: "work in progress 5" },
+        { src: "/portraits/joshua-3/aligned/blueboy-final.jpg", caption: "work in progress 6" },
+      ],
+    },
+  },
+  {
     id: "portrait-01",
     src: "/portraits/nursery-bunnies.jpg",
     title: "nursery bunnies",
@@ -46,25 +65,6 @@ export const portraitItems: PortraitItem[] = [
     title: "terracotta self",
     caption: "oil on canvas, 2025",
     aspect: "vertical",
-  },
-  {
-    id: "portrait-04",
-    src: "/portraits/joshua-3.jpg",
-    title: "joshua 3",
-    caption: "acrylic on wood, 2026",
-    aspect: "vertical",
-    project: {
-      description: "",
-      slideshow: true,
-      gallery: [
-        { src: "/portraits/joshua-3/aligned/blueboy-01.jpg", caption: "work in progress 1" },
-        { src: "/portraits/joshua-3/aligned/blueboy-02.jpg", caption: "work in progress 2" },
-        { src: "/portraits/joshua-3/aligned/blueboy-03.jpg", caption: "work in progress 3" },
-        { src: "/portraits/joshua-3/aligned/blueboy-04.jpg", caption: "work in progress 4" },
-        { src: "/portraits/joshua-3/aligned/blueboy-05.jpg", caption: "work in progress 5" },
-        { src: "/portraits/joshua-3/aligned/blueboy-final.jpg", caption: "work in progress 6" },
-      ],
-    },
   },
   {
     id: "portrait-05",
