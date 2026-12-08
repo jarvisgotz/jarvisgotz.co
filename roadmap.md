@@ -50,3 +50,4 @@
 - [x] Add the tools-and-frame photo to the top row of marlise preparation squares, making it three across.
 - [x] Add the easel photo to the centre of the marlise preparation bottom row, filling the gap.
 - [x] Set the other home gallery slideshows to three seconds on staggered beats, leaving the top slideshow and joshua 3 unchanged.
+- [x] Swap chase and marlise again: marlise moves above clandestino bali, chase goes to the end of the gallery.

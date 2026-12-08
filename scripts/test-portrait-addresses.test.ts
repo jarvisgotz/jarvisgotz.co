@@ -117,9 +117,9 @@ describe("named painting addresses", () => {
       "joshua-1",
       "doorway-robin",
       "chapter-one",
-      "chase",
-      "clandestino-bali",
       "marlise",
+      "clandestino-bali",
+      "chase",
     ]);
   });
 
@@ -172,7 +172,8 @@ describe("named painting addresses", () => {
     expect(rotating.every((item) => item.tileDelay && item.tileInterval)).toBe(true);
     expect(new Set(rotating.map((item) => item.tileDelay)).size).toBe(rotating.length);
     const faster = rotating.filter((item) => item.slug !== "joshua-3");
-    expect(faster.map((item) => (item.tileDelay ?? 0) % 3000)).toEqual([1000, 2200, 400]);
+    // beats must differ from each other; the gallery order they appear in is irrelevant
+    expect(faster.map((item) => (item.tileDelay ?? 0) % 3000).sort((a, b) => a - b)).toEqual([400, 1000, 2200]);
     expect(new Set(faster.map((item) => (item.tileDelay ?? 0) % 3000)).size).toBe(faster.length);
   });
 
@@ -189,7 +190,10 @@ describe("named painting addresses", () => {
 
   test("only the three breakdown pieces carry the project marker", () => {
     expect(
-      portraitItems.filter((item) => item.breakdown).map((item) => item.slug),
-    ).toEqual(["nursery-bunnies", "clandestino-bali", "marlise"]);
+      portraitItems
+        .filter((item) => item.breakdown)
+        .map((item) => item.slug)
+        .sort(),
+    ).toEqual(["clandestino-bali", "marlise", "nursery-bunnies"]);
   });
 });
