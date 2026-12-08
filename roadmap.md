@@ -46,3 +46,4 @@
 - [x] Take the project marker off the doorway robin tile.
 - [x] Show the marlise preparation row as two stills — the primed canvas and the underdrawing — under the commission note.
 - [x] Add the painted-eye close-up as a third marlise preparation still, sitting below the first two.
+- [x] Add the hand-for-scale close-up as a fourth marlise preparation still, completing the second row.

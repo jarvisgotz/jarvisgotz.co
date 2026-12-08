@@ -226,6 +226,12 @@ export const portraitItems: PortraitItem[] = [
           width: 600,
           height: 600,
         },
+        {
+          src: "/portraits/marlise-prep/prep-hand.webp",
+          alt: "the painted leopard face with a hand resting on it for scale",
+          width: 600,
+          height: 600,
+        },
       ],
       gallery: [
         { src: "/portraits/marlise.webp", caption: "" },
