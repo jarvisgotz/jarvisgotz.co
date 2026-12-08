@@ -42,6 +42,23 @@ function ProjectPage() {
         )}
       </header>
 
+      {project.miniGallery && (
+        <div className="mx-auto max-w-2xl mt-12 md:mt-16 grid grid-cols-3 items-start gap-3 md:gap-5">
+          {project.miniGallery.map((photo) => (
+            <figure key={photo.src}>
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="eager"
+                className="block w-full aspect-square object-cover"
+              />
+            </figure>
+          ))}
+        </div>
+      )}
+
       {project.layout === "mosaic" ? (
         <div className="mx-auto max-w-6xl mt-16 md:mt-24 grid gap-6 md:grid-cols-2 md:gap-8">
           {project.gallery.map((g, i) => (
@@ -86,22 +103,6 @@ function ProjectPage() {
                 style={project.maxWidth ? { maxWidth: `${project.maxWidth}%` } : undefined}
               />
               <figcaption className="label-uppercase mt-4 text-center">{g.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
-      {project.miniGallery && (
-        <div className="mx-auto max-w-2xl mt-12 md:mt-16 grid grid-cols-3 items-start gap-3 md:gap-5">
-          {project.miniGallery.map((photo) => (
-            <figure key={photo.src}>
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                loading="lazy"
-                className="block w-full h-auto"
-              />
             </figure>
           ))}
         </div>
