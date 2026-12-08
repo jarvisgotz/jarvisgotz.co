@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { GalleryBackLink } from "@/components/GalleryBackLink";
 import { portraitItems, type PortraitItem } from "@/lib/portraits";
 
 type ViewItem = PortraitItem & { images?: string[] };
@@ -56,13 +57,7 @@ function ViewPage() {
       {/* subtle legibility gradient */}
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
 
-      <Link
-        to="/"
-        className="absolute top-5 left-5 md:top-8 md:left-8 label-uppercase text-white/70 hover:text-white transition-colors"
-        aria-label="back to gallery"
-      >
-        &larr; back
-      </Link>
+      <GalleryBackLink className="absolute top-5 left-5 md:top-8 md:left-8 label-uppercase text-white/70 hover:text-white transition-colors" />
 
       <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10">
         <p className="heading-section text-white">{item.title}</p>

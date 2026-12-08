@@ -150,6 +150,7 @@ function GalleryCard({ item }: { item: PortraitItem }) {
       {...(item.project
         ? { to: "/project/$id" as const, params: { id: item.slug } }
         : { to: "/view/$id" as const, params: { id: item.slug } })}
+      state={{ fromGallery: true }}
       className={`group block w-full text-left gallery-item focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
         item.transparent ? "gallery-item--round" : ""
       }`}

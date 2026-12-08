@@ -1,6 +1,13 @@
 import { createRouter, useRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
+declare module "@tanstack/history" {
+  interface HistoryState {
+    /** Marks a painting opened from the home gallery, so its back link can return there. */
+    fromGallery?: boolean;
+  }
+}
+
 function DefaultErrorComponent({
   error,
   reset,

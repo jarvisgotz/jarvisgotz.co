@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { GalleryBackLink } from "@/components/GalleryBackLink";
 import { Slideshow } from "@/components/Slideshow";
 import { findPortrait } from "@/lib/portraits";
 
@@ -31,9 +32,7 @@ function ProjectPage() {
   const { item, project } = Route.useLoaderData();
   return (
     <main className="min-h-screen px-6 md:px-12 pt-10 md:pt-14 pb-24">
-      <Link to="/" className="label-uppercase text-muted-foreground hover:text-foreground transition-colors">
-        &larr; back
-      </Link>
+      <GalleryBackLink className="label-uppercase text-muted-foreground hover:text-foreground transition-colors" />
 
       <header className="mx-auto max-w-3xl text-center mt-16 md:mt-24">
         <h1 className="heading-display text-foreground">{item.title}</h1>
