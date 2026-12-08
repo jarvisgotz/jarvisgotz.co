@@ -43,7 +43,17 @@ function ProjectPage() {
       </header>
 
       {project.miniGallery && (
-        <div className="mx-auto max-w-2xl mt-12 md:mt-16 grid grid-cols-3 items-start gap-3 md:gap-5">
+        <>
+          {project.miniGalleryNote && (
+            <p className="mx-auto max-w-2xl mt-12 md:mt-16 text-muted-foreground leading-relaxed">
+              {project.miniGalleryNote}
+            </p>
+          )}
+          <div
+            className={`mx-auto max-w-2xl grid grid-cols-3 items-start gap-3 md:gap-5 ${
+              project.miniGalleryNote ? "mt-8 md:mt-10" : "mt-12 md:mt-16"
+            }`}
+          >
           {project.miniGallery.map((photo) => (
             <figure key={photo.src}>
               <img
@@ -56,7 +66,8 @@ function ProjectPage() {
               />
             </figure>
           ))}
-        </div>
+          </div>
+        </>
       )}
 
       {project.layout === "mosaic" ? (

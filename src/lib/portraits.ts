@@ -24,6 +24,8 @@ export type PortraitItem = {
     gallery: { src: string; caption: string }[];
     /** Small supporting photos, excluded from the home tile rotation. */
     miniGallery?: { src: string; alt: string; width: number; height: number }[];
+    /** A paragraph shown directly above the mini photos, sharing their width. */
+    miniGalleryNote?: string;
     /** Display the project gallery as one auto-playing slideshow. */
     slideshow?: boolean;
     /** Pair tall photos and let wide photos span the full gallery width. */
@@ -175,6 +177,8 @@ export const portraitItems: PortraitItem[] = [
       description: "",
       layout: "mosaic",
       gallery: clandestinoImages.map((src) => ({ src, caption: "" })),
+      miniGalleryNote:
+        "i was lucky enough to get to spend two weeks at cladestino in canggu, indonesia, painting, socialising, and drinking beer by the pool. the wall was just to the right of the bar and needed quite a lot of preparation before i could start, then i worked with the owners on the design. we took patterns and shapes from around the property - the pink plaster at the entrance, the bird of paradise plants across the garden, and the geometric tiles in the rooms.",
       miniGallery: [
         { src: "/portraits/clandestino-bali/clandestino-evening.webp", alt: "an evening at clandestino bali", width: 800, height: 800 },
         { src: "/portraits/clandestino-bali/clandestino-dog.webp", alt: "a dog in front of the clandestino mural", width: 800, height: 800 },
