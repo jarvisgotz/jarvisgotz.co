@@ -60,7 +60,13 @@ function ProjectPage() {
         <div className="mx-auto max-w-5xl mt-16 md:mt-24 space-y-16 md:space-y-24">
           {project.gallery.map((g, i) => (
             <figure key={g.src + i}>
-              <img src={g.src} alt={`${item.title} — ${g.caption}`} loading={i === 0 ? "eager" : "lazy"} className="w-full h-auto" />
+              <img
+                src={g.src}
+                alt={`${item.title} — ${g.caption}`}
+                loading={i === 0 ? "eager" : "lazy"}
+                className="mx-auto block w-full h-auto"
+                style={project.maxWidth ? { maxWidth: `${project.maxWidth}%` } : undefined}
+              />
               <figcaption className="label-uppercase mt-4 text-center">{g.caption}</figcaption>
             </figure>
           ))}

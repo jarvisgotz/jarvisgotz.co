@@ -24,6 +24,8 @@ export type PortraitItem = {
     gallery: { src: string; caption: string }[];
     /** Display the project gallery as one auto-playing slideshow. */
     slideshow?: boolean;
+    /** Show the pictures at this share of the frame, for photos that go soft when enlarged. */
+    maxWidth?: number;
   };
 };
 
@@ -122,6 +124,7 @@ export const portraitItems: PortraitItem[] = [
     aspect: "square",
     project: {
       description: "",
+      maxWidth: 82,
       gallery: [{ src: chaseAsset.url, caption: "" }],
     },
   },
