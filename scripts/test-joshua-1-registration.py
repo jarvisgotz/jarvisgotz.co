@@ -9,9 +9,11 @@ FOLDER = Path(__file__).resolve().parents[1] / "public/portraits/joshua-1"
 FINISHED = FOLDER / "round.webp"
 PROGRESS = FOLDER / "round-progress.webp"
 SIGMAS = (1.0, 1.6, 2.4)
-# how much better a further turn would have to be before it counts as a fault
+# how much better a further turn or slide would have to be before it counts as a fault
 TOLERANCE = 0.02
 FLOOR = 0.50
+# the painted disc, pulled in past its own rim so only the interior can decide
+ERODE = 151
 
 
 def grey(path):
@@ -30,39 +32,60 @@ def structure(greyed, sigma):
     return cv2.GaussianBlur(mag, (0, 0), sigma * 1.25)
 
 
-def disc(path):
+def disc(path, erode=ERODE):
     """The painted disc, pulled in from its own rim so the edge cannot decide the answer."""
     alpha = np.asarray(Image.open(path).getchannel("A")) > 127
-    return cv2.erode(alpha.astype(np.float32), np.ones((31, 31), np.uint8))
+    return cv2.erode(alpha.astype(np.float32), np.ones((erode, erode), np.uint8))
+
+
+def move(img, dx, dy):
+    """Slide the picture: positive dx = right, positive dy = down."""
+    M = np.array([[1.0, 0.0, dx], [0.0, 1.0, dy]], dtype=np.float64)
+    return cv2.warpAffine(img, M, (img.shape[1], img.shape[0]),
+                          flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+
+
+def turn(img, deg):
+    th = np.radians(deg)
+    c, s = np.cos(th), np.sin(th)
+    h, w = img.shape
+    cx, cy = w / 2.0, h / 2.0
+    M = np.array([[c, -s, cx - (cx * c - cy * s)],
+                  [s, c, cy - (cx * s + cy * c)]], dtype=np.float64)
+    return cv2.warpAffine(img, M, (w, h), flags=cv2.INTER_LANCZOS4,
+                          borderMode=cv2.BORDER_REPLICATE)
 
 
 class Joshua1RegistrationTest(unittest.TestCase):
+    def setUp(self):
+        self.keep = disc(FINISHED) > 0
+        self.target = [structure(grey(FINISHED), s) for s in SIGMAS]
+        self.source = [structure(grey(PROGRESS), s) for s in SIGMAS]
+
+    def score(self, dx, dy, deg=0.0):
+        """How well the progress slide's structure sits on the finished one."""
+        maps = [turn(s, deg) for s in self.source] if deg else self.source
+        vals = []
+        for t, s in zip(self.target, maps):
+            m = move(s, dx, dy)[self.keep]
+            a = t[self.keep]
+            vals.append(float(a @ m) / (np.linalg.norm(a) * np.linalg.norm(m) + 1e-9))
+        return float(np.mean(vals))
+
     def test_progress_slide_needs_no_further_turn(self):
-        keep = disc(FINISHED)
-        target = grey(FINISHED)
-        source = grey(PROGRESS)
-        h, w = target.shape
-        cx, cy = w / 2.0, h / 2.0
-
-        def corr(a, b):
-            a, b = (a * keep)[keep > 0], (b * keep)[keep > 0]
-            return float(a @ b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-9)
-
-        def score(deg):
-            th = np.radians(deg)
-            c, s = np.cos(th), np.sin(th)
-            M = np.array([[c, -s, cx - (cx * c - cy * s)],
-                          [s, c, cy - (cx * s + cy * c)]])
-            turned = cv2.warpAffine(source, M, (w, h), flags=cv2.INTER_LANCZOS4,
-                                    borderMode=cv2.BORDER_REPLICATE)
-            return float(np.mean([corr(structure(target, s), structure(turned, s))
-                                  for s in SIGMAS]))
-
-        scores = {float(d): score(d) for d in np.arange(-6.0, 6.01, 1.0)}
+        scores = {float(d): self.score(0, 0, d) for d in np.arange(-6.0, 6.01, 1.0)}
         best = max(scores.values())
         self.assertGreaterEqual(scores[0.0], best - TOLERANCE,
                                 "a further turn would line the two slides up better")
         self.assertGreater(scores[0.0], FLOOR,
+                           "the two slides are not registered closely enough")
+
+    def test_progress_slide_needs_no_further_slide(self):
+        best = max(self.score(dx, dy)
+                   for dx in range(-12, 13, 4) for dy in range(-12, 13, 4))
+        self.assertGreaterEqual(self.score(0, 0), best - TOLERANCE,
+                                "a further slide would line the two slides up better")
+        self.assertGreater(self.score(0, 0), FLOOR,
                            "the two slides are not registered closely enough")
 
 
