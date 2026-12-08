@@ -10,3 +10,4 @@
 - Use explicit stable painting slugs in gallery and viewer links; redirect legacy numeric-ID addresses permanently to preserve bookmarks without changing page layouts.
 - Every painting opens a `/project/<slug>` page; `/view/<slug>` and `/view/on-canvas/<slug>` redirect permanently so old links keep working.
 - Keep hero slideshow photos cropped to their painted canvas with no wall margin at the edges, and let a slide carry its own vertical framing when a fullscreen crop would otherwise clip the sitters; `scripts/test-hero-edges.py` guards the pink canvas.
+- Reuse one ordered image list for matching tile and project carousels; project slideshows follow the artwork aspect and preserve optional width limits so replacement photos do not change framing.

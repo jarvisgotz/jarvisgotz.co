@@ -1,5 +1,7 @@
 import marliseAsset from "@/assets/marlise.webp.asset.json";
-import chaseAsset from "@/assets/chase.webp.asset.json";
+import chase3Asset from "@/assets/chase3.jpg.asset.json";
+import chase1Asset from "@/assets/chase1.jpg.asset.json";
+import chase2Asset from "@/assets/chase2.jpg.asset.json";
 import clandestinoAsset from "@/assets/clandestino-bali.webp.asset.json";
 import chapterOneAsset from "@/assets/chapter-one.webp.asset.json";
 
@@ -33,6 +35,8 @@ export const portraitIntro = {
   heading: "on canvas",
   lead: "commissioned portraits, painted from life and memory. each piece is built to hold the sitter — their posture, light, and quietest expression.",
 };
+
+const chaseImages = [chase3Asset.url, chase1Asset.url, chase2Asset.url];
 
 export const portraitItems: PortraitItem[] = [
   {
@@ -118,14 +122,16 @@ export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-08",
     slug: "chase",
-    src: chaseAsset.url,
+    src: chase3Asset.url,
     title: "chase",
     caption: "acrylic on canvas, 2026",
     aspect: "square",
+    tileImages: chaseImages,
     project: {
       description: "",
       maxWidth: 76,
-      gallery: [{ src: chaseAsset.url, caption: "" }],
+      slideshow: true,
+      gallery: chaseImages.map((src) => ({ src, caption: "" })),
     },
   },
   {

@@ -33,7 +33,7 @@ describe("named painting addresses", () => {
   test("chase opens its own page", () => {
     const chase = findPortrait("chase");
     expect(chase).toBeDefined();
-    expect(chase?.project?.gallery).toHaveLength(1);
+    expect(chase?.project?.gallery).toHaveLength(3);
   });
 
   test("clandestino bali has its own project page", () => {
@@ -86,10 +86,23 @@ describe("named painting addresses", () => {
     expect(joshua3?.tileImages?.[0]).toBe(joshua3?.src);
   });
 
+  test("chase uses chase3, chase1, chase2 on both the tile and page, replacing the original", () => {
+    const chase = findPortrait("chase");
+    const images = chase?.tileImages;
+    expect(images?.map((src) => src.split("/").at(-1))).toEqual([
+      "chase3.jpg", "chase1.jpg", "chase2.jpg",
+    ]);
+    expect(chase?.src).toBe(images?.[0]);
+    expect(chase?.project?.gallery.map((entry) => entry.src)).toEqual(images);
+    expect(chase?.project?.slideshow).toBe(true);
+    expect(chase?.project?.maxWidth).toBe(76);
+    expect(chase?.project?.gallery.some((entry) => entry.src.endsWith("/chase.webp"))).toBe(false);
+  });
+
   test("no other tile rotates", () => {
     expect(
       portraitItems
-        .filter((item) => item.slug !== "joshua-3")
+        .filter((item) => item.slug !== "joshua-3" && item.slug !== "chase")
         .every((item) => item.tileImages === undefined),
     ).toBe(true);
   });

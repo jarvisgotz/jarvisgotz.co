@@ -43,18 +43,20 @@ function ProjectPage() {
       </header>
 
       {project.slideshow ? (
-        <figure className="mx-auto w-full max-w-3xl mt-12 md:mt-16">
+        <figure className={`mx-auto w-full mt-12 md:mt-16 ${project.maxWidth ? "max-w-5xl" : "max-w-3xl"}`}>
+          <div className="mx-auto" style={project.maxWidth ? { maxWidth: `${project.maxWidth}%` } : undefined}>
           <Slideshow
             images={project.gallery.map((image) => image.src)}
             alt={item.title}
-            className="w-full aspect-[2/3]"
+            className={`w-full ${item.aspect === "square" ? "aspect-square" : "aspect-[2/3]"}`}
             imageClassName="object-contain"
             interval={4500}
             fadeDuration={2000}
             loading="eager"
-            width={1280}
+            width={item.aspect === "square" ? 1920 : 1280}
             height={1920}
           />
+          </div>
         </figure>
       ) : (
         <div className="mx-auto max-w-5xl mt-16 md:mt-24 space-y-16 md:space-y-24">

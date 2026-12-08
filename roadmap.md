@@ -32,3 +32,4 @@
 - [x] Swap doorway robin and marlise.
 - [x] Use the uploaded round cutout for both joshua 1 pictures.
 - [x] Rename the published Lovable URL from mural-luxe-gallery to jarvisgotz.
+- [x] Replace chase’s original photo with chase3 → chase1 → chase2 on its gallery tile and page, keeping the smaller page size.
