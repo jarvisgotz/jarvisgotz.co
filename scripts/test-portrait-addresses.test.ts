@@ -171,7 +171,20 @@ describe("named painting addresses", () => {
     expect(rotating.length).toBeGreaterThan(1);
     expect(rotating.every((item) => item.tileDelay && item.tileInterval)).toBe(true);
     expect(new Set(rotating.map((item) => item.tileDelay)).size).toBe(rotating.length);
-    expect(new Set(rotating.map((item) => item.tileInterval)).size).toBe(rotating.length);
+    const faster = rotating.filter((item) => item.slug !== "joshua-3");
+    expect(faster.map((item) => (item.tileDelay ?? 0) % 4000)).toEqual([1000, 2200, 3400]);
+    expect(new Set(faster.map((item) => (item.tileDelay ?? 0) % 4000)).size).toBe(faster.length);
+  });
+
+  test("the other homepage slideshows share a faster four-second rotation", () => {
+    for (const slug of ["joshua-1", "chase", "clandestino-bali"]) {
+      expect(findPortrait(slug)?.tileInterval).toBe(4000);
+    }
+  });
+
+  test("joshua 3 keeps its existing timing", () => {
+    expect(findPortrait("joshua-3")?.tileInterval).toBe(4800);
+    expect(findPortrait("joshua-3")?.tileDelay).toBe(2400);
   });
 
   test("only the three breakdown pieces carry the project marker", () => {

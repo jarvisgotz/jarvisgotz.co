@@ -120,8 +120,8 @@ export const portraitItems: PortraitItem[] = [
     aspect: "square",
     transparent: true,
     tileImages: joshua1Images,
-    tileDelay: 4200,
-    tileInterval: 6200,
+    tileDelay: 1000,
+    tileInterval: 4000,
     project: {
       description: "",
       slideshow: true,
@@ -161,8 +161,8 @@ export const portraitItems: PortraitItem[] = [
     caption: "acrylic on canvas, 2026",
     aspect: "square",
     tileImages: chaseImages,
-    tileDelay: 3100,
-    tileInterval: 5400,
+    tileDelay: 2200,
+    tileInterval: 4000,
     project: {
       description: "",
       maxWidth: 76,
@@ -179,8 +179,8 @@ export const portraitItems: PortraitItem[] = [
     caption: "mural, 2024",
     aspect: "square",
     tileImages: clandestinoTileImages,
-    tileDelay: 5200,
-    tileInterval: 7100,
+    tileDelay: 3400,
+    tileInterval: 4000,
     project: {
       description: "",
       layout: "mosaic",
