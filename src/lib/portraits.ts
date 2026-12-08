@@ -1,4 +1,3 @@
-import chapterOneAsset from "@/assets/chapter-one.webp.asset.json";
 
 export type PortraitItem = {
   id: string;
@@ -133,13 +132,13 @@ export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-10",
     slug: "chapter-one",
-    src: chapterOneAsset.url,
+    src: "/portraits/chapter-one.webp",
     title: "chapter one",
     caption: "acrylic on canvas, 2024",
     aspect: "square",
     project: {
       description: "",
-      gallery: [{ src: chapterOneAsset.url, caption: "" }],
+      gallery: [{ src: "/portraits/chapter-one.webp", caption: "" }],
     },
   },
   {

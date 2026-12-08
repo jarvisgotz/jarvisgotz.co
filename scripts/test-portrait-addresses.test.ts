@@ -67,6 +67,8 @@ describe("named painting addresses", () => {
     expect(chapterOne?.title).toBe("chapter one");
     expect(chapterOne?.caption).toBe("acrylic on canvas, 2024");
     expect(chapterOne?.project?.gallery).toHaveLength(1);
+    expect(chapterOne?.src).toBe("/portraits/chapter-one.webp");
+    expect(chapterOne?.project?.gallery?.[0]?.src).toBe("/portraits/chapter-one.webp");
   });
 
   test("the gallery runs in the agreed order", () => {
