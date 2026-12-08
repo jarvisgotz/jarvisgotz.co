@@ -41,10 +41,7 @@ export const Route = createFileRoute("/view/$collection/$id")({
 });
 
 function ViewPage() {
-  const { collection, items, index, item } = Route.useLoaderData();
-  const prev = items[(index - 1 + items.length) % items.length];
-  const next = items[(index + 1) % items.length];
-  if (!prev || !next) throw notFound();
+  const { item } = Route.useLoaderData();
   const slides = item.images?.length ? item.images : [item.src];
   const [slide, setSlide] = useState(0);
   useEffect(() => setSlide(0), [item.id]);
@@ -76,27 +73,6 @@ function ViewPage() {
       >
         &larr; back
       </Link>
-
-      <div className="hidden md:flex absolute top-1/2 -translate-y-1/2 left-6">
-        <Link
-          to="/view/$collection/$id"
-          params={{ collection, id: prev.slug }}
-          className="h-10 w-10 flex items-center justify-center rounded-full text-white/50 hover:text-white transition-colors"
-          aria-label="previous"
-        >
-          <span className="text-2xl leading-none">&#8249;</span>
-        </Link>
-      </div>
-      <div className="hidden md:flex absolute top-1/2 -translate-y-1/2 right-6">
-        <Link
-          to="/view/$collection/$id"
-          params={{ collection, id: next.slug }}
-          className="h-10 w-10 flex items-center justify-center rounded-full text-white/50 hover:text-white transition-colors"
-          aria-label="next"
-        >
-          <span className="text-2xl leading-none">&#8250;</span>
-        </Link>
-      </div>
 
       <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10">
         <p className="heading-section text-white">{item.title}</p>
