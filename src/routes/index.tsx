@@ -149,7 +149,7 @@ function GalleryCard({ item }: { item: PortraitItem }) {
     <Link
       {...(item.project
         ? { to: "/project/$id" as const, params: { id: item.slug } }
-        : { to: "/view/$collection/$id" as const, params: { collection: "on-canvas", id: item.slug } })}
+        : { to: "/view/$id" as const, params: { id: item.slug } })}
       className={`group block w-full text-left gallery-item focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
         item.transparent ? "gallery-item--round" : ""
       }`}
