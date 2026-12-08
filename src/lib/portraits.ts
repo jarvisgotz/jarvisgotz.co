@@ -16,7 +16,7 @@ export type PortraitItem = {
   transparent?: boolean;
   /** When set, the home tile crossfades between these pictures instead of showing one. */
   tileImages?: string[];
-  /** Marks the home tile with a small seal saying it opens a full project breakdown. */
+  /** Adds a bold "• project" to the home tile's title, marking a full breakdown page. */
   breakdown?: boolean;
   /** When set, the card opens its own project page instead of the full-screen view. */
   project?: {

@@ -86,4 +86,10 @@ describe("named painting addresses", () => {
         .every((item) => item.tileImages === undefined),
     ).toBe(true);
   });
+
+  test("only the three breakdown pieces carry the project marker", () => {
+    expect(
+      portraitItems.filter((item) => item.breakdown).map((item) => item.slug),
+    ).toEqual(["nursery-bunnies", "marlise", "clandestino-bali"]);
+  });
 });
