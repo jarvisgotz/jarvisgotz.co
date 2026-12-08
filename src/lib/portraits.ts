@@ -2,7 +2,6 @@ import marliseAsset from "@/assets/marlise.webp.asset.json";
 import chase3Asset from "@/assets/chase3.jpg.asset.json";
 import chase1Asset from "@/assets/chase1.jpg.asset.json";
 import chase2Asset from "@/assets/chase2.jpg.asset.json";
-import clandestinoAsset from "@/assets/clandestino-bali.webp.asset.json";
 import chapterOneAsset from "@/assets/chapter-one.webp.asset.json";
 
 export type PortraitItem = {
@@ -143,13 +142,16 @@ export const portraitItems: PortraitItem[] = [
     id: "portrait-09",
     slug: "clandestino-bali",
     breakdown: true,
-    src: clandestinoAsset.url,
+    src: "/portraits/clandestino-bali/clandestino-01.webp",
     title: "clandestino bali",
     caption: "mural, 2024",
     aspect: "square",
     project: {
       description: "",
-      gallery: [{ src: clandestinoAsset.url, caption: "" }],
+      gallery: [1, 2, 3, 4].map((n) => ({
+        src: `/portraits/clandestino-bali/clandestino-0${n}.webp`,
+        caption: "",
+      })),
     },
   },
   {

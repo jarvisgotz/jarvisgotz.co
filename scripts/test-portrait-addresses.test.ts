@@ -37,7 +37,7 @@ describe("named painting addresses", () => {
   });
 
   test("clandestino bali has its own project page", () => {
-    expect(findPortrait("clandestino-bali")?.project?.gallery).toHaveLength(1);
+    expect(findPortrait("clandestino-bali")?.project?.gallery).toHaveLength(4);
   });
 
   test("doorway robin opens a project page using its existing photo", () => {
