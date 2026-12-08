@@ -34,3 +34,4 @@
 - [x] Rename the published Lovable URL from mural-luxe-gallery to jarvisgotz.
 - [x] Replace chase’s original photo with chase3 → chase1 → chase2 on its gallery tile and page, keeping the smaller page size.
 - [x] Complete the missing green rim of joshua 1’s progress photo, cut it out, and rotate it with the finished canvas on the home tile and page.
+- [x] Turn joshua 1’s progress photo four degrees clockwise about the canvas centre so the two slides line up as one painting.
