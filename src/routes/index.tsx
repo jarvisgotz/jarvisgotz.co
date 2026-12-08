@@ -160,7 +160,7 @@ function GalleryCard({ item }: { item: PortraitItem }) {
           grows out of the tile, which zooms without slicing the outline off. */}
       <div
         className={`overflow-hidden ${
-          item.transparent ? "bg-background gallery-frame--round" : "bg-muted"
+          item.transparent ? "bg-transparent gallery-frame--round" : "bg-muted"
         }`}
       >
         {item.tileImages ? (

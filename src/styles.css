@@ -120,6 +120,9 @@
 
   body {
     background-color: var(--color-background);
+    background-image: url("/plaster.webp");
+    background-size: 1200px auto;
+    background-repeat: repeat;
     color: var(--color-foreground);
     caret-color: transparent;
     font-family: var(--font-sans);
