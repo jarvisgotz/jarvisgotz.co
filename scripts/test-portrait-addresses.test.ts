@@ -149,9 +149,9 @@ describe("named painting addresses", () => {
     expect(new Set(rotating.map((item) => item.tileInterval)).size).toBe(rotating.length);
   });
 
-  test("only the four breakdown pieces carry the project marker", () => {
+  test("only the three breakdown pieces carry the project marker", () => {
     expect(
       portraitItems.filter((item) => item.breakdown).map((item) => item.slug),
-    ).toEqual(["nursery-bunnies", "doorway-robin", "clandestino-bali", "marlise"]);
+    ).toEqual(["nursery-bunnies", "clandestino-bali", "marlise"]);
   });
 });
