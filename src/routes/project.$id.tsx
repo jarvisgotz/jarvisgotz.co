@@ -50,11 +50,13 @@ function ProjectPage() {
             </p>
           )}
           <div
-            className={`mx-auto max-w-2xl grid grid-cols-3 items-start gap-3 md:gap-5 ${
+            className={`mx-auto max-w-2xl grid ${
+              project.miniGalleryLayout === "strip" ? "grid-cols-4 gap-2 md:gap-3" : "grid-cols-3 gap-3 md:gap-5"
+            } items-start ${
               project.miniGalleryNote ? "mt-8 md:mt-10" : "mt-12 md:mt-16"
             }`}
           >
-          {project.miniGallery.map((photo) => (
+          {project.miniGallery.map((photo, i) => (
             <figure key={photo.src}>
               <img
                 src={photo.src}
@@ -62,8 +64,15 @@ function ProjectPage() {
                 width={photo.width}
                 height={photo.height}
                 loading="eager"
-                className="block w-full aspect-square object-cover"
+                className={`block w-full object-cover ${
+                  project.miniGalleryLayout === "strip" ? "aspect-[3/4]" : "aspect-square"
+                }`}
               />
+              {project.miniGalleryLayout === "strip" && (
+                <figcaption className="mt-2 text-xs text-muted-foreground tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </figcaption>
+              )}
             </figure>
           ))}
           </div>

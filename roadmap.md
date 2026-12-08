@@ -44,3 +44,4 @@
 - [x] Put the clandestino story above its three small photos, at their width.
 - [x] Align the clandestino story flush at both edges of its margin.
 - [x] Take the project marker off the doorway robin tile.
+- [x] Add marlise preparation photos as a numbered strip above the main picture.

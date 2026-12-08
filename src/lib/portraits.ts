@@ -26,6 +26,8 @@ export type PortraitItem = {
     miniGallery?: { src: string; alt: string; width: number; height: number }[];
     /** A paragraph shown directly above the mini photos, sharing their width. */
     miniGalleryNote?: string;
+    /** "strip" shows the mini photos as a numbered portrait sequence, e.g. preparation stages. */
+    miniGalleryLayout?: "strip";
     /** Display the project gallery as one auto-playing slideshow. */
     slideshow?: boolean;
     /** Pair tall photos and let wide photos span the full gallery width. */
@@ -195,6 +197,13 @@ export const portraitItems: PortraitItem[] = [
     aspect: "square",
     project: {
       description: "",
+      miniGalleryLayout: "strip",
+      miniGallery: [
+        { src: "/portraits/marlise-prep/prep-01.webp", alt: "the canvas half blacked in around a pale centre", width: 600, height: 800 },
+        { src: "/portraits/marlise-prep/prep-02.webp", alt: "the black closing in on the white", width: 600, height: 800 },
+        { src: "/portraits/marlise-prep/prep-03.webp", alt: "only a small white circle left", width: 600, height: 800 },
+        { src: "/portraits/marlise-prep/prep-04.webp", alt: "the canvas fully blacked in", width: 600, height: 800 },
+      ],
       gallery: [
         { src: "/portraits/marlise.webp", caption: "" },
       ],
