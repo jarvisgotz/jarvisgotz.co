@@ -40,6 +40,13 @@ describe("named painting addresses", () => {
     expect(findPortrait("clandestino-bali")?.project?.gallery).toHaveLength(1);
   });
 
+  test("doorway robin opens a project page using its existing photo", () => {
+    expect(findPortrait("doorway-robin")?.project?.gallery).toEqual([
+      { src: "/portraits/doorway-robin.jpg", caption: "" },
+    ]);
+    expect(findPortrait("portrait-05")?.project).toBeDefined();
+  });
+
   test("chapter one is labelled and opens the basic fullscreen view", () => {
     const chapterOne = findPortrait("chapter-one");
     expect(chapterOne?.title).toBe("chapter one");
@@ -87,9 +94,9 @@ describe("named painting addresses", () => {
     ).toBe(true);
   });
 
-  test("only the three breakdown pieces carry the project marker", () => {
+  test("only the four breakdown pieces carry the project marker", () => {
     expect(
       portraitItems.filter((item) => item.breakdown).map((item) => item.slug),
-    ).toEqual(["nursery-bunnies", "clandestino-bali", "marlise"]);
+    ).toEqual(["nursery-bunnies", "doorway-robin", "clandestino-bali", "marlise"]);
   });
 });

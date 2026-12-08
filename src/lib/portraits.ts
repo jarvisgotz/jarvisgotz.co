@@ -91,10 +91,15 @@ export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-05",
     slug: "doorway-robin",
+    breakdown: true,
     src: "/portraits/doorway-robin.jpg",
     title: "doorway robin",
     caption: "acrylic, 2026",
     aspect: "vertical",
+    project: {
+      description: "",
+      gallery: [{ src: "/portraits/doorway-robin.jpg", caption: "" }],
+    },
   },
   {
     id: "portrait-10",
