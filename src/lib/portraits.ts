@@ -206,8 +206,7 @@ export const portraitItems: PortraitItem[] = [
         "this commission called for a custom canvas size of 35x35 inches. after cutting the wood, assembling the frame, stretching, priming, and sanding the canvas, i was ready to get started.",
       miniGallery: [
         {
-          src: "/portraits/marlise-prep/prep-canvas-poster.webp",
-          video: "/portraits/marlise-prep/prep-canvas.mp4",
+          src: "/portraits/marlise-prep/prep-canvas.webp",
           alt: "the freshly primed canvas resting on the table",
           width: 540,
           height: 540,
