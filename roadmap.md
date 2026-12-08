@@ -38,3 +38,4 @@
 - [x] Slide joshua 1’s progress photo down and right so the two slides sit on one painting, and ease the rim paint out so no wall shows inside the outline.
 - [x] Rotate clandestino bali’s tile from the third photo and give its page a mixed-shape mosaic gallery.
 - [x] Make the gallery tile rotations change on different beats so the page never blinks in unison.
+- [x] Lighten the plaster wall behind the whole page and hide the line where it repeats.
