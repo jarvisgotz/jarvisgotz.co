@@ -12,6 +12,9 @@ export const Route = createFileRoute("/view/$id")({
     if (index < 0) throw notFound();
     const item = items[index];
     if (!item) throw notFound();
+    if (item.project) {
+      throw redirect({ to: "/project/$id", params: { id: item.slug }, statusCode: 301 });
+    }
     if (params.id !== item.slug) {
       throw redirect({ to: "/view/$id", params: { id: item.slug }, statusCode: 301 });
     }

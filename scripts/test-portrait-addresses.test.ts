@@ -30,10 +30,10 @@ describe("named painting addresses", () => {
     expect(portraitItems.filter((item) => item.src.includes("dummy-"))).toHaveLength(0);
   });
 
-  test("chase opens the basic fullscreen view, not a project page", () => {
+  test("chase opens its own page", () => {
     const chase = findPortrait("chase");
     expect(chase).toBeDefined();
-    expect(chase?.project).toBeUndefined();
+    expect(chase?.project?.gallery).toHaveLength(1);
   });
 
   test("clandestino bali has its own project page", () => {
@@ -47,11 +47,11 @@ describe("named painting addresses", () => {
     expect(findPortrait("portrait-05")?.project).toBeDefined();
   });
 
-  test("chapter one is labelled and opens the basic fullscreen view", () => {
+  test("chapter one is labelled and opens its own page", () => {
     const chapterOne = findPortrait("chapter-one");
     expect(chapterOne?.title).toBe("chapter one");
     expect(chapterOne?.caption).toBe("acrylic on canvas, 2024");
-    expect(chapterOne?.project).toBeUndefined();
+    expect(chapterOne?.project?.gallery).toHaveLength(1);
   });
 
   test("the gallery runs in the agreed order", () => {

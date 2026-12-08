@@ -108,6 +108,10 @@ export const portraitItems: PortraitItem[] = [
     title: "chapter one",
     caption: "acrylic on canvas, 2024",
     aspect: "square",
+    project: {
+      description: "",
+      gallery: [{ src: chapterOneAsset.url, caption: "" }],
+    },
   },
   {
     id: "portrait-08",
@@ -116,6 +120,10 @@ export const portraitItems: PortraitItem[] = [
     title: "chase",
     caption: "acrylic on canvas, 2026",
     aspect: "square",
+    project: {
+      description: "",
+      gallery: [{ src: chaseAsset.url, caption: "" }],
+    },
   },
   {
     id: "portrait-09",

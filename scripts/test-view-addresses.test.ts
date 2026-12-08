@@ -32,17 +32,13 @@ function thrownRedirect(run: () => unknown): Redirect {
 }
 
 describe("fullscreen addresses", () => {
-  test("a painting opens at /view/<painting> with no collection segment", () => {
-    expect(viewLoader({ id: "doorway-robin" })?.item?.slug).toBe("doorway-robin");
-    expect(viewLoader({ id: "chapter-one" })?.item?.slug).toBe("chapter-one");
-    expect(viewLoader({ id: "chase" })?.item?.slug).toBe("chase");
-  });
-
-  test("an old numeric address moves to the painting's own name", () => {
-    const redirect = thrownRedirect(() => viewLoader({ id: "portrait-05" }));
-    expect(redirect.options?.to).toBe("/view/$id");
-    expect(redirect.options?.params).toEqual({ id: "doorway-robin" });
-    expect(redirect.options?.statusCode).toBe(301);
+  test("every fullscreen address now opens the painting's own page", () => {
+    for (const address of ["doorway-robin", "chapter-one", "chase", "portrait-05"]) {
+      const redirect = thrownRedirect(() => viewLoader({ id: address }));
+      expect(redirect.options?.to).toBe("/project/$id");
+      expect(redirect.options?.statusCode).toBe(301);
+    }
+    expect(thrownRedirect(() => viewLoader({ id: "chase" })).options?.params).toEqual({ id: "chase" });
   });
 
   test("an unknown painting is not found", () => {
