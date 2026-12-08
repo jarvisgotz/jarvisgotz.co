@@ -25,6 +25,8 @@ export type PortraitItem = {
     gallery: { src: string; caption: string }[];
     /** Display the project gallery as one auto-playing slideshow. */
     slideshow?: boolean;
+    /** Pair tall photos and let wide photos span the full gallery width. */
+    layout?: "mosaic";
     /** Show the pictures at this share of the frame, for photos that go soft when enlarged. */
     maxWidth?: number;
   };
@@ -40,6 +42,15 @@ const joshua1Images = [
   "/portraits/joshua-1/round.webp",
   "/portraits/joshua-1/round-progress.webp",
 ];
+const clandestinoImages = [1, 2, 3, 4].map(
+  (n) => `/portraits/clandestino-bali/clandestino-0${n}.webp`,
+);
+const clandestinoTileImages = [
+  clandestinoImages[2],
+  clandestinoImages[3],
+  clandestinoImages[0],
+  clandestinoImages[1],
+].filter((src): src is string => Boolean(src));
 
 export const portraitItems: PortraitItem[] = [
   {
@@ -142,16 +153,15 @@ export const portraitItems: PortraitItem[] = [
     id: "portrait-09",
     slug: "clandestino-bali",
     breakdown: true,
-    src: "/portraits/clandestino-bali/clandestino-01.webp",
+    src: clandestinoTileImages[0] ?? "/portraits/clandestino-bali/clandestino-03.webp",
     title: "clandestino bali",
     caption: "mural, 2024",
     aspect: "square",
+    tileImages: clandestinoTileImages,
     project: {
       description: "",
-      gallery: [1, 2, 3, 4].map((n) => ({
-        src: `/portraits/clandestino-bali/clandestino-0${n}.webp`,
-        caption: "",
-      })),
+      layout: "mosaic",
+      gallery: clandestinoImages.map((src) => ({ src, caption: "" })),
     },
   },
   {

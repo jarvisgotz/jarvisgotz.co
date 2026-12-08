@@ -42,7 +42,23 @@ function ProjectPage() {
         )}
       </header>
 
-      {project.slideshow ? (
+      {project.layout === "mosaic" ? (
+        <div className="mx-auto max-w-6xl mt-16 md:mt-24 grid gap-6 md:grid-cols-2 md:gap-8">
+          {project.gallery.map((g, i) => (
+            <figure key={g.src} className={i >= 2 ? "md:col-span-2" : undefined}>
+              <img
+                src={g.src}
+                alt={g.caption ? `${item.title} — ${g.caption}` : item.title}
+                loading={i === 0 ? "eager" : "lazy"}
+                className="block w-full h-auto"
+              />
+              {g.caption && (
+                <figcaption className="label-uppercase mt-4 text-center">{g.caption}</figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      ) : project.slideshow ? (
         <figure className={`mx-auto w-full mt-12 md:mt-16 ${project.maxWidth ? "max-w-5xl" : "max-w-3xl"}`}>
           <div className="mx-auto" style={project.maxWidth ? { maxWidth: `${project.maxWidth}%` } : undefined}>
           <Slideshow

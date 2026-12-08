@@ -36,3 +36,4 @@
 - [x] Complete the missing green rim of joshua 1’s progress photo, cut it out, and rotate it with the finished canvas on the home tile and page.
 - [x] Turn joshua 1’s progress photo four degrees clockwise about the canvas centre so the two slides line up as one painting.
 - [x] Slide joshua 1’s progress photo down and right so the two slides sit on one painting, and ease the rim paint out so no wall shows inside the outline.
+- [x] Rotate clandestino bali’s tile from the third photo and give its page a mixed-shape mosaic gallery.

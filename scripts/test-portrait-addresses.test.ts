@@ -36,8 +36,23 @@ describe("named painting addresses", () => {
     expect(chase?.project?.gallery).toHaveLength(3);
   });
 
-  test("clandestino bali has its own project page", () => {
-    expect(findPortrait("clandestino-bali")?.project?.gallery).toHaveLength(4);
+  test("clandestino bali rotates all four photos from the third and has its own mosaic", () => {
+    const clandestino = findPortrait("clandestino-bali");
+    expect(clandestino?.tileImages?.map((src) => src.split("/").at(-1))).toEqual([
+      "clandestino-03.webp",
+      "clandestino-04.webp",
+      "clandestino-01.webp",
+      "clandestino-02.webp",
+    ]);
+    expect(clandestino?.src).toBe(clandestino?.tileImages?.[0]);
+    expect(clandestino?.project?.gallery.map((entry) => entry.src.split("/").at(-1))).toEqual([
+      "clandestino-01.webp",
+      "clandestino-02.webp",
+      "clandestino-03.webp",
+      "clandestino-04.webp",
+    ]);
+    expect(clandestino?.project?.layout).toBe("mosaic");
+    expect(clandestino?.project?.slideshow).toBeUndefined();
   });
 
   test("doorway robin opens a project page using its existing photo", () => {
@@ -105,7 +120,7 @@ describe("named painting addresses", () => {
   test("no other tile rotates", () => {
     expect(
       portraitItems
-        .filter((item) => !["joshua-3", "chase", "joshua-1"].includes(item.slug))
+        .filter((item) => !["joshua-3", "chase", "joshua-1", "clandestino-bali"].includes(item.slug))
         .every((item) => item.tileImages === undefined),
     ).toBe(true);
   });
