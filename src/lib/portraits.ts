@@ -1,4 +1,3 @@
-import marliseAsset from "@/assets/marlise.webp.asset.json";
 import chase3Asset from "@/assets/chase3.jpg.asset.json";
 import chase1Asset from "@/assets/chase1.jpg.asset.json";
 import chase2Asset from "@/assets/chase2.jpg.asset.json";
@@ -180,14 +179,14 @@ export const portraitItems: PortraitItem[] = [
     id: "portrait-07",
     slug: "marlise",
     breakdown: true,
-    src: marliseAsset.url,
+    src: "/portraits/marlise.webp",
     title: "marlise",
     caption: "acrylic on canvas, 2026",
     aspect: "square",
     project: {
       description: "",
       gallery: [
-        { src: marliseAsset.url, caption: "" },
+        { src: "/portraits/marlise.webp", caption: "" },
       ],
     },
   },
