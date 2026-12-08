@@ -76,6 +76,25 @@ describe("named painting addresses", () => {
     }
   });
 
+  test("the marlise preparation row is the clip and the underdrawing only", () => {
+    const item = findPortrait("marlise");
+    const mini = item?.project?.miniGallery;
+    expect(mini?.map((photo) => photo.src)).toEqual([
+      "/portraits/marlise-prep/prep-canvas-poster.webp",
+      "/portraits/marlise-prep/prep-underdrawing.webp",
+    ]);
+    expect(mini?.[0]?.video).toBe("/portraits/marlise-prep/prep-canvas.mp4");
+    expect(mini?.[1]?.video).toBeUndefined();
+    expect(item?.project?.miniGalleryNote).toBe(
+      "this commission called for a custom canvas size of 35x35 inches. after cutting the wood, assembling the frame, stretching, priming, and sanding the canvas, i was ready to get started.",
+    );
+    for (const photo of mini ?? []) {
+      expect(item?.tileImages ?? []).not.toContain(photo.src);
+      expect(item?.tileImages ?? []).not.toContain(photo.video);
+      expect(item?.project?.gallery.map((entry) => entry.src)).not.toContain(photo.src);
+    }
+  });
+
   test("chapter one is labelled and opens its own page", () => {
     const chapterOne = findPortrait("chapter-one");
     expect(chapterOne?.title).toBe("chapter one");

@@ -51,27 +51,35 @@ function ProjectPage() {
           )}
           <div
             className={`mx-auto max-w-2xl grid ${
-              project.miniGalleryLayout === "strip" ? "grid-cols-4 gap-2 md:gap-3" : "grid-cols-3 gap-3 md:gap-5"
-            } items-start ${
+              project.miniGallery.length === 2 ? "grid-cols-2" : "grid-cols-3"
+            } gap-3 md:gap-5 items-start ${
               project.miniGalleryNote ? "mt-8 md:mt-10" : "mt-12 md:mt-16"
             }`}
           >
-          {project.miniGallery.map((photo, i) => (
+          {project.miniGallery.map((photo) => (
             <figure key={photo.src}>
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                loading="eager"
-                className={`block w-full object-cover ${
-                  project.miniGalleryLayout === "strip" ? "aspect-[3/4]" : "aspect-square"
-                }`}
-              />
-              {project.miniGalleryLayout === "strip" && (
-                <figcaption className="mt-2 text-xs text-muted-foreground tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </figcaption>
+              {photo.video ? (
+                <video
+                  src={photo.video}
+                  poster={photo.src}
+                  aria-label={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="block w-full aspect-square object-cover"
+                />
+              ) : (
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="eager"
+                  className="block w-full aspect-square object-cover"
+                />
               )}
             </figure>
           ))}

@@ -23,11 +23,16 @@ export type PortraitItem = {
     description: string;
     gallery: { src: string; caption: string }[];
     /** Small supporting photos, excluded from the home tile rotation. */
-    miniGallery?: { src: string; alt: string; width: number; height: number }[];
+    miniGallery?: {
+      src: string;
+      alt: string;
+      width: number;
+      height: number;
+      /** Optional looping clip played in place of the still image. */
+      video?: string;
+    }[];
     /** A paragraph shown directly above the mini photos, sharing their width. */
     miniGalleryNote?: string;
-    /** "strip" shows the mini photos as a numbered portrait sequence, e.g. preparation stages. */
-    miniGalleryLayout?: "strip";
     /** Display the project gallery as one auto-playing slideshow. */
     slideshow?: boolean;
     /** Pair tall photos and let wide photos span the full gallery width. */
@@ -197,12 +202,22 @@ export const portraitItems: PortraitItem[] = [
     aspect: "square",
     project: {
       description: "",
-      miniGalleryLayout: "strip",
+      miniGalleryNote:
+        "this commission called for a custom canvas size of 35x35 inches. after cutting the wood, assembling the frame, stretching, priming, and sanding the canvas, i was ready to get started.",
       miniGallery: [
-        { src: "/portraits/marlise-prep/prep-01.webp", alt: "the canvas half blacked in around a pale centre", width: 600, height: 800 },
-        { src: "/portraits/marlise-prep/prep-02.webp", alt: "the black closing in on the white", width: 600, height: 800 },
-        { src: "/portraits/marlise-prep/prep-03.webp", alt: "only a small white circle left", width: 600, height: 800 },
-        { src: "/portraits/marlise-prep/prep-04.webp", alt: "the canvas fully blacked in", width: 600, height: 800 },
+        {
+          src: "/portraits/marlise-prep/prep-canvas-poster.webp",
+          video: "/portraits/marlise-prep/prep-canvas.mp4",
+          alt: "the freshly primed canvas resting on the table",
+          width: 540,
+          height: 540,
+        },
+        {
+          src: "/portraits/marlise-prep/prep-underdrawing.webp",
+          alt: "the underdrawing on the black canvas",
+          width: 600,
+          height: 600,
+        },
       ],
       gallery: [
         { src: "/portraits/marlise.webp", caption: "" },
