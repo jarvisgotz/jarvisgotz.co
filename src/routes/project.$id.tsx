@@ -51,7 +51,9 @@ function ProjectPage() {
           )}
           <div
             className={`mx-auto max-w-2xl grid ${
-              project.miniGallery.length === 2 ? "grid-cols-2" : "grid-cols-3"
+              (project.miniGalleryColumns ?? (project.miniGallery.length === 2 ? 2 : 3)) === 2
+                ? "grid-cols-2"
+                : "grid-cols-3"
             } gap-3 md:gap-5 items-start ${
               project.miniGalleryNote ? "mt-8 md:mt-10" : "mt-12 md:mt-16"
             }`}

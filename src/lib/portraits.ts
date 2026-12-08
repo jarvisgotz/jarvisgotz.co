@@ -33,6 +33,8 @@ export type PortraitItem = {
     }[];
     /** A paragraph shown directly above the mini photos, sharing their width. */
     miniGalleryNote?: string;
+    /** How many mini photos sit in one row; the rest continue underneath. */
+    miniGalleryColumns?: 2 | 3;
     /** Display the project gallery as one auto-playing slideshow. */
     slideshow?: boolean;
     /** Pair tall photos and let wide photos span the full gallery width. */
@@ -204,6 +206,7 @@ export const portraitItems: PortraitItem[] = [
       description: "",
       miniGalleryNote:
         "this commission called for a custom canvas size of 35x35 inches. after cutting the wood, assembling the frame, stretching, priming, and sanding the canvas, i was ready to get started.",
+      miniGalleryColumns: 2,
       miniGallery: [
         {
           src: "/portraits/marlise-prep/prep-canvas.webp",
@@ -214,6 +217,12 @@ export const portraitItems: PortraitItem[] = [
         {
           src: "/portraits/marlise-prep/prep-underdrawing.webp",
           alt: "the underdrawing on the black canvas",
+          width: 600,
+          height: 600,
+        },
+        {
+          src: "/portraits/marlise-prep/prep-detail.webp",
+          alt: "a close-up of the painted eye on the black canvas",
           width: 600,
           height: 600,
         },

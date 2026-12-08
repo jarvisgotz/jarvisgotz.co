@@ -76,16 +76,20 @@ describe("named painting addresses", () => {
     }
   });
 
-  test("the marlise preparation row is the primed canvas and the underdrawing as stills", () => {
+  test("the marlise preparation row is three stills, two across with the third underneath", () => {
     const item = findPortrait("marlise");
     const mini = item?.project?.miniGallery;
     expect(mini?.map((photo) => photo.src)).toEqual([
       "/portraits/marlise-prep/prep-canvas.webp",
       "/portraits/marlise-prep/prep-underdrawing.webp",
+      "/portraits/marlise-prep/prep-detail.webp",
     ]);
-    // the clip is not played: the row shows its first frame as a still
+    // two across, so the third photo sits below the first two rather than beside them
+    expect(item?.project?.miniGalleryColumns).toBe(2);
+    // no clip is played: the row shows stills only
     expect(mini?.[0]?.video).toBeUndefined();
     expect(mini?.[1]?.video).toBeUndefined();
+    expect(mini?.[2]?.video).toBeUndefined();
     expect(item?.project?.miniGalleryNote).toBe(
       "this commission called for a custom canvas size of 35x35 inches. after cutting the wood, assembling the frame, stretching, priming, and sanding the canvas, i was ready to get started.",
     );
