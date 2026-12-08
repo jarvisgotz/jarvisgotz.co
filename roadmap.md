@@ -31,3 +31,4 @@
 - [x] Make the nursery bunnies tile bigger, stretched across the centre and right columns.
 - [x] Swap doorway robin and marlise.
 - [x] Use the uploaded round cutout for both joshua 1 pictures.
+- [ ] Rename the published Lovable URL from mural-luxe-gallery to jarvisgotz.
