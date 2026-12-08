@@ -1,5 +1,6 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { Footer } from "@/components/Footer";
+import { useScrollMemory } from "@/hooks/useScrollMemory";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -56,6 +57,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
+  useScrollMemory();
+
   return (
     <>
       <main>

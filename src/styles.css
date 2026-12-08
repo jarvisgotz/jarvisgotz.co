@@ -109,6 +109,15 @@
     border-color: var(--color-border);
   }
 
+  /* The gallery's column count is only known once the page is in the browser,
+     so the page reflows once on arrival. Scroll anchoring treats that reflow as
+     a reason to drag the viewport along with it, which throws away the position
+     a back navigation had just put you back at. */
+  html,
+  body {
+    overflow-anchor: none;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
