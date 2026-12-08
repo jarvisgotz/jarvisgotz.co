@@ -45,7 +45,7 @@ function ProjectPage() {
       {project.miniGallery && (
         <>
           {project.miniGalleryNote && (
-            <p className="mx-auto max-w-2xl mt-12 md:mt-16 text-muted-foreground leading-relaxed">
+            <p className="mx-auto max-w-2xl mt-12 md:mt-16 text-muted-foreground leading-relaxed text-justify hyphens-auto">
               {project.miniGalleryNote}
             </p>
           )}

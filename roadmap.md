@@ -42,3 +42,4 @@
 - [x] Add three small supporting photos to clandestino’s project gallery without changing its slideshow.
 - [x] Make the three clandestino mini photos square and move them above the main gallery.
 - [x] Put the clandestino story above its three small photos, at their width.
+- [x] Align the clandestino story flush at both edges of its margin.
