@@ -105,19 +105,12 @@ export const portraitItems: PortraitItem[] = [
     aspect: "square",
   },
   {
-    id: "portrait-07",
-    slug: "marlise",
-    breakdown: true,
-    src: marliseAsset.url,
-    title: "marlise",
+    id: "portrait-08",
+    slug: "chase",
+    src: chaseAsset.url,
+    title: "chase",
     caption: "acrylic on canvas, 2026",
     aspect: "square",
-    project: {
-      description: "",
-      gallery: [
-        { src: marliseAsset.url, caption: "" },
-      ],
-    },
   },
   {
     id: "portrait-09",
@@ -133,12 +126,19 @@ export const portraitItems: PortraitItem[] = [
     },
   },
   {
-    id: "portrait-08",
-    slug: "chase",
-    src: chaseAsset.url,
-    title: "chase",
+    id: "portrait-07",
+    slug: "marlise",
+    breakdown: true,
+    src: marliseAsset.url,
+    title: "marlise",
     caption: "acrylic on canvas, 2026",
     aspect: "square",
+    project: {
+      description: "",
+      gallery: [
+        { src: marliseAsset.url, caption: "" },
+      ],
+    },
   },
 ];
 

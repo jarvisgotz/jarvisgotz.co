@@ -47,16 +47,16 @@ describe("named painting addresses", () => {
     expect(chapterOne?.project).toBeUndefined();
   });
 
-  test("chapter one takes chase's old slot and chase moves last", () => {
+  test("the gallery runs in the agreed order", () => {
     expect(portraitItems.map((item) => item.slug)).toEqual([
       "joshua-3",
       "nursery-bunnies",
       "joshua-1",
       "doorway-robin",
       "chapter-one",
-      "marlise",
-      "clandestino-bali",
       "chase",
+      "clandestino-bali",
+      "marlise",
     ]);
   });
 
@@ -90,6 +90,6 @@ describe("named painting addresses", () => {
   test("only the three breakdown pieces carry the project marker", () => {
     expect(
       portraitItems.filter((item) => item.breakdown).map((item) => item.slug),
-    ).toEqual(["nursery-bunnies", "marlise", "clandestino-bali"]);
+    ).toEqual(["nursery-bunnies", "clandestino-bali", "marlise"]);
   });
 });
