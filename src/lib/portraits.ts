@@ -37,6 +37,10 @@ export const portraitIntro = {
 };
 
 const chaseImages = [chase3Asset.url, chase1Asset.url, chase2Asset.url];
+const joshua1Images = [
+  "/portraits/joshua-1/round.webp",
+  "/portraits/joshua-1/round-progress.webp",
+];
 
 export const portraitItems: PortraitItem[] = [
   {
@@ -82,16 +86,17 @@ export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-02",
     slug: "joshua-1",
-    src: "/portraits/joshua-1/round.webp",
+    src: joshua1Images[0] ?? "/portraits/joshua-1/round.webp",
     title: "joshua 1",
     caption: "acrylic on canvas, 2025",
     aspect: "square",
     transparent: true,
+    tileImages: joshua1Images,
     project: {
       description: "",
-      gallery: [
-        { src: "/portraits/joshua-1/round.webp", caption: "the finished canvas" },
-      ],
+      slideshow: true,
+      maxWidth: 100,
+      gallery: joshua1Images.map((src) => ({ src, caption: "" })),
     },
   },
   {

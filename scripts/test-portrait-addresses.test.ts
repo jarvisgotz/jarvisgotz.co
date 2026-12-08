@@ -67,12 +67,15 @@ describe("named painting addresses", () => {
     ]);
   });
 
-  test("both joshua 1 pictures use the round cutout", () => {
+  test("joshua 1 rotates the finished cutout and the completed progress cutout on both views", () => {
     const joshua1 = findPortrait("joshua-1");
     expect(joshua1?.src).toBe("/portraits/joshua-1/round.webp");
-    expect(joshua1?.project?.gallery.map((entry) => entry.src)).toEqual([
+    expect(joshua1?.tileImages).toEqual([
       "/portraits/joshua-1/round.webp",
+      "/portraits/joshua-1/round-progress.webp",
     ]);
+    expect(joshua1?.project?.gallery.map((entry) => entry.src)).toEqual(joshua1?.tileImages);
+    expect(joshua1?.project?.slideshow).toBe(true);
     expect(joshua1?.transparent).toBe(true);
   });
 
@@ -102,7 +105,7 @@ describe("named painting addresses", () => {
   test("no other tile rotates", () => {
     expect(
       portraitItems
-        .filter((item) => item.slug !== "joshua-3" && item.slug !== "chase")
+        .filter((item) => !["joshua-3", "chase", "joshua-1"].includes(item.slug))
         .every((item) => item.tileImages === undefined),
     ).toBe(true);
   });

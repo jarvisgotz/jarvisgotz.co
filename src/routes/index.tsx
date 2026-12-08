@@ -171,9 +171,7 @@ function GalleryCard({ item }: { item: PortraitItem }) {
             images={item.tileImages}
             alt={item.title}
             className="w-full"
-            imageClassName={`object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]${
-              item.transparent ? "" : " group-hover:scale-[1.03]"
-            }`}
+            imageClassName="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
             interval={4500}
             fadeDuration={1200}
             loading="lazy"
@@ -184,9 +182,7 @@ function GalleryCard({ item }: { item: PortraitItem }) {
             src={item.src}
             alt={item.title}
             loading="lazy"
-            className={`w-full h-auto object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]${
-              item.transparent ? "" : " group-hover:scale-[1.03]"
-            }`}
+            className="w-full h-auto object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
           />
         )}
       </div>
