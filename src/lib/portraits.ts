@@ -121,7 +121,7 @@ export const portraitItems: PortraitItem[] = [
     transparent: true,
     tileImages: joshua1Images,
     tileDelay: 1000,
-    tileInterval: 4000,
+    tileInterval: 3000,
     project: {
       description: "",
       slideshow: true,
@@ -162,7 +162,7 @@ export const portraitItems: PortraitItem[] = [
     aspect: "square",
     tileImages: chaseImages,
     tileDelay: 2200,
-    tileInterval: 4000,
+    tileInterval: 3000,
     project: {
       description: "",
       maxWidth: 76,
@@ -180,7 +180,7 @@ export const portraitItems: PortraitItem[] = [
     aspect: "square",
     tileImages: clandestinoTileImages,
     tileDelay: 3400,
-    tileInterval: 4000,
+    tileInterval: 3000,
     project: {
       description: "",
       layout: "mosaic",
