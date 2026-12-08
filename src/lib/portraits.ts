@@ -124,7 +124,7 @@ export const portraitItems: PortraitItem[] = [
     aspect: "square",
     project: {
       description: "",
-      maxWidth: 82,
+      maxWidth: 76,
       gallery: [{ src: chaseAsset.url, caption: "" }],
     },
   },
