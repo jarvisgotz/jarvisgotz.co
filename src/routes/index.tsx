@@ -157,6 +157,7 @@ function GalleryCard({ item }: { item: PortraitItem }) {
       {/* Transparent cutouts are painted right up to the edge of their canvas,
           so the picture itself never grows inside its frame: instead the frame
           grows out of the tile, which zooms without slicing the outline off. */}
+      <div className="relative">
       <div
         className={`overflow-hidden ${
           item.transparent ? "bg-background gallery-frame--round" : "bg-muted"
@@ -188,6 +189,17 @@ function GalleryCard({ item }: { item: PortraitItem }) {
             }`}
           />
         )}
+      </div>
+      {item.breakdown && (
+        <span
+          aria-label="full project breakdown"
+          className="pointer-events-none absolute bottom-3 right-3 md:bottom-4 md:right-4 flex h-16 w-16 md:h-20 md:w-20 -rotate-12 items-center justify-center rounded-full bg-foreground text-background text-center text-[10px] md:text-xs leading-tight tracking-wide"
+        >
+          the
+          <br />
+          process
+        </span>
+      )}
       </div>
       <div className="mt-4 px-1">
         <p className="heading-section text-foreground text-base md:text-lg">

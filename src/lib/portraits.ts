@@ -16,6 +16,8 @@ export type PortraitItem = {
   transparent?: boolean;
   /** When set, the home tile crossfades between these pictures instead of showing one. */
   tileImages?: string[];
+  /** Marks the home tile with a small seal saying it opens a full project breakdown. */
+  breakdown?: boolean;
   /** When set, the card opens its own project page instead of the full-screen view. */
   project?: {
     description: string;
@@ -58,6 +60,7 @@ export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-01",
     slug: "nursery-bunnies",
+    breakdown: true,
     src: "/portraits/nursery-bunnies.jpg",
     title: "nursery bunnies",
     caption: "acrylic, 2026",
@@ -104,6 +107,7 @@ export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-07",
     slug: "marlise",
+    breakdown: true,
     src: marliseAsset.url,
     title: "marlise",
     caption: "acrylic on canvas, 2026",
@@ -118,6 +122,7 @@ export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-09",
     slug: "clandestino-bali",
+    breakdown: true,
     src: clandestinoAsset.url,
     title: "clandestino bali",
     caption: "mural, 2024",
