@@ -1,6 +1,3 @@
-import chase3Asset from "@/assets/chase3.jpg.asset.json";
-import chase1Asset from "@/assets/chase1.jpg.asset.json";
-import chase2Asset from "@/assets/chase2.jpg.asset.json";
 import chapterOneAsset from "@/assets/chapter-one.webp.asset.json";
 
 export type PortraitItem = {
@@ -40,7 +37,11 @@ export const portraitIntro = {
   lead: "commissioned portraits, painted from life and memory. each piece is built to hold the sitter — their posture, light, and quietest expression.",
 };
 
-const chaseImages = [chase3Asset.url, chase1Asset.url, chase2Asset.url];
+const chaseImages = [
+  "/portraits/chase/chase3.webp",
+  "/portraits/chase/chase1.webp",
+  "/portraits/chase/chase2.webp",
+];
 const joshua1Images = [
   "/portraits/joshua-1/round.webp",
   "/portraits/joshua-1/round-progress.webp",
@@ -144,7 +145,7 @@ export const portraitItems: PortraitItem[] = [
   {
     id: "portrait-08",
     slug: "chase",
-    src: chase3Asset.url,
+    src: chaseImages[0] ?? "/portraits/chase/chase3.webp",
     title: "chase",
     caption: "acrylic on canvas, 2026",
     aspect: "square",

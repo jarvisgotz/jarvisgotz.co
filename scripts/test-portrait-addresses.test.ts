@@ -108,7 +108,7 @@ describe("named painting addresses", () => {
     const chase = findPortrait("chase");
     const images = chase?.tileImages;
     expect(images?.map((src) => src.split("/").at(-1))).toEqual([
-      "chase3.jpg", "chase1.jpg", "chase2.jpg",
+      "chase3.webp", "chase1.webp", "chase2.webp",
     ]);
     expect(chase?.src).toBe(images?.[0]);
     expect(chase?.project?.gallery.map((entry) => entry.src)).toEqual(images);
