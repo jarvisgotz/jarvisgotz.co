@@ -11,3 +11,4 @@
 - Every painting opens a `/project/<slug>` page; `/view/<slug>` and `/view/on-canvas/<slug>` redirect permanently so old links keep working.
 - Keep hero slideshow photos cropped to their painted canvas with no wall margin at the edges, and let a slide carry its own vertical framing when a fullscreen crop would otherwise clip the sitters; `scripts/test-hero-edges.py` guards the pink canvas.
 - Reuse one ordered image list for matching tile and project carousels; project slideshows follow the artwork aspect and preserve optional width limits so replacement photos do not change framing.
+- Keep small supporting project photos in an optional miniGallery separate from main gallery and tile images so additions do not alter slideshow rotation; ship optimized exports in public with retained asset pointers for portable hosting.

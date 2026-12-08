@@ -90,6 +90,22 @@ function ProjectPage() {
           ))}
         </div>
       )}
+      {project.miniGallery && (
+        <div className="mx-auto max-w-2xl mt-12 md:mt-16 grid grid-cols-3 items-start gap-3 md:gap-5">
+          {project.miniGallery.map((photo) => (
+            <figure key={photo.src}>
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+                className="block w-full h-auto"
+              />
+            </figure>
+          ))}
+        </div>
+      )}
     </main>
   );
 }

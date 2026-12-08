@@ -22,6 +22,8 @@ export type PortraitItem = {
   project?: {
     description: string;
     gallery: { src: string; caption: string }[];
+    /** Small supporting photos, excluded from the home tile rotation. */
+    miniGallery?: { src: string; alt: string; width: number; height: number }[];
     /** Display the project gallery as one auto-playing slideshow. */
     slideshow?: boolean;
     /** Pair tall photos and let wide photos span the full gallery width. */
@@ -173,6 +175,11 @@ export const portraitItems: PortraitItem[] = [
       description: "",
       layout: "mosaic",
       gallery: clandestinoImages.map((src) => ({ src, caption: "" })),
+      miniGallery: [
+        { src: "/portraits/clandestino-bali/clandestino-evening.webp", alt: "an evening at clandestino bali", width: 800, height: 800 },
+        { src: "/portraits/clandestino-bali/clandestino-dog.webp", alt: "a dog in front of the clandestino mural", width: 800, height: 800 },
+        { src: "/portraits/clandestino-bali/clandestino-terrace.webp", alt: "the terrace at clandestino bali", width: 800, height: 600 },
+      ],
     },
   },
   {

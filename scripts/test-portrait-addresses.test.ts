@@ -62,6 +62,20 @@ describe("named painting addresses", () => {
     expect(findPortrait("portrait-05")?.project).toBeDefined();
   });
 
+  test("the three new clandestino photos belong only to the mini gallery", () => {
+    const item = findPortrait("clandestino-bali");
+    const mini = item?.project?.miniGallery;
+    expect(mini?.map((photo) => photo.src)).toEqual([
+      "/portraits/clandestino-bali/clandestino-evening.webp",
+      "/portraits/clandestino-bali/clandestino-dog.webp",
+      "/portraits/clandestino-bali/clandestino-terrace.webp",
+    ]);
+    for (const photo of mini ?? []) {
+      expect(item?.tileImages).not.toContain(photo.src);
+      expect(item?.project?.gallery.map((entry) => entry.src)).not.toContain(photo.src);
+    }
+  });
+
   test("chapter one is labelled and opens its own page", () => {
     const chapterOne = findPortrait("chapter-one");
     expect(chapterOne?.title).toBe("chapter one");

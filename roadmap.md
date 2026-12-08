@@ -39,3 +39,4 @@
 - [x] Rotate clandestino bali’s tile from the third photo and give its page a mixed-shape mosaic gallery.
 - [x] Make the gallery tile rotations change on different beats so the page never blinks in unison.
 - [x] Lighten the plaster wall behind the whole page and hide the line where it repeats.
+- [x] Add three small supporting photos to clandestino’s project gallery without changing its slideshow.
