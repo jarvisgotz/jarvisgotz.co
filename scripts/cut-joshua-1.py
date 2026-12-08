@@ -43,8 +43,6 @@ finished = Image.open(Path(__file__).resolve().parents[1] /
 # The photo also sits a little north-west of the finished one, so the crop window
 # slides the other way: that lands the painted disc on the outline the finished
 # cutout already uses, and the two slides crossfade without the sitters sliding.
-# Zooming the window in a touch makes the disc a little larger than the outline,
-# so the photo's own background cannot show inside it.
 cw0, ch0 = right - left, bottom - top
 cw, ch = cw0 / args.zoom, ch0 / args.zoom
 sx, sy = cw / finished.width, ch / finished.height
@@ -71,10 +69,9 @@ mapy = (yy + push * gy / n).astype(np.float32)
 canvas = Image.fromarray(cv2.remap(np.asarray(canvas.convert("RGB")), mapx, mapy,
                                    cv2.INTER_LANCZOS4,
                                    borderMode=cv2.BORDER_REFLECT)).convert("RGBA")
-# Sliding the picture leaves the photo's own canvas edge a little inside the
-# finished outline along one side, which would read as a crescent of wall. Push
-# the adjacent paint outward into that band: it is rim background, nowhere near
-# the sitters, and it keeps the fade showing one continuous canvas.
+# The push leaves a trace of the photo's own background where the wall used to
+# show. Carry the rim's paint across it: it is rim background, nowhere near the
+# sitters, and it keeps the fade showing one continuous canvas.
 alpha = np.asarray(finished.getchannel("A")) > 127
 base = np.asarray(canvas.convert("RGB")).astype(np.float32)
 R, G, B = base[:, :, 0], base[:, :, 1], base[:, :, 2]
