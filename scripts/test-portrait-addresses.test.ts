@@ -125,6 +125,14 @@ describe("named painting addresses", () => {
     ).toBe(true);
   });
 
+  test("rotating tiles change at different beats", () => {
+    const rotating = portraitItems.filter((item) => item.tileImages);
+    expect(rotating.length).toBeGreaterThan(1);
+    expect(rotating.every((item) => item.tileDelay && item.tileInterval)).toBe(true);
+    expect(new Set(rotating.map((item) => item.tileDelay)).size).toBe(rotating.length);
+    expect(new Set(rotating.map((item) => item.tileInterval)).size).toBe(rotating.length);
+  });
+
   test("only the four breakdown pieces carry the project marker", () => {
     expect(
       portraitItems.filter((item) => item.breakdown).map((item) => item.slug),

@@ -172,7 +172,8 @@ function GalleryCard({ item }: { item: PortraitItem }) {
             alt={item.title}
             className="w-full"
             imageClassName="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            interval={4500}
+            interval={item.tileInterval ?? 4500}
+            startDelay={item.tileDelay}
             fadeDuration={1200}
             loading="lazy"
             controls={false}

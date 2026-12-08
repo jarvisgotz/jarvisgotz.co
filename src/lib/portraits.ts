@@ -17,6 +17,10 @@ export type PortraitItem = {
   transparent?: boolean;
   /** When set, the home tile crossfades between these pictures instead of showing one. */
   tileImages?: string[];
+  /** How long each picture holds in the rotating tile. */
+  tileInterval?: number;
+  /** How long the tile's first picture holds, so tiles on one page change at different beats. */
+  tileDelay?: number;
   /** Adds a bold "• project" to the home tile's title, marking a full breakdown page. */
   breakdown?: boolean;
   /** When set, the card opens its own project page instead of the full-screen view. */
@@ -64,6 +68,8 @@ export const portraitItems: PortraitItem[] = [
       "/portraits/joshua-3/aligned/blueboy-final.jpg",
       "/portraits/joshua-3/aligned/blueboy-01.jpg",
     ],
+    tileDelay: 2400,
+    tileInterval: 4800,
     project: {
       description: "",
       slideshow: true,
@@ -102,6 +108,8 @@ export const portraitItems: PortraitItem[] = [
     aspect: "square",
     transparent: true,
     tileImages: joshua1Images,
+    tileDelay: 4200,
+    tileInterval: 6200,
     project: {
       description: "",
       slideshow: true,
@@ -142,6 +150,8 @@ export const portraitItems: PortraitItem[] = [
     caption: "acrylic on canvas, 2026",
     aspect: "square",
     tileImages: chaseImages,
+    tileDelay: 3100,
+    tileInterval: 5400,
     project: {
       description: "",
       maxWidth: 76,
@@ -158,6 +168,8 @@ export const portraitItems: PortraitItem[] = [
     caption: "mural, 2024",
     aspect: "square",
     tileImages: clandestinoTileImages,
+    tileDelay: 5200,
+    tileInterval: 7100,
     project: {
       description: "",
       layout: "mosaic",

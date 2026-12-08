@@ -9,6 +9,8 @@ type SlideshowProps = {
   className?: string;
   imageClassName?: string;
   interval?: number;
+  /** How long the first picture holds before the first change, for tiles that should not blink in step. */
+  startDelay?: number;
   fadeDuration?: number;
   width?: number;
   height?: number;
@@ -23,6 +25,7 @@ export function Slideshow({
   className = "",
   imageClassName = "object-cover",
   interval = 4000,
+  startDelay,
   fadeDuration = 1000,
   width,
   height,
@@ -31,6 +34,7 @@ export function Slideshow({
 }: SlideshowProps) {
   const [{ index, previousIndex }, setSlide] = useState({ index: 0, previousIndex: -1 });
   const touchStartX = useRef<number | null>(null);
+  const firstChange = useRef(true);
 
   const go = (dir: number) => {
     if (images.length < 2) return;
@@ -42,15 +46,18 @@ export function Slideshow({
 
   useEffect(() => {
     if (images.length < 2) return;
-    const id = window.setInterval(
-      () => setSlide((current) => ({
+    // The first picture holds for its own length of time, so several slideshows
+    // on one page can start changing at different beats instead of in step.
+    const hold = firstChange.current ? startDelay ?? interval : interval;
+    const id = window.setTimeout(() => {
+      firstChange.current = false;
+      setSlide((current) => ({
         index: (current.index + 1) % images.length,
         previousIndex: current.index,
-      })),
-      interval,
-    );
-    return () => window.clearInterval(id);
-  }, [images.length, interval, index]);
+      }));
+    }, hold);
+    return () => window.clearTimeout(id);
+  }, [images.length, interval, startDelay, index]);
 
   return (
     <div
