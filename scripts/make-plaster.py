@@ -6,16 +6,22 @@ The owner's download (Concrete034_2K-JPG_Color.jpg, a 1920x960 crop of a
 seamless ambientCG tile) is the only file that is needed; the normal, roughness,
 displacement and scene files are 3D lighting maps and are not used.
 
-Two things happen to it:
+The wall has to read as a real plaster surface while staying the site's light
+off-white, so the photo is split into two parts and treated differently:
 
-1. The crop's own edges do not line up, so repeated tiles would show a straight
-   line across the wall. Rolling the photo half a tile moves that mismatch into
-   the middle, where a wide cross-dissolve spreads the hard jump over BAND
-   pixels and it stops reading as a line. The outer border becomes the original
-   centre, so the tile still repeats.
-2. The plaster is then blended most of the way to the site's off-white so it
-   reads as a faint wall rather than a grey slab. ALPHA is how much of the raw
-   plaster survives.
+* the slow part (soft blotches) carries the lightness, and
+* the fine part (grain) carries the texture.
+
+Both are amplified around their own mean and then added to a warm off-white
+base, which keeps the colour the owner approved while the grain stays visible.
+CLIP stops a stray dark speck in the photo from becoming a black dot.
+
+The crop's own edges do not line up, so repeated tiles would show a straight
+line across the wall. Rolling the photo half a tile moves that mismatch into the
+middle, where a cross-dissolve spreads the hard jump of the *slow* part over
+BAND pixels and it stops reading as a line. The fine grain is added back
+untouched: a grain mismatch is invisible, a brightness step is not. The outer
+border becomes the original centre, so the tile still repeats.
 
 Usage:  python3 scripts/make-plaster.py [path/to/Concrete034_2K-JPG_Color.jpg]
 """
@@ -24,12 +30,19 @@ import math
 import sys
 
 import numpy as np
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image, ImageFilter
 
 DEFAULT_SRC = "/mnt/user-uploads/project/Concrete034_2K-JPG_Color.jpg"
 OUT = "public/plaster.webp"
-ALPHA = 0.20  # how much of the raw plaster survives
-BAND = 96  # half-width of the cross-dissolve that hides the tile seam
+
+BAND = 64  # half-width of the cross-dissolve that hides the tile seam
+BLUR = 20  # how slowly the blotches are read
+GAIN_SLOW = 1.8  # amplification of the soft blotches
+GAIN_HIGH = 2.4  # amplification of the fine grain
+CLIP = 20.0  # keeps a stray dark speck from becoming a black dot
+BASE = (236.0, 232.0, 225.0)  # warm off-white, the colour the owner approved
+WARM = (0.95, 1.0, 1.12)  # shadows lose a little blue, so they read cream
+QUALITY = 72
 
 
 def background_rgb():
@@ -53,39 +66,56 @@ def background_rgb():
     return enc(r), enc(g), enc(b)
 
 
-def dissolve(a, axis, size, band):
-    """Spread the hard jump at the middle of `a` over a smooth cross-dissolve.
+def dissolve(low, axis, size, band):
+    """Spread the hard jump at the middle of `low` over a smooth cross-dissolve.
 
     axis 0 = rows (horizontal seam), axis 1 = columns (vertical seam).
     """
-    n = np.arange(size)
+    n = np.arange(size, dtype=np.float32)
     t = np.clip((n - (size // 2 - band)) / (2.0 * band), 0.0, 1.0)
     t = t * t * (3.0 - 2.0 * t)  # smoothstep
-    shape = [1, 1, 1]
+    shape = [1, 1]
     shape[axis] = size
     t = t.reshape(shape)
-    shifted = np.roll(a, band, axis=axis)
-    return a * t + shifted * (1.0 - t)
+    return low * t + np.roll(low, band, axis=axis) * (1.0 - t)
 
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SRC
-    im = Image.open(src).convert("RGB")
+    im = Image.open(src).convert("L")
     W, H = im.size
-    a = np.asarray(im, dtype=np.float32)
 
-    a = np.roll(a, (H // 2, W // 2), axis=(0, 1))
-    a = dissolve(a, 0, H, BAND)
-    a = dissolve(a, 1, W, BAND)
-    im = Image.fromarray(np.clip(a, 0, 255).astype("uint8"))
+    g = np.roll(np.asarray(im, dtype=np.float32), (H // 2, W // 2), axis=(0, 1))
+    u8 = Image.fromarray(np.clip(g, 0, 255).astype("uint8"))
+    slow = np.asarray(
+        u8.filter(ImageFilter.GaussianBlur(BLUR)).convert("L"), dtype=np.float32
+    )
+    high = g - slow
 
-    im = ImageEnhance.Contrast(im).enhance(0.75)
-    im = im.filter(ImageFilter.GaussianBlur(0.6))
-    out = Image.blend(Image.new("RGB", im.size, background_rgb()), im, ALPHA)
-    out.save(OUT, "WEBP", quality=78)
+    diss = dissolve(slow, 0, H, BAND)
+    diss = dissolve(diss, 1, W, BAND)
 
-    g = np.asarray(out.convert("L"), dtype=np.float32)
-    print(f"saved {OUT} {out.size} mean {g.mean():.1f}")
+    dev = np.clip(
+        (slow - slow.mean()) * GAIN_SLOW
+        + high * GAIN_HIGH
+        + (diss - slow) * GAIN_SLOW,
+        -CLIP,
+        CLIP,
+    )
+
+    out = np.empty((H, W, 3), dtype="uint8")
+    for c in range(3):
+        out[:, :, c] = np.clip(BASE[c] - dev * WARM[c], 0, 255)
+
+    o = Image.fromarray(out)
+    o.save(OUT, "WEBP", quality=QUALITY, method=6)
+
+    go = np.asarray(o.convert("L"), dtype=np.float32)
+    rgb = np.asarray(o, dtype=np.float32).reshape(-1, 3).mean(0)
+    print(
+        f"saved {OUT} {o.size} mean {go.mean():.1f} std {go.std():.2f} "
+        f"rgb ({rgb[0]:.0f}, {rgb[1]:.0f}, {rgb[2]:.0f})"
+    )
 
 
 if __name__ == "__main__":
