@@ -94,7 +94,7 @@ export const portraitItems: PortraitItem[] = [
     project: {
       description: "",
       gallery: [
-        { src: "/portraits/nursery-bunnies.jpg", caption: "the finished wall" },
+        { src: "/portraits/nursery-bunnies.jpg", caption: "" },
       ],
     },
   },
