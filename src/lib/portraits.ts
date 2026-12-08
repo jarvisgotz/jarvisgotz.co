@@ -233,6 +233,12 @@ export const portraitItems: PortraitItem[] = [
           height: 600,
         },
         {
+          src: "/portraits/marlise-prep/prep-easel.webp",
+          alt: "the leopard painting on the easel with palettes and brushes in front",
+          width: 600,
+          height: 600,
+        },
+        {
           src: "/portraits/marlise-prep/prep-hand.webp",
           alt: "the painted leopard face with a hand resting on it for scale",
           width: 600,

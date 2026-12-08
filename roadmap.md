@@ -48,3 +48,4 @@
 - [x] Add the painted-eye close-up as a third marlise preparation still, sitting below the first two.
 - [x] Add the hand-for-scale close-up as a fourth marlise preparation still, completing the second row.
 - [x] Add the tools-and-frame photo to the top row of marlise preparation squares, making it three across.
+- [x] Add the easel photo to the centre of the marlise preparation bottom row, filling the gap.

@@ -76,7 +76,7 @@ describe("named painting addresses", () => {
     }
   });
 
-  test("the marlise preparation row is five stills, three across the top", () => {
+  test("the marlise preparation row is six stills in two full rows of three", () => {
     const item = findPortrait("marlise");
     const mini = item?.project?.miniGallery;
     expect(mini?.map((photo) => photo.src)).toEqual([
@@ -84,9 +84,10 @@ describe("named painting addresses", () => {
       "/portraits/marlise-prep/prep-canvas.webp",
       "/portraits/marlise-prep/prep-underdrawing.webp",
       "/portraits/marlise-prep/prep-detail.webp",
+      "/portraits/marlise-prep/prep-easel.webp",
       "/portraits/marlise-prep/prep-hand.webp",
     ]);
-    // three across, so the top row carries the frame, the primed canvas and the underdrawing
+    // three across, so the bottom row runs eye close-up, easel, hand with no gap
     expect(item?.project?.miniGalleryColumns).toBe(3);
     // no clip is played: the row shows stills only
     for (const photo of mini ?? []) expect(photo.video).toBeUndefined();
