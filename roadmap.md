@@ -52,3 +52,4 @@
 - [x] Set the other home gallery slideshows to three seconds on staggered beats, leaving the top slideshow and joshua 3 unchanged.
 - [x] Swap chase and marlise again: marlise moves above clandestino bali, chase goes to the end of the gallery.
 - [x] Add the marlise painting-session clip to the preparation strip, looping in place of a still.
+- [x] Swap the marlise preparation strip’s middle-row left and right squares.

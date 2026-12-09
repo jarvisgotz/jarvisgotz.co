@@ -186,8 +186,8 @@ export const portraitItems: PortraitItem[] = [
           height: 600,
         },
         {
-          src: "/portraits/marlise-prep/prep-detail.webp",
-          alt: "a close-up of the painted eye on the black canvas",
+          src: "/portraits/marlise-prep/prep-easel.webp",
+          alt: "the leopard painting on the easel with palettes and brushes in front",
           width: 600,
           height: 600,
         },
@@ -199,8 +199,8 @@ export const portraitItems: PortraitItem[] = [
           height: 576,
         },
         {
-          src: "/portraits/marlise-prep/prep-easel.webp",
-          alt: "the leopard painting on the easel with palettes and brushes in front",
+          src: "/portraits/marlise-prep/prep-detail.webp",
+          alt: "a close-up of the painted eye on the black canvas",
           width: 600,
           height: 600,
         },
