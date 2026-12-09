@@ -50,7 +50,7 @@ function ProjectPage() {
             </p>
           )}
           <div
-            className={project.miniGalleryLayout === "flow" ? `mx-auto max-w-3xl columns-2 md:columns-3 gap-3 md:gap-5 [&>figure]:mb-3 md:[&>figure]:mb-5 [&>figure]:break-inside-avoid ${
+            className={project.miniGalleryLayout === "flow" ? `mx-auto max-w-3xl grid grid-cols-6 items-start gap-3 md:gap-6 ${
               project.miniGalleryNote ? "mt-8 md:mt-10" : "mt-12 md:mt-16"
             }` : `mx-auto max-w-2xl grid ${
               (project.miniGalleryColumns ?? (project.miniGallery.length === 2 ? 2 : 3)) === 2
@@ -61,7 +61,7 @@ function ProjectPage() {
             }`}
           >
           {project.miniGallery.map((photo) => (
-            <figure key={photo.src}>
+            <figure key={photo.src} className={project.miniGalleryLayout === "flow" ? photo.flowClass : undefined}>
               {photo.video ? (
                 <video
                   src={photo.video}

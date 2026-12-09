@@ -56,3 +56,4 @@
 - marlise: drop the eye close-up from the preparation strip (six squares, two full rows)
 - nursery bunnies: seven progress squares on its page
 - nursery bunnies: progress photos in a flowing staggered layout
+- nursery bunnies: progress photos at mixed sizes, staggered
