@@ -35,6 +35,8 @@ export type PortraitItem = {
     miniGalleryNote?: string;
     /** How many mini photos sit in one row; the rest continue underneath. */
     miniGalleryColumns?: 2 | 3;
+    /** "flow" stacks the mini photos at their own shapes in staggered columns. */
+    miniGalleryLayout?: "grid" | "flow";
     /** Display the project gallery as one auto-playing slideshow. */
     slideshow?: boolean;
     /** Pair tall photos and let wide photos span the full gallery width. */
@@ -108,15 +110,16 @@ export const portraitItems: PortraitItem[] = [
       description: "",
       gallery: [
         { src: "/portraits/nursery-bunnies.jpg", caption: "" },
-      ],      miniGalleryColumns: 3,
+      ],
+      miniGalleryLayout: "flow",
       miniGallery: [
-        { src: "/portraits/bunnies-prep/prep-wall.webp", alt: "the bare nursery wall with sketches pinned up", width: 600, height: 600 },
-        { src: "/portraits/bunnies-prep/prep-design.webp", alt: "the design for the main wall", width: 600, height: 600 },
-        { src: "/portraits/bunnies-prep/prep-blocking.webp", alt: "the bunnies blocked in on the wall", width: 600, height: 600 },
-        { src: "/portraits/bunnies-prep/prep-colour.webp", alt: "colour going into the bunnies", width: 600, height: 600 },
-        { src: "/portraits/bunnies-prep/prep-detail.webp", alt: "a close-up of a painted bunny", width: 600, height: 600 },
-        { src: "/portraits/bunnies-prep/prep-clouds.webp", alt: "the bunnies with their clouds", width: 600, height: 600 },
-        { src: "/portraits/bunnies-prep/prep-room.webp", alt: "the finished wall above the cot", width: 600, height: 600 },
+        { src: "/portraits/bunnies-prep/prep-wall.webp", alt: "the bare nursery wall with sketches pinned up", width: 600, height: 800 },
+        { src: "/portraits/bunnies-prep/prep-design.webp", alt: "the design for the main wall", width: 800, height: 450 },
+        { src: "/portraits/bunnies-prep/prep-blocking.webp", alt: "the bunnies blocked in on the wall", width: 600, height: 800 },
+        { src: "/portraits/bunnies-prep/prep-colour.webp", alt: "colour going into the bunnies", width: 600, height: 800 },
+        { src: "/portraits/bunnies-prep/prep-detail.webp", alt: "a close-up of a painted bunny", width: 600, height: 800 },
+        { src: "/portraits/bunnies-prep/prep-clouds.webp", alt: "the bunnies with their clouds", width: 600, height: 800 },
+        { src: "/portraits/bunnies-prep/prep-room.webp", alt: "the finished wall above the cot", width: 600, height: 800 },
       ],
     },
   },

@@ -50,7 +50,9 @@ function ProjectPage() {
             </p>
           )}
           <div
-            className={`mx-auto max-w-2xl grid ${
+            className={project.miniGalleryLayout === "flow" ? `mx-auto max-w-3xl columns-2 md:columns-3 gap-3 md:gap-5 [&>figure]:mb-3 md:[&>figure]:mb-5 [&>figure]:break-inside-avoid ${
+              project.miniGalleryNote ? "mt-8 md:mt-10" : "mt-12 md:mt-16"
+            }` : `mx-auto max-w-2xl grid ${
               (project.miniGalleryColumns ?? (project.miniGallery.length === 2 ? 2 : 3)) === 2
                 ? "grid-cols-2"
                 : "grid-cols-3"
@@ -80,7 +82,7 @@ function ProjectPage() {
                   width={photo.width}
                   height={photo.height}
                   loading="eager"
-                  className="block w-full aspect-square object-cover"
+                  className={`block w-full ${project.miniGalleryLayout === "flow" ? "h-auto" : "aspect-square object-cover"}`}
                 />
               )}
             </figure>
