@@ -192,6 +192,13 @@ export const portraitItems: PortraitItem[] = [
           height: 600,
         },
         {
+          src: "/portraits/marlise-prep/prep-brushwork.webp",
+          video: "/portraits/marlise-prep/prep-brushwork.mp4",
+          alt: "the painting in progress, brushwork on the leopard's muzzle",
+          width: 576,
+          height: 576,
+        },
+        {
           src: "/portraits/marlise-prep/prep-easel.webp",
           alt: "the leopard painting on the easel with palettes and brushes in front",
           width: 600,

@@ -76,7 +76,7 @@ describe("named painting addresses", () => {
     }
   });
 
-  test("the marlise preparation row is six stills in two full rows of three", () => {
+  test("the marlise preparation row is seven items with the painting clip playing in place of a still", () => {
     const item = findPortrait("marlise");
     const mini = item?.project?.miniGallery;
     expect(mini?.map((photo) => photo.src)).toEqual([
@@ -84,13 +84,16 @@ describe("named painting addresses", () => {
       "/portraits/marlise-prep/prep-canvas.webp",
       "/portraits/marlise-prep/prep-underdrawing.webp",
       "/portraits/marlise-prep/prep-detail.webp",
+      "/portraits/marlise-prep/prep-brushwork.webp",
       "/portraits/marlise-prep/prep-easel.webp",
       "/portraits/marlise-prep/prep-hand.webp",
     ]);
-    // three across, so the bottom row runs eye close-up, easel, hand with no gap
+    // three across, so the strip runs tools/canvas/underdrawing, detail/clip/easel, hand
     expect(item?.project?.miniGalleryColumns).toBe(3);
-    // no clip is played: the row shows stills only
-    for (const photo of mini ?? []) expect(photo.video).toBeUndefined();
+    // the painting session loops in place of its still; every other item is a still
+    const clip = mini?.find((photo) => photo.video);
+    expect(clip?.video).toBe("/portraits/marlise-prep/prep-brushwork.mp4");
+    expect(mini?.filter((photo) => photo.video)).toHaveLength(1);
     expect(item?.project?.miniGalleryNote).toBe(
       "this commission called for a custom canvas size of 35x35 inches. after cutting the wood, assembling the frame, stretching, priming, and sanding the canvas, i was ready to get started.",
     );
