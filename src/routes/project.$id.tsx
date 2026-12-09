@@ -49,10 +49,33 @@ function ProjectPage() {
               {project.miniGalleryNote}
             </p>
           )}
+          {project.miniGalleryLayout === "flow" ? (
+            <div className={`mx-auto max-w-4xl ${project.miniGalleryNote ? "mt-8 md:mt-10" : "mt-12 md:mt-16"}`}>
+              {[2, 3].map((count) => (
+                <div key={count} className={`${count === 2 ? "flex lg:hidden" : "hidden lg:flex"} gap-6 md:gap-8`}>
+                  {Array.from({ length: count }, (_, column) => (
+                    <div key={column} className="min-w-0 flex-1 space-y-6 md:space-y-8">
+                      {project.miniGallery!
+                        .filter((_, index) => index % count === column)
+                        .map((photo) => (
+                          <img
+                            key={photo.src}
+                            src={photo.src}
+                            alt={photo.alt}
+                            width={photo.width}
+                            height={photo.height}
+                            loading="eager"
+                            className="block w-full h-auto"
+                          />
+                        ))}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ) : (
           <div
-            className={project.miniGalleryLayout === "flow" ? `mx-auto max-w-3xl grid grid-cols-6 items-start gap-3 md:gap-6 ${
-              project.miniGalleryNote ? "mt-8 md:mt-10" : "mt-12 md:mt-16"
-            }` : `mx-auto max-w-2xl grid ${
+            className={`mx-auto max-w-2xl grid ${
               (project.miniGalleryColumns ?? (project.miniGallery.length === 2 ? 2 : 3)) === 2
                 ? "grid-cols-2"
                 : "grid-cols-3"
@@ -61,7 +84,7 @@ function ProjectPage() {
             }`}
           >
           {project.miniGallery.map((photo) => (
-            <figure key={photo.src} className={project.miniGalleryLayout === "flow" ? photo.flowClass : undefined}>
+            <figure key={photo.src}>
               {photo.video ? (
                 <video
                   src={photo.video}
@@ -82,12 +105,13 @@ function ProjectPage() {
                   width={photo.width}
                   height={photo.height}
                   loading="eager"
-                  className={`block w-full ${project.miniGalleryLayout === "flow" ? "h-auto" : "aspect-square object-cover"}`}
+                  className="block w-full aspect-square object-cover"
                 />
               )}
             </figure>
           ))}
           </div>
+          )}
         </>
       )}
 

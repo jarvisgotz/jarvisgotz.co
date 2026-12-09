@@ -57,3 +57,4 @@
 - nursery bunnies: seven progress squares on its page
 - nursery bunnies: progress photos in a flowing staggered layout
 - nursery bunnies: progress photos at mixed sizes, staggered
+- nursery bunnies: progress photos in homepage-style columns

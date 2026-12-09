@@ -30,14 +30,12 @@ export type PortraitItem = {
       height: number;
       /** Optional looping clip played in place of the still image. */
       video?: string;
-      /** In the flow layout: this photo's size and placement on the six-column canvas. */
-      flowClass?: string;
     }[];
     /** A paragraph shown directly above the mini photos, sharing their width. */
     miniGalleryNote?: string;
     /** How many mini photos sit in one row; the rest continue underneath. */
     miniGalleryColumns?: 2 | 3;
-    /** "flow" stacks the mini photos at their own shapes in staggered columns. */
+    /** "flow" deals the mini photos at their own shapes into columns, like the home gallery. */
     miniGalleryLayout?: "grid" | "flow";
     /** Display the project gallery as one auto-playing slideshow. */
     slideshow?: boolean;
@@ -115,13 +113,13 @@ export const portraitItems: PortraitItem[] = [
       ],
       miniGalleryLayout: "flow",
       miniGallery: [
-        { src: "/portraits/bunnies-prep/prep-wall-full.webp", alt: "the bare nursery wall with sketches pinned up", width: 600, height: 800, flowClass: "col-start-1 col-span-4" },
-        { src: "/portraits/bunnies-prep/prep-design-full.webp", alt: "the design for the main wall", width: 800, height: 450, flowClass: "col-start-5 col-span-2 self-center" },
-        { src: "/portraits/bunnies-prep/prep-blocking-full.webp", alt: "the bunnies blocked in on the wall", width: 600, height: 800, flowClass: "col-start-2 col-span-2" },
-        { src: "/portraits/bunnies-prep/prep-colour-full.webp", alt: "colour going into the bunnies", width: 600, height: 800, flowClass: "col-start-4 col-span-3 mt-10 md:mt-20" },
-        { src: "/portraits/bunnies-prep/prep-detail-full.webp", alt: "a close-up of a painted bunny", width: 600, height: 800, flowClass: "col-start-1 col-span-3 mt-4" },
-        { src: "/portraits/bunnies-prep/prep-clouds-full.webp", alt: "the bunnies with their clouds", width: 600, height: 800, flowClass: "col-start-5 col-span-2 self-end" },
-        { src: "/portraits/bunnies-prep/prep-room-full.webp", alt: "the finished wall above the cot", width: 600, height: 800, flowClass: "col-start-2 col-span-5 mt-4 md:mt-8" },
+        { src: "/portraits/bunnies-prep/prep-wall-full.webp", alt: "the bare nursery wall with sketches pinned up", width: 600, height: 800 },
+        { src: "/portraits/bunnies-prep/prep-design-full.webp", alt: "the design for the main wall", width: 800, height: 450 },
+        { src: "/portraits/bunnies-prep/prep-blocking-full.webp", alt: "the bunnies blocked in on the wall", width: 600, height: 800 },
+        { src: "/portraits/bunnies-prep/prep-colour-full.webp", alt: "colour going into the bunnies", width: 600, height: 800 },
+        { src: "/portraits/bunnies-prep/prep-detail-full.webp", alt: "a close-up of a painted bunny", width: 600, height: 800 },
+        { src: "/portraits/bunnies-prep/prep-clouds-full.webp", alt: "the bunnies with their clouds", width: 600, height: 800 },
+        { src: "/portraits/bunnies-prep/prep-room-full.webp", alt: "the finished wall above the cot", width: 600, height: 800 },
       ],
     },
   },
