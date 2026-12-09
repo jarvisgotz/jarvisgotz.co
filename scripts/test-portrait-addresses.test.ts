@@ -76,7 +76,7 @@ describe("named painting addresses", () => {
     }
   });
 
-  test("the marlise preparation row is seven items with the painting clip playing in place of a still", () => {
+  test("the marlise preparation row is six items with the painting clip playing in place of a still", () => {
     const item = findPortrait("marlise");
     const mini = item?.project?.miniGallery;
     expect(mini?.map((photo) => photo.src)).toEqual([
@@ -85,10 +85,9 @@ describe("named painting addresses", () => {
       "/portraits/marlise-prep/prep-underdrawing.webp",
       "/portraits/marlise-prep/prep-easel.webp",
       "/portraits/marlise-prep/prep-brushwork.webp",
-      "/portraits/marlise-prep/prep-detail.webp",
       "/portraits/marlise-prep/prep-hand.webp",
     ]);
-    // three across, so the strip runs tools/canvas/underdrawing, easel/clip/detail, hand
+    // three across, so the strip runs tools/canvas/underdrawing, easel/clip/hand
     expect(item?.project?.miniGalleryColumns).toBe(3);
     // the painting session loops in place of its still; every other item is a still
     const clip = mini?.find((photo) => photo.video);

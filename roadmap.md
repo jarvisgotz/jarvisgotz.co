@@ -53,3 +53,4 @@
 - [x] Swap chase and marlise again: marlise moves above clandestino bali, chase goes to the end of the gallery.
 - [x] Add the marlise painting-session clip to the preparation strip, looping in place of a still.
 - [x] Swap the marlise preparation strip’s middle-row left and right squares.
+- marlise: drop the eye close-up from the preparation strip (six squares, two full rows)

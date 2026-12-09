@@ -199,12 +199,6 @@ export const portraitItems: PortraitItem[] = [
           height: 576,
         },
         {
-          src: "/portraits/marlise-prep/prep-detail.webp",
-          alt: "a close-up of the painted eye on the black canvas",
-          width: 600,
-          height: 600,
-        },
-        {
           src: "/portraits/marlise-prep/prep-hand.webp",
           alt: "the painted leopard face with a hand resting on it for scale",
           width: 600,
