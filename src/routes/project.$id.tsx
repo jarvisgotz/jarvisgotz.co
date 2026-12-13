@@ -55,11 +55,11 @@ function ProjectPage() {
                 <div key={count} className={`${count === 2 ? "flex lg:hidden" : "hidden lg:flex"} gap-6 md:gap-8`}>
                   {Array.from({ length: count }, (_, column) => (
                     <div key={column} className="min-w-0 flex-1 space-y-6 md:space-y-8">
-                      {project.miniGallery!
-                        .filter((_, index) => index % count === column)
+                      {project.miniGallery
+                        ?.filter((_, index) => index % count === column)
                         .map((photo) => (
+                          <figure key={photo.src}>
                           <img
-                            key={photo.src}
                             src={photo.src}
                             alt={photo.alt}
                             width={photo.width}
@@ -67,6 +67,12 @@ function ProjectPage() {
                             loading="eager"
                             className="block w-full h-auto"
                           />
+                          {photo.caption && (
+                            <figcaption className="mt-4 text-muted-foreground leading-relaxed text-justify hyphens-auto">
+                              {photo.caption}
+                            </figcaption>
+                          )}
+                          </figure>
                         ))}
                     </div>
                   ))}
@@ -107,6 +113,11 @@ function ProjectPage() {
                   loading="eager"
                   className="block w-full aspect-square object-cover"
                 />
+              )}
+              {photo.caption && (
+                <figcaption className="mt-4 text-muted-foreground leading-relaxed text-justify hyphens-auto">
+                  {photo.caption}
+                </figcaption>
               )}
             </figure>
           ))}
