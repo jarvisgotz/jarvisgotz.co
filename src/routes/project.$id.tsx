@@ -68,7 +68,7 @@ function ProjectPage() {
                             className="block w-full h-auto"
                           />
                           {photo.caption && (
-                            <figcaption className="mt-4 text-muted-foreground leading-relaxed text-justify hyphens-auto">
+                            <figcaption className="mt-4 text-muted-foreground leading-relaxed">
                               {photo.caption}
                             </figcaption>
                           )}
@@ -115,7 +115,7 @@ function ProjectPage() {
                 />
               )}
               {photo.caption && (
-                <figcaption className="mt-4 text-muted-foreground leading-relaxed text-justify hyphens-auto">
+                <figcaption className="mt-4 text-muted-foreground leading-relaxed">
                   {photo.caption}
                 </figcaption>
               )}
