@@ -110,18 +110,11 @@ export const portraitItems: PortraitItem[] = [
     wide: true,
     project: {
       description: "",
-      gallery: [
-        { src: "/portraits/nursery-bunnies.jpg", caption: "" },
-      ],
+      gallery: [],
       miniGalleryLayout: "flow",
       miniGallery: [
         { src: "/portraits/bunnies-prep/prep-wall-full.webp", alt: "the bare nursery wall with sketches pinned up", width: 600, height: 800 },
         { src: "/portraits/bunnies-prep/prep-design-full.webp", alt: "the design for the main wall with a golden ratio guide", width: 800, height: 450, caption: "after discussing colours, composition, and size with the client, i arranged this reference and projected it onto the space. we moved it around and scaled it until the client was happy with the vision and i could start on the wall." },
-        { src: "/portraits/bunnies-prep/prep-blocking-full.webp", alt: "the bunnies blocked in on the wall", width: 600, height: 800 },
-        { src: "/portraits/bunnies-prep/prep-colour-full.webp", alt: "colour going into the bunnies", width: 600, height: 800 },
-        { src: "/portraits/bunnies-prep/prep-detail-full.webp", alt: "a close-up of a painted bunny", width: 600, height: 800 },
-        { src: "/portraits/bunnies-prep/prep-clouds-full.webp", alt: "the bunnies with their clouds", width: 600, height: 800 },
-        { src: "/portraits/bunnies-prep/prep-room-full.webp", alt: "the finished wall above the cot", width: 600, height: 800 },
       ],
     },
   },
