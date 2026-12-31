@@ -70,7 +70,7 @@
 :root {
   --radius: 0.25rem;
   --hero-name-foreground: #ffffff;
-  --background: oklch(0.96 0.005 80);
+  --background: #ffffff;
   --foreground: oklch(0.15 0.005 250);
   --card: oklch(0.93 0.005 80);
   --card-foreground: oklch(0.15 0.005 250);
@@ -120,9 +120,6 @@
 
   body {
     background-color: var(--color-background);
-    background-image: url("/plaster.webp");
-    background-size: 1200px auto;
-    background-repeat: repeat;
     color: var(--color-foreground);
     caret-color: transparent;
     font-family: var(--font-sans);
