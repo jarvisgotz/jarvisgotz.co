@@ -148,6 +148,7 @@ function ProjectPage() {
           <Slideshow
             images={project.gallery.map((image) => image.src)}
             alt={item.title}
+            pausable={item.slug === "thirsty"}
             className={`w-full ${item.aspect === "square" ? "aspect-square" : "aspect-[2/3]"}`}
             imageClassName="object-contain"
             interval={4500}

@@ -258,6 +258,22 @@ export const portraitItems: PortraitItem[] = [
       gallery: chaseImages.map((src) => ({ src, caption: "" })),
     },
   },
+  {
+    id: "portrait-11",
+    slug: "thirsty",
+    src: "/portraits/thirsty/beer3.webp",
+    title: "thirsty",
+    caption: "acrylic on wood, 2026",
+    aspect: "square",
+    project: {
+      description: "",
+      slideshow: true,
+      gallery: [3, 1, 2].map((stage) => ({
+        src: `/portraits/thirsty/beer${stage}.webp`,
+        caption: "",
+      })),
+    },
+  },
 ];
 
 /** Accept previous numeric IDs for existing bookmarks, but link using stable names. */

@@ -59,4 +59,4 @@
 - nursery bunnies: progress photos at mixed sizes, staggered
 - nursery bunnies: progress photos in homepage-style columns
 
-- [ ] Add thirsty with the three uploaded photos — waiting for its medium, surface and year.
+- [x] Add thirsty, acrylic on wood, 2026, with a finished cover and three-photo project slideshow.

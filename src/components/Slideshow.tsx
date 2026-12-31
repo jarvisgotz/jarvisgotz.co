@@ -17,6 +17,8 @@ type SlideshowProps = {
   loading?: "lazy" | "eager";
   /** Set to false for a decorative strip: no arrows, no swipe. */
   controls?: boolean;
+  /** Expose a pause control and start still when reduced motion is preferred. */
+  pausable?: boolean;
 };
 
 export function Slideshow({
@@ -31,13 +33,20 @@ export function Slideshow({
   height,
   loading = "lazy",
   controls = true,
+  pausable = false,
 }: SlideshowProps) {
   const [{ index, previousIndex }, setSlide] = useState({ index: 0, previousIndex: -1 });
+  const [playing, setPlaying] = useState(!pausable);
   const touchStartX = useRef<number | null>(null);
   const firstChange = useRef(true);
 
+  useEffect(() => {
+    if (pausable) setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, [pausable]);
+
   const go = (dir: number) => {
     if (images.length < 2) return;
+    if (pausable) setPlaying(false);
     setSlide((current) => ({
       index: (current.index + dir + images.length) % images.length,
       previousIndex: current.index,
@@ -45,7 +54,7 @@ export function Slideshow({
   };
 
   useEffect(() => {
-    if (images.length < 2) return;
+    if (images.length < 2 || !playing) return;
     // The first picture holds for its own length of time, so several slideshows
     // on one page can start changing at different beats instead of in step.
     const hold = firstChange.current ? startDelay ?? interval : interval;
@@ -57,7 +66,7 @@ export function Slideshow({
       }));
     }, hold);
     return () => window.clearTimeout(id);
-  }, [images.length, interval, startDelay, index]);
+  }, [images.length, interval, startDelay, index, playing]);
 
   return (
     <div
@@ -97,6 +106,16 @@ export function Slideshow({
           />
         );
       })}
+
+      {pausable && images.length > 1 && (
+        <button
+          type="button"
+          onClick={() => setPlaying((current) => !current)}
+          className="absolute z-30 bottom-4 right-4 bg-background/90 px-3 py-2 text-sm text-foreground"
+        >
+          {playing ? "pause slideshow" : "play slideshow"}
+        </button>
+      )}
 
       {images.length > 1 && controls && (
         <>

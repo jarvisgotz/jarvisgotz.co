@@ -11,6 +11,7 @@ describe("named painting addresses", () => {
     ["portrait-08", "chase"],
     ["portrait-09", "clandestino-bali"],
     ["portrait-10", "chapter-one"],
+    ["portrait-11", "thirsty"],
   ])("%s resolves to %s and keeps its old address working", (id, slug) => {
     expect(findPortrait(id)?.slug).toBe(slug);
     expect(findPortrait(slug)?.id).toBe(id);
@@ -122,6 +123,7 @@ describe("named painting addresses", () => {
       "marlise",
       "clandestino-bali",
       "chase",
+      "thirsty",
     ]);
   });
 
