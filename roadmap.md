@@ -58,3 +58,5 @@
 - nursery bunnies: progress photos in a flowing staggered layout
 - nursery bunnies: progress photos at mixed sizes, staggered
 - nursery bunnies: progress photos in homepage-style columns
+
+- [ ] Add thirsty with the three uploaded photos — waiting for its medium, surface and year.
