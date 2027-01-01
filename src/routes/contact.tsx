@@ -71,7 +71,6 @@ function ContactPage() {
         </h1>
         <p className="text-muted-foreground leading-relaxed mb-12">
           whether you have a clear vision or need guidance, i'd love to hear from you.
-          share some details and i'll respond within 48 hours.
         </p>
 
         {submitted ? (
