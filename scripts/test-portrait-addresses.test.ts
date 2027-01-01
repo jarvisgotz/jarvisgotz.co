@@ -37,6 +37,21 @@ describe("named painting addresses", () => {
     expect(chase?.project?.gallery).toHaveLength(3);
   });
 
+  test("bunnies keeps setup and design before the greyscale stages and ends with the finished room", () => {
+    const bunnies = findPortrait("nursery-bunnies");
+    expect(bunnies?.project?.miniGallery?.map((photo) => photo.src)).toEqual([
+      "/portraits/bunnies-prep/prep-wall-full.webp",
+      "/portraits/bunnies-prep/prep-design-full.webp",
+      "/portraits/bunnies-prep/prep-greyscale-01.webp",
+      "/portraits/bunnies-prep/prep-greyscale-02.webp",
+    ]);
+    expect(bunnies?.project?.miniGalleryColumns).toBe(2);
+    expect(bunnies?.src).toBe("/portraits/bunnies-finished.webp");
+    expect(bunnies?.project?.gallery).toEqual([
+      { src: "/portraits/bunnies-finished.webp", caption: "" },
+    ]);
+  });
+
   test("clandestino bali rotates all four photos from the third and has its own mosaic", () => {
     const clandestino = findPortrait("clandestino-bali");
     expect(clandestino?.tileImages?.map((src) => src.split("/").at(-1))).toEqual([

@@ -50,9 +50,9 @@ function ProjectPage() {
             </p>
           )}
           {project.miniGalleryLayout === "flow" ? (
-            <div className={`mx-auto max-w-4xl ${project.miniGallery.length === 2 ? "lg:max-w-[608px]" : ""} ${project.miniGalleryNote ? "mt-8 md:mt-10" : "mt-12 md:mt-16"}`}>
-              {(project.miniGallery.length === 2 ? [2] : [2, 3]).map((count) => (
-                <div key={count} className={`${project.miniGallery?.length === 2 ? "flex" : count === 2 ? "flex lg:hidden" : "hidden lg:flex"} gap-6 md:gap-8`}>
+            <div className={`mx-auto max-w-4xl ${project.miniGallery.length === 2 || project.miniGalleryColumns === 2 ? "lg:max-w-[608px]" : ""} ${project.miniGalleryNote ? "mt-8 md:mt-10" : "mt-12 md:mt-16"}`}>
+              {(project.miniGallery.length === 2 || project.miniGalleryColumns === 2 ? [2] : [2, 3]).map((count) => (
+                <div key={count} className={`${project.miniGallery?.length === 2 || project.miniGalleryColumns === 2 ? "flex" : count === 2 ? "flex lg:hidden" : "hidden lg:flex"} gap-6 md:gap-8`}>
                   {Array.from({ length: count }, (_, column) => (
                     <div key={column} className="min-w-0 flex-1 space-y-6 md:space-y-8">
                       {project.miniGallery

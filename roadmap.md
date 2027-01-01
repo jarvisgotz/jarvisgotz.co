@@ -60,3 +60,4 @@
 - nursery bunnies: progress photos in homepage-style columns
 
 - [x] Add thirsty, acrylic on wood, 2026, with a finished cover and three-photo project slideshow.
+- [x] Update nursery bunnies with the final room photo and two early greyscale stages after the existing setup and design.
