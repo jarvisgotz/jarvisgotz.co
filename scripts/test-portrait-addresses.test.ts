@@ -46,7 +46,7 @@ describe("named painting addresses", () => {
       "/portraits/bunnies-prep/prep-greyscale-02.webp",
     ]);
     expect(bunnies?.project?.miniGalleryColumns).toBe(2);
-    expect(bunnies?.src).toBe("/portraits/bunnies-finished.webp");
+    expect(bunnies?.src).toBe("/portraits/nursery-bunnies.jpg");
     expect(bunnies?.project?.gallery).toEqual([
       { src: "/portraits/bunnies-finished.webp", caption: "" },
     ]);

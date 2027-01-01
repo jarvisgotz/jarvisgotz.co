@@ -103,7 +103,7 @@ export const portraitItems: PortraitItem[] = [
     id: "portrait-01",
     slug: "nursery-bunnies",
     breakdown: true,
-    src: "/portraits/bunnies-finished.webp",
+    src: "/portraits/nursery-bunnies.jpg",
     title: "nursery bunnies",
     caption: "acrylic, 2026",
     aspect: "vertical",
