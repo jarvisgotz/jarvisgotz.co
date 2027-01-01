@@ -116,8 +116,8 @@ export const portraitItems: PortraitItem[] = [
       miniGallery: [
         { src: "/portraits/bunnies-prep/prep-wall-full.webp", alt: "the bare nursery wall with sketches pinned up", width: 600, height: 800 },
         { src: "/portraits/bunnies-prep/prep-design-full.webp", alt: "the design for the main wall with a golden ratio guide", width: 800, height: 450, caption: "after discussing colours, composition, and size with the client, i arranged this reference and projected it onto the space. we moved it around and scaled it until the client was happy with the vision and i could start on the wall." },
-        { src: "/portraits/bunnies-prep/prep-greyscale-01.webp", alt: "the jumping bunny in the early greyscale sketch", width: 600, height: 800 },
-        { src: "/portraits/bunnies-prep/prep-greyscale-02.webp", alt: "the sitting bunny in the early greyscale sketch", width: 600, height: 800 },
+        { src: "/portraits/bunnies-prep/prep-greyscale-01.webp", alt: "the jumping bunny in the early greyscale sketch", width: 600, height: 600 },
+        { src: "/portraits/bunnies-prep/prep-greyscale-02.webp", alt: "the sitting bunny in the early greyscale sketch", width: 600, height: 600 },
       ],
     },
   },

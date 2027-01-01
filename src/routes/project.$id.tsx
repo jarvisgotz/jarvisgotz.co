@@ -52,11 +52,11 @@ function ProjectPage() {
           {project.miniGalleryLayout === "flow" ? (
             <div className={`mx-auto max-w-4xl ${project.miniGallery.length === 2 || project.miniGalleryColumns === 2 ? "lg:max-w-[608px]" : ""} ${project.miniGalleryNote ? "mt-8 md:mt-10" : "mt-12 md:mt-16"}`}>
               {(project.miniGallery.length === 2 || project.miniGalleryColumns === 2 ? [2] : [2, 3]).map((count) => (
-                <div key={count} className={`${project.miniGallery?.length === 2 || project.miniGalleryColumns === 2 ? "flex" : count === 2 ? "flex lg:hidden" : "hidden lg:flex"} gap-6 md:gap-8`}>
-                  {Array.from({ length: count }, (_, column) => (
-                    <div key={column} className="min-w-0 flex-1 space-y-6 md:space-y-8">
+                <div key={count} className={`${project.miniGalleryColumns === 2 ? "grid grid-cols-2" : project.miniGallery?.length === 2 ? "flex" : count === 2 ? "flex lg:hidden" : "hidden lg:flex"} gap-6 md:gap-8`}>
+                  {Array.from({ length: project.miniGalleryColumns === 2 ? 1 : count }, (_, column) => (
+                    <div key={column} className={project.miniGalleryColumns === 2 ? "contents" : "min-w-0 flex-1 space-y-6 md:space-y-8"}>
                       {project.miniGallery
-                        ?.filter((_, index) => index % count === column)
+                        ?.filter((_, index) => project.miniGalleryColumns === 2 || index % count === column)
                         .map((photo) => (
                           <figure key={photo.src}>
                           <img
@@ -65,7 +65,7 @@ function ProjectPage() {
                             width={photo.width}
                             height={photo.height}
                             loading="eager"
-                            className="block w-full h-auto"
+                            className={photo.width === photo.height ? "block w-full aspect-square object-cover" : "block w-full h-auto"}
                           />
                           {photo.caption && (
                             <figcaption className="mt-4 text-muted-foreground leading-relaxed">
